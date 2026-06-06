@@ -1,0 +1,16 @@
+{
+  "language": {
+    "label": "Язык",
+    "ru": "Русский",
+    "en": "English",
+    "switchToRu": "Переключить на русский",
+    "switchToEn": "Switch to English"
+  },
+  "a11y": {
+    "toggleTheme": "Переключить тему"
+  },
+  "home": {
+    "subtitle": "Управляемая инфраструктура для сервисов, данных и AI-агентов.",
+    "console": "Консоль"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "language": {
+    "label": "Language",
+    "ru": "Russian",
+    "en": "English",
+    "switchToRu": "Switch to Russian",
+    "switchToEn": "Switch to English"
+  },
+  "a11y": {
+    "toggleTheme": "Toggle theme"
+  },
+  "home": {
+    "subtitle": "A Managed Infrastructure for Services, Data, and AI Agents.",
+    "console": "Console"
+  }
+}

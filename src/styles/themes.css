@@ -1,0 +1,15 @@
+:root {
+  --bg: #fff;
+  --text: #000;
+  --focus-ring: rgba(0, 0, 0, 0.45);
+  --console-link-label: #111111;
+  --logo-filter: invert(1);
+}
+
+[data-theme='dark'] {
+  --bg: #000;
+  --text: #fff;
+  --focus-ring: rgba(255, 255, 255, 0.65);
+  --console-link-label: #ffffff;
+  --logo-filter: none;
+}

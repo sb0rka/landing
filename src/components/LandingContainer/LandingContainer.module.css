@@ -1,0 +1,113 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 396px;
+  gap: 24px;
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+
+.logo {
+  display: block;
+  width: 120px;
+  height: 24px;
+  filter: var(--logo-filter);
+}
+
+.topRowControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.consoleLink {
+  padding: 4px 8px;
+  font-size: 10px;
+  line-height: 14px;
+  text-decoration: none;
+  color: var(--console-link-label);
+}
+
+.consoleLink:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.consoleLink:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.themeToggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.themeToggle:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.themeToggleIcon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  filter: var(--logo-filter);
+}
+
+.tagline {
+  margin: 0;
+  text-align: left;
+  color: var(--text);
+}
+
+@media (min-width: 1920px) {
+  .content {
+    max-width: 594px;
+  }
+
+  .logo {
+    width: 180px;
+    height: 36px;
+  }
+
+  .tagline {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .consoleLink {
+    font-size: 15px;
+    line-height: 21px;
+  }
+}
