@@ -22,7 +22,8 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <div
+    <button
+      type="button"
       className={styles.switcher}
       onClick={handleToggle}
       aria-label={
@@ -31,6 +32,6 @@ export function LanguageSwitcher() {
       title={`${t('language.label')}: ${t(`language.${nextLanguage}`)}`}
     >
       {currentLanguage.toUpperCase()}
-    </div>
+    </button>
   )
 }
