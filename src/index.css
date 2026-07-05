@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-solid: var(--destructive-solid-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  /*--color-sidebar-bg: var(--sidebar-bg);
+  --color-mobile-chrome: var(--mobile-chrome-bg);
+  --color-alpha-toast: var(--alpha-toast-bg);
+  --color-alpha-toast-border: var(--alpha-toast-border);
+  --color-alpha-toast-foreground: var(--alpha-toast-foreground);
+  --color-alpha-badge-bg: var(--alpha-badge-bg);
+  --color-alpha-badge-fg: var(--alpha-badge-fg);
+  --color-plan-badge-bg: var(--plan-badge-bg);
+  --color-plan-badge-fg: var(--plan-badge-fg);
+  --color-subscription-heading: var(--subscription-heading);
+  --color-subscription-muted: var(--subscription-muted);
+  --color-subscription-border: var(--subscription-border);
+  --color-subscription-accent: var(--subscription-accent);
+  --color-subscription-accent-fg: var(--subscription-accent-fg);
+  --color-subscription-accent-bright: var(--subscription-accent-bright);
+  --color-subscription-progress-track: var(--subscription-progress-track);*/
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --font-sans: "Inter", "system-ui", "sans-serif";
+}
+
+@layer base {
+  :root {
+    --theme-transition-duration: 250ms;
+
+    --background: #ffffff;
+    --foreground: #020617;
+    --card: #ffffff;
+    --card-foreground: #020617;
+    --popover: #ffffff;
+    --popover-foreground: #020617;
+    --primary: #0f172a;
+    --primary-foreground: #f8fafc;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #0f172a;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --accent: #f1f5f9;
+    --accent-foreground: #0f172a;
+    --destructive: #ef4444;
+    --destructive-foreground: #f8fafc;
+    --destructive-solid-foreground: #f8fafc;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #94a3b8;
+    --radius: 0.5rem;
+
+    --app-header-height: 60px;
+
+    --sidebar-bg: #f1f5f94d;
+    /*--mobile-chrome-bg: #f1f5f9;*/
+
+    /*--alpha-toast-bg: #fff0f0;
+    --alpha-toast-border: #ffe0e1;
+    --alpha-toast-foreground: #e60000;*/
+
+    /*--alpha-badge-bg: #feebec;
+    --alpha-badge-fg: #dc3e42;*/
+
+    /*--plan-badge-bg: #171717;
+    --plan-badge-fg: #ffffff;*/
+
+    /*--subscription-heading: #171717;
+    --subscription-muted: #737373;
+    --subscription-border: #e5e5e5;
+    --subscription-accent: #171717;
+    --subscription-accent-fg: #ffffff;
+    --subscription-accent-bright: #404040;
+    --subscription-progress-track: #f5f5f5;*/
+  }
+
+  .dark {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --card: #09090b;
+    --card-foreground: #fafafa;
+    --popover: #09090b;
+    --popover-foreground: #fafafa;
+    --primary: #fafafa;
+    --primary-foreground: #18181b;
+    --secondary: #27272a;
+    --secondary-foreground: #fafafa;
+    --muted: #27272a;
+    --muted-foreground: #a1a1aa;
+    --accent: #27272a;
+    --accent-foreground: #fafafa;
+    --destructive: #ef4444;
+    --destructive-foreground: #fafafa;
+    --destructive-solid-foreground: #fafafa;
+    --border: #3f3f46;
+    --input: #3f3f46;
+    --ring: #d4d4d8;
+
+    --sidebar-bg: #18181b4d;
+    /*--mobile-chrome-bg: #18181b;*/
+
+    /*--alpha-toast-bg: #2d0607;
+    --alpha-toast-border: #4d0408;
+    --alpha-toast-foreground: #ff9ea1;*/
+
+    /*--alpha-badge-bg: #2d0607;
+    --alpha-badge-fg: #ff9ea1;*/
+
+    /*--plan-badge-bg: #fafafa;
+    --plan-badge-fg: #0a0a0a;*/
+
+    /*--subscription-heading: #fafafa;
+    --subscription-muted: #a3a3a3;
+    --subscription-border: #262626;
+    --subscription-accent: #fafafa;
+    --subscription-accent-fg: #0a0a0a;
+    --subscription-accent-bright: #d4d4d4;
+    --subscription-progress-track: #262626;*/
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    @apply pressable;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--theme-transition-duration);
+    animation-timing-function: ease-in-out;
+  }
+
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-property:
+      color, background-color, border-color, text-decoration-color, fill,
+      stroke, outline-color, box-shadow;
+    transition-duration: var(--theme-transition-duration) !important;
+    transition-timing-function: ease-in-out !important;
+    transition-delay: 0s !important;
+  }
+}
+
+@layer components {
+  .pressable {
+    @apply transition-transform duration-150 ease-out active:scale-[0.97] active:duration-75;
+  }
+}
+
+@utility pressable {
+  @apply transition-transform duration-150 ease-out active:scale-[0.97] active:duration-75;
+}
