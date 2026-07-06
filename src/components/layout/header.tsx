@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 import { SborkaLogo } from "@components/logo"
 import { buttonVariants } from "@components/ui/button"
 import { LanguageSwitcher } from "@components/language-switcher"
+import { ThemeSwitcher } from "@components/theme-switcher"
 
 export function Header() {
   const { t } = useTranslation()
@@ -23,6 +24,7 @@ export function Header() {
             <Link to="/">{t("header.console")}</Link>
           </nav>
           <LanguageSwitcher />
+          <ThemeSwitcher />
         </div>
       </div>
     </header>
