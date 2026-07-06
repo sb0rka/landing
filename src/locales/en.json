@@ -1,0 +1,33 @@
+{
+  "language": {
+    "ru": "Russian",
+    "en": "English",
+    "toggle": "Switch Language"
+  },
+  "a11y": {
+    "goToHome": "Go to Sborka homepage",
+    "gitHubRepo": "Our GitHub repository",
+    "telegramChannel": "Our Telegram channel",
+    "toggleLanguage": "Change interface language"
+  },
+  "header": {
+    "pricing": "Pricing",
+    "docs": "Documentation",
+    "deploy": "Deploy Project",
+    "console": "Console"
+  },
+  "hero": {
+    "title": "Launch PostgreSQL in a minute.",
+    "subtitle": "No SSH console. No engineer. No complexity.",
+    "description": "Sb0rka is a platform for deploying databases and agents in a secure environment. Connect your LLM models, organize team access to data, deploy open-source applications and other services.",
+    "availability": "We will take care of backups, telemetry, and availability.",
+    "cta": "Deploy Project",
+    "badge": "Free start ⋅ No credit card required ⋅ Launches in minutes"
+  },
+  "footer": {
+    "description": "Managed infrastructure for digital services: databases, secrets, and telemetry",
+    "status": "Status",
+    "docs": "Documentation",
+    "legal": "Legal Information"
+  }
+}
