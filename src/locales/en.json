@@ -29,5 +29,87 @@
     "status": "Status",
     "docs": "Documentation",
     "legal": "Legal Information"
+  },
+  "audience": {
+    "title": "Target Audience",
+    "subtitle": "Pilots ⋅ MVP ⋅ Bots & Assistants ⋅ SaaS ⋅ AI Agents ⋅ Test Environments"
+  },
+  "security": {
+    "title": "Your data is protected on servers in Russia",
+    "subtitle": "Automatic backups ⋅ Project isolation"
+  },
+  "features": {
+    "items": {
+      "postgres": {
+        "title": "PostgreSQL",
+        "paragraphs": [
+          "PostgreSQL cluster on demand.",
+          "Minimal configuration. Fast deployment. Ready-to-use connection string.",
+          "Automatic backups, telemetry, and state control."
+        ]
+      },
+      "ai": {
+        "title": "AI Agent",
+        "paragraphs": [
+          "AI agent for working with data.",
+          "Communicate with data in natural language, run SQL queries and get results.",
+          "Control of agent actions and history keeping."
+        ]
+      },
+      "secrets": {
+        "title": "Secrets",
+        "paragraphs": [
+          "Encrypted secrets storage.",
+          "Store passwords, API keys, tokens, and environment variables inside the project.",
+          "Access control and role management."
+        ]
+      }
+    }
+  },
+  "pricing": {
+    "cards": {
+      "free": {
+        "title": "Free",
+        "description": "Ideal for personal projects and prototypes.",
+        "price": "0₽",
+        "period": "",
+        "features": [
+          "1 project and 1 PostgreSQL",
+          "1 vCPU / 0.5 GB RAM",
+          "0.5 GB disk",
+          "5 GB bandwidth",
+          "Support"
+        ],
+        "cta": "Start for free"
+      },
+      "start": {
+        "title": "Start",
+        "description": "Aiming for growth and when stability is needed.",
+        "price": "900₽",
+        "period": "/mo",
+        "features": [
+          "2 projects and 2 PostgreSQL",
+          "1 vCPU / 0.5 GB RAM",
+          "8 GB disk",
+          "200 GB bandwidth",
+          "7-day backup storage",
+          "Support and SLA"
+        ],
+        "cta": "Choose plan"
+      },
+      "custom": {
+        "title": "Enterprise",
+        "description": "Scale resources to match your business needs.",
+        "price": "On request",
+        "period": "",
+        "features": [
+          "Additional PostgreSQL",
+          "Increase CPU and RAM",
+          "Add storage and bandwidth",
+          "Extend backups and retention"
+        ],
+        "cta": "Contact us"
+      }
+    }
   }
 }
