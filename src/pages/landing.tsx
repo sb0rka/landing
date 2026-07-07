@@ -3,6 +3,7 @@ import { Audience } from "@/sections/audience"
 import { Features } from "@/sections/features"
 import { Security } from "@/sections/security"
 import { Pricing } from "@/sections/pricing"
+import { ENV } from "@/lib/config"
 
 export function LandingPage() {
   return (
@@ -11,7 +12,7 @@ export function LandingPage() {
       <Audience />
       <Features />
       <Security />
-      <Pricing />
+      {!ENV.FEATURES.hidePrice && <Pricing />}
     </div>
   )
 }
