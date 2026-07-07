@@ -10,61 +10,73 @@ export function Footer() {
   return (
     <footer className="border-border flex shrink-0 items-center justify-between border-t pt-20 pb-6">
       <div className="mx-auto w-full max-w-6xl flex-1 items-center justify-between px-4 md:px-8">
-        <div className="flex justify-between">
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:gap-0">
+          <div className="flex max-w-sm flex-col gap-3">
             <SborkaLogo />
-            <p className="text-muted-foreground">{t("footer.description")}</p>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+              {t("footer.description")}
+            </p>
           </div>
-          <div className="flex justify-between gap-6">
-            <ul className="space-y-2 text-sm">
+          <div className="flex flex-wrap items-start gap-8 sm:gap-16">
+            <ul className="space-y-3.5 text-sm">
               <li>
                 <Link
                   to="/"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-muted-foreground hover:text-foreground font-medium transition-colors"
                 >
                   {t("footer.status")}
                 </Link>
               </li>
               <li>
-                <Link
-                  to="https://docs.sb0rka.com"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
+                <a
+                  href="https://docs.sb0rka.com"
+                  className="text-muted-foreground hover:text-foreground font-medium transition-colors"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {t("footer.docs")}
-                </Link>
+                </a>
               </li>
               <li>
                 <Link
                   to="/legal"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-muted-foreground hover:text-foreground font-medium transition-colors"
                 >
                   {t("footer.legal")}
                 </Link>
               </li>
             </ul>
-            <div className="flex gap-2 text-2xl">
-              <Link
-                to="https://github.com/sb0rka/sb0rka"
+            <div className="flex gap-4 text-2xl">
+              <a
+                href="https://github.com/sb0rka/sb0rka"
                 aria-label={t("footer.gitHubRepo")}
                 target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 <IoLogoGithub />
-              </Link>
-              <Link
-                to="/"
+              </a>
+              <a
+                href="https://t.me/sb0rka"
                 aria-label={t("footer.telegramChannel")}
                 target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 <BsTelegram />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="text-muted-foreground mt-5 flex justify-between">
+        <div className="text-muted-foreground border-border/60 mt-12 flex flex-col justify-between gap-4 border-t pt-6 text-xs font-medium sm:flex-row">
           <span>2026 © Sb0rka</span>
-          <span>contact@sb0rka.ru</span>
+          <a
+            href={`mailto:contact@sb0rka.ru`}
+            className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
+          >
+            contact@sb0rka.ru
+          </a>
         </div>
       </div>
     </footer>
