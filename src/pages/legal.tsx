@@ -1,0 +1,78 @@
+import { useTranslation } from "react-i18next"
+import { ENV } from "@/lib/config"
+
+export function LegalPage() {
+  const { t } = useTranslation()
+
+  return (
+    <div className="flex w-full flex-col gap-10 py-10">
+      <div className="flex flex-col gap-5">
+        <h1 className="text-2xl font-bold">{t("legalPage.title")}</h1>
+        <ul className="space-y-2 text-sm">
+          <li>{ENV.LEGAL.entity}</li>
+          <li>
+            {t("legalPage.inn")} {ENV.LEGAL.inn}
+          </li>
+          <li>
+            {t("legalPage.email")}:{" "}
+            <a href={`mailto:${ENV.LEGAL.email}`}>{ENV.LEGAL.email}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <h3 className="font-bold">{t("legalPage.documents")}</h3>
+        <ul className="space-y-2 text-sm">
+          {ENV.LEGAL.privacyUrl && (
+            <li>
+              <a
+                href={ENV.LEGAL.privacyUrl}
+                className="hover:text-muted-foreground underline transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("legalPage.privacy")}
+              </a>
+            </li>
+          )}
+          {ENV.LEGAL.cookieUrl && (
+            <li>
+              <a
+                href={ENV.LEGAL.cookieUrl}
+                className="hover:text-muted-foreground underline transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("legalPage.cookies")}
+              </a>
+            </li>
+          )}
+          {ENV.LEGAL.termsUrl && (
+            <li>
+              <a
+                href={ENV.LEGAL.termsUrl}
+                className="hover:text-muted-foreground underline transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("legalPage.terms")}
+              </a>
+            </li>
+          )}
+          {ENV.LEGAL.offerUrl && (
+            <li>
+              <a
+                href={ENV.LEGAL.offerUrl}
+                className="hover:text-muted-foreground underline transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("legalPage.offer")}
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+  )
+}

@@ -111,5 +111,15 @@
         "cta": "Contact us"
       }
     }
+  },
+  "legalPage": {
+    "title": "Legal Information",
+    "documents": "Documents",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookie Policy",
+    "terms": "Terms of Service",
+    "offer": "Public Offer",
+    "inn": "Taxpayer ID (INN)",
+    "email": "Email"
   }
 }
