@@ -16,12 +16,16 @@ export function Header() {
         </Link>
         <div className="flex gap-5">
           <nav className="flex items-center gap-5 text-sm">
-            <Link to="/">{t("header.pricing")}</Link>
-            <Link to="/">{t("header.docs")}</Link>
+            <a href="/#pricing">{t("header.pricing")}</a>
+            <Link to="https://docs.sb0rka.com" target="_blank">
+              {t("header.docs")}
+            </Link>
             <Link to="/" className={buttonVariants({ variant: "default" })}>
               {t("header.deploy")}
             </Link>
-            <Link to="/">{t("header.console")}</Link>
+            <Link to="https://console.sb0rka.ru" target="_blank">
+              {t("header.console")}
+            </Link>
           </nav>
           <LanguageSwitcher />
           <ThemeSwitcher />

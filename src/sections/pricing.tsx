@@ -79,7 +79,10 @@ export function Pricing() {
   ]
 
   return (
-    <section className="grid w-full grid-cols-1 items-stretch gap-5 md:grid-cols-3">
+    <section
+      id="pricing"
+      className="grid w-full grid-cols-1 items-stretch gap-5 md:grid-cols-3"
+    >
       {plans.map((plan) => {
         const features = t(`pricing.cards.${plan.key}.features`, {
           returnObjects: true,

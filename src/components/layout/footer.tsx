@@ -27,15 +27,16 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/"
+                  to="https://docs.sb0rka.com"
                   className="text-muted-foreground hover:text-foreground transition-colors"
+                  target="_blank"
                 >
                   {t("footer.docs")}
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/"
+                  to="/legal"
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {t("footer.legal")}
@@ -43,10 +44,18 @@ export function Footer() {
               </li>
             </ul>
             <div className="flex gap-2 text-2xl">
-              <Link to="/" aria-label={t("footer.gitHubRepo")}>
+              <Link
+                to="https://github.com/sb0rka/sb0rka"
+                aria-label={t("footer.gitHubRepo")}
+                target="_blank"
+              >
                 <IoLogoGithub />
               </Link>
-              <Link to="/" aria-label={t("footer.telegramChannel")}>
+              <Link
+                to="/"
+                aria-label={t("footer.telegramChannel")}
+                target="_blank"
+              >
                 <BsTelegram />
               </Link>
             </div>
