@@ -2,7 +2,8 @@ import { Link } from "react-router"
 import { useTranslation } from "react-i18next"
 import { IoLogoGithub } from "react-icons/io"
 import { BsTelegram } from "react-icons/bs"
-import { SborkaLogo } from "../logo"
+import { LuExternalLink } from "react-icons/lu"
+import { LogoLink } from "../logo"
 
 export function Footer() {
   const { t } = useTranslation()
@@ -12,7 +13,7 @@ export function Footer() {
       <div className="mx-auto w-full max-w-6xl flex-1 items-center justify-between px-4 md:px-8">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:gap-0">
           <div className="flex max-w-sm flex-col gap-3">
-            <SborkaLogo />
+            <LogoLink />
             <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
               {t("footer.description")}
             </p>
@@ -20,21 +21,14 @@ export function Footer() {
           <div className="flex flex-wrap items-start gap-8 sm:gap-16">
             <ul className="space-y-3.5 text-sm">
               <li>
-                <Link
-                  to="/"
-                  className="text-muted-foreground hover:text-foreground font-medium transition-colors"
-                >
-                  {t("footer.status")}
-                </Link>
-              </li>
-              <li>
                 <a
                   href="https://docs.sb0rka.com"
-                  className="text-muted-foreground hover:text-foreground font-medium transition-colors"
+                  className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-medium transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {t("footer.docs")}
+                  <LuExternalLink className="text-xs" />
                 </a>
               </li>
               <li>

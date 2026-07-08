@@ -1,4 +1,31 @@
+import { Link } from "react-router"
+import { useTranslation } from "react-i18next"
 import { cn } from "@/lib/utils"
+
+export function useHandleLogoClick() {
+  return (e: React.MouseEvent) => {
+    if (window.location.pathname === "/") {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
+  }
+}
+
+export function LogoLink({ className }: { className?: string }) {
+  const { t } = useTranslation()
+  const handleLogoClick = useHandleLogoClick()
+
+  return (
+    <Link
+      to="/"
+      onClick={handleLogoClick}
+      aria-label={t("a11y.goToHome")}
+      className={className}
+    >
+      <SborkaLogo />
+    </Link>
+  )
+}
 
 /** Icon-only mark for collapsed sidebar (matches design system node 2882:45188). */
 export function SborkaLogoMark({ className }: { className?: string }) {

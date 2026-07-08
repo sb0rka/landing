@@ -14,7 +14,8 @@
     "pricing": "Pricing",
     "docs": "Documentation",
     "deploy": "Deploy Project",
-    "console": "Console"
+    "console": "Console",
+    "toggleTheme": "Toggle theme"
   },
   "hero": {
     "title": "Launch PostgreSQL in a minute.",

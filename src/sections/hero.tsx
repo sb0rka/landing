@@ -1,4 +1,3 @@
-import { Link } from "react-router"
 import { useTranslation } from "react-i18next"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -18,12 +17,14 @@ export function Hero() {
           <p>{t("hero.description")}</p>
           <p>{t("hero.availability")}</p>
         </div>
-        <Link
-          to="/"
+        <a
+          href="https://console.sb0rka.ru/register"
+          target="_blank"
+          rel="noopener noreferrer"
           className={cn("my-6", buttonVariants({ variant: "default" }))}
         >
           {t("hero.cta")}
-        </Link>
+        </a>
         <p className="text-muted-foreground text-sm">{t("hero.badge")}</p>
       </div>
       <TerminalDemo />

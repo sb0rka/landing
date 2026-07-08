@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import { LuExternalLink } from "react-icons/lu"
 import { ENV } from "@/lib/config"
 
 export function LegalPage() {
@@ -15,7 +16,12 @@ export function LegalPage() {
           </li>
           <li>
             {t("legalPage.email")}:{" "}
-            <a href={`mailto:${ENV.LEGAL.email}`}>{ENV.LEGAL.email}</a>
+            <a
+              href={`mailto:${ENV.LEGAL.email}`}
+              className="hover:text-muted-foreground underline transition-colors"
+            >
+              {ENV.LEGAL.email}
+            </a>
           </li>
         </ul>
       </div>
@@ -27,11 +33,12 @@ export function LegalPage() {
             <li>
               <a
                 href={ENV.LEGAL.privacyUrl}
-                className="hover:text-muted-foreground underline transition-colors"
+                className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {t("legalPage.privacy")}
+                <LuExternalLink className="text-xs opacity-75" />
               </a>
             </li>
           )}
@@ -39,11 +46,12 @@ export function LegalPage() {
             <li>
               <a
                 href={ENV.LEGAL.cookieUrl}
-                className="hover:text-muted-foreground underline transition-colors"
+                className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {t("legalPage.cookies")}
+                <LuExternalLink className="text-xs opacity-75" />
               </a>
             </li>
           )}
@@ -51,11 +59,12 @@ export function LegalPage() {
             <li>
               <a
                 href={ENV.LEGAL.termsUrl}
-                className="hover:text-muted-foreground underline transition-colors"
+                className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {t("legalPage.terms")}
+                <LuExternalLink className="text-xs opacity-75" />
               </a>
             </li>
           )}
@@ -63,11 +72,12 @@ export function LegalPage() {
             <li>
               <a
                 href={ENV.LEGAL.offerUrl}
-                className="hover:text-muted-foreground underline transition-colors"
+                className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {t("legalPage.offer")}
+                <LuExternalLink className="text-xs opacity-75" />
               </a>
             </li>
           )}

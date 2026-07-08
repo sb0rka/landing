@@ -1,8 +1,7 @@
 import { useState } from "react"
-import { Link } from "react-router"
 import { useTranslation } from "react-i18next"
 import { LuMenu } from "react-icons/lu"
-import { SborkaLogo } from "@components/logo"
+import { LogoLink } from "@components/logo"
 import { Button, buttonVariants } from "@components/ui/button"
 import { LanguageSwitcher } from "@components/language-switcher"
 import { ThemeSwitcher } from "@components/theme-switcher"
@@ -50,8 +49,10 @@ function MobileMenu({ isOpen, toggleMenu }: MobileMenuProps) {
 
         <div className="border-border/60 my-1 border-t" />
 
-        <Link
-          to="/"
+        <a
+          href="https://console.sb0rka.ru/register"
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={toggleMenu}
           className={cn(
             buttonVariants({ variant: "default" }),
@@ -59,7 +60,7 @@ function MobileMenu({ isOpen, toggleMenu }: MobileMenuProps) {
           )}
         >
           {t("header.deploy")}
-        </Link>
+        </a>
       </nav>
     </>
   )
@@ -74,16 +75,9 @@ export function Header() {
   }
 
   return (
-    <header className="border-border bg-background relative sticky top-0 z-50 flex h-[var(--app-header-height)] shrink-0 items-center justify-between border-b">
+    <header className="border-border bg-background sticky top-0 z-50 flex h-[var(--app-header-height)] shrink-0 items-center justify-between border-b">
       <div className="mx-auto flex w-full max-w-6xl flex-1 items-center justify-between px-4 md:px-8">
-        <Link
-          to="/"
-          aria-label={t("a11y.goToHome")}
-          onClick={() => setIsOpen(false)}
-        >
-          <SborkaLogo />
-        </Link>
-
+        <LogoLink />
         <div className="flex items-center gap-2 md:gap-5">
           <nav className="hidden items-center gap-5 text-sm md:flex">
             <a
@@ -100,9 +94,14 @@ export function Header() {
             >
               {t("header.docs")}
             </a>
-            <Link to="/" className={buttonVariants({ variant: "default" })}>
+            <a
+              href="https://console.sb0rka.ru/register"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: "default" })}
+            >
               {t("header.deploy")}
-            </Link>
+            </a>
             <a
               href="https://console.sb0rka.ru"
               target="_blank"
@@ -121,7 +120,7 @@ export function Header() {
               variant="ghost"
               size="icon"
               onClick={toggleMenu}
-              className="aspect-square cursor-pointer rounded-full text-xl"
+              className="aspect-square rounded-full text-xl"
               aria-label="Toggle menu"
             >
               <LuMenu />
