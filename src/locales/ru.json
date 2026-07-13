@@ -124,37 +124,6 @@
     "email": "Email"
   },
   "terminalDemo": {
-    "agentTitle": "[×] [-] [o] LLM_AGENT",
-    "agentActive": "● Активен",
-    "promptLabel": "ЗАПРОС:",
-    "promptText": "Покажи клиентов с ростом платежей и риском оттока за последние 30 дней",
-    "planLabel": "ПЛАН:",
-    "planItems": [
-      "1. проверка доступа",
-      "2. анализ схемы",
-      "3. генерация SQL",
-      "4. валидация политик",
-      "5. запуск read-only запроса"
-    ],
-    "sandboxTitle": "[×] ENGINE_SANDBOX",
-    "sandboxStatus": "СТАТУС: РАБОТА АГЕНТА...",
-    "sandboxCpu": "CPU: 1 vCPU",
-    "sandboxToken": "ТОКЕН: ttl 12м",
-    "sandboxScope": "ОБЛАСТЬ: sales.read",
-    "sandboxSpecs": "RAM: 0.5 ГБ / SLA: 99.9%",
-    "dbTitle": "[×] POSTGRES_DB",
-    "dbPort": "ПОРТ: 5432",
-    "dbResult": "РЕЗУЛЬТАТ ЗАПРОСА (200 OK):",
-    "dbCols": {
-      "region": "регион",
-      "revenue": "выручка",
-      "delta": "изменение"
-    },
-    "dbRows": [
-      { "region": "Москва", "revenue": "₽4.8M", "delta": "+18%" },
-      { "region": "СПб", "revenue": "₽2.1M", "delta": "+7%" },
-      { "region": "Казань", "revenue": "₽1.4M", "delta": "-3%" }
-    ],
-    "dbFooter": "Задержка: 18мс | Строк: 3"
+    "ariaLabel": "Четыре источника данных безопасности проходят через три изолированные задачи Sb0rka и формируют структурированный граф расследования"
   }
 }

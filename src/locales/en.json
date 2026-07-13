@@ -124,37 +124,6 @@
     "email": "Email"
   },
   "terminalDemo": {
-    "agentTitle": "[×] [-] [o] LLM_AGENT",
-    "agentActive": "● Active",
-    "promptLabel": "PROMPT:",
-    "promptText": "Show clients with payment growth and churn risk over the last 30 days",
-    "planLabel": "PLAN:",
-    "planItems": [
-      "1. verify access",
-      "2. inspect schema",
-      "3. generate SQL",
-      "4. validate policy",
-      "5. run read-only query"
-    ],
-    "sandboxTitle": "[×] ENGINE_SANDBOX",
-    "sandboxStatus": "STATUS: AGENT RUN...",
-    "sandboxCpu": "CPU: 1 vCPU",
-    "sandboxToken": "TOKEN: ttl 12m",
-    "sandboxScope": "SCOPE: sales.read",
-    "sandboxSpecs": "RAM: 0.5 GB / SLA: 99.9%",
-    "dbTitle": "[×] POSTGRES_DB",
-    "dbPort": "PORT: 5432",
-    "dbResult": "QUERY RESULT (200 OK):",
-    "dbCols": {
-      "region": "region",
-      "revenue": "revenue",
-      "delta": "delta"
-    },
-    "dbRows": [
-      { "region": "Moscow", "revenue": "₽4.8M", "delta": "+18%" },
-      { "region": "SPb", "revenue": "₽2.1M", "delta": "+7%" },
-      { "region": "Kazan", "revenue": "₽1.4M", "delta": "-3%" }
-    ],
-    "dbFooter": "Latency: 18ms | Rows: 3"
+    "ariaLabel": "Four security data sources flow through three isolated Sb0rka execution jobs into a structured investigation graph"
   }
 }
