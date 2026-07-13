@@ -4,13 +4,13 @@ import type { IconType } from "react-icons"
 import {
   LuArrowDown,
   LuArrowRight,
-  LuGitBranch,
+  LuDatabase,
   LuGrid2X2,
   LuMonitor,
   LuNetwork,
+  LuPlug,
   LuShield,
   LuSquareTerminal,
-  LuWaypoints,
 } from "react-icons/lu"
 import { useTranslation } from "react-i18next"
 
@@ -27,6 +27,7 @@ interface PanelHeaderProps {
   title: string
   meta: string
   active: boolean
+  checked: boolean
   tone: "amber" | "teal"
 }
 
@@ -68,22 +69,22 @@ const JOB_MODULES: Array<
   Pick<JobModuleProps, "label" | "icon" | "job" | "className">
 > = [
   {
-    label: "CORRELATION",
-    icon: LuWaypoints,
+    label: "SQL QUERY",
+    icon: LuDatabase,
     job: "JOB-01",
     className: "top-1 left-[31%] w-[38%]",
   },
   {
-    label: "SQL / PYTHON",
+    label: "PYTHON / CMD",
     icon: LuSquareTerminal,
     job: "JOB-02",
-    className: "bottom-1 left-[7%] w-[41%]",
+    className: "bottom-4 left-[7%] w-[41%]",
   },
   {
-    label: "CONTEXT BUILD",
-    icon: LuGitBranch,
+    label: "SKILL / MCP CALL",
+    icon: LuPlug,
     job: "JOB-03",
-    className: "right-[7%] bottom-1 w-[41%]",
+    className: "right-[7%] bottom-4 w-[41%]",
   },
 ]
 
@@ -117,7 +118,7 @@ const GRAPH_NODES: Array<
   },
 ]
 
-function PanelHeader({ title, meta, active, tone }: PanelHeaderProps) {
+function PanelHeader({ title, meta, active, checked, tone }: PanelHeaderProps) {
   const activeText =
     tone === "amber"
       ? "text-amber-600 dark:text-amber-400"
@@ -126,11 +127,21 @@ function PanelHeader({ title, meta, active, tone }: PanelHeaderProps) {
     tone === "amber"
       ? "bg-amber-500 dark:bg-amber-400"
       : "bg-teal-600 dark:bg-teal-400"
+  const markerColor = active
+    ? `${activeText} motion-safe:animate-pulse`
+    : checked
+      ? "text-foreground"
+      : "text-muted-foreground/50"
 
   return (
     <div className="border-border/70 text-muted-foreground flex h-8 shrink-0 items-center justify-between gap-1 border-b pb-2 text-[8px] sm:text-[9px]">
-      <span className="text-foreground min-w-0 truncate font-semibold tracking-[-0.02em]">
-        {title}
+      <span className="flex min-w-0 items-center gap-1 font-semibold tracking-[-0.02em]">
+        <span
+          className={`shrink-0 transition-colors duration-300 ${markerColor}`}
+        >
+          {checked ? "[x]" : "[ ]"}
+        </span>
+        <span className="text-foreground truncate">{title}</span>
       </span>
       <span
         className={`flex shrink-0 items-center gap-1 whitespace-nowrap transition-colors duration-300 ${
@@ -361,11 +372,12 @@ export function TerminalDemo() {
   const sourceActive = activeStage === 0
   const jobsActive = activeStage === 1
   const graphActive = activeStage === 2
+  const checkedStageCount = activeStage < 0 ? 3 : activeStage + 1
   const jobStatus =
     activeStage === 0
       ? "СТАТУС: ОЖИДАЕТ ЗАПУСКА"
       : activeStage === 2
-        ? "СТАТУС: КОНТЕКСТ СОБРАН"
+        ? "СТАТУС: КОНТЕКСТ НАСЫЩЕН"
         : "СТАТУС: ВЫПОЛНЯЕТСЯ"
   const progress =
     activeStage === 0 ? "14%" : activeStage === 2 ? "100%" : "38%"
@@ -388,9 +400,10 @@ export function TerminalDemo() {
           }`}
         >
           <PanelHeader
-            title="[x] СБОР СОБЫТИЙ"
-            meta="ИСТОЧНИКИ: 4"
+            title="ИСТОЧНИКИ СОБЫТИЙ"
+            meta="ПОДКЛЮЧЕНИЙ: 4"
             active={sourceActive}
+            checked={checkedStageCount > 0}
             tone="amber"
           />
 
@@ -476,9 +489,10 @@ export function TerminalDemo() {
           }`}
         >
           <PanelHeader
-            title="[x] SB0RKA: ИСПОЛНЯЮЩИЙ КОНТУР"
+            title="ИСПОЛНЯЮЩИЙ КОНТУР"
             meta="ЗАПУЩЕНО ЗАДАЧ: N"
             active={jobsActive}
+            checked={checkedStageCount > 1}
             tone="teal"
           />
 
@@ -491,12 +505,12 @@ export function TerminalDemo() {
               aria-hidden="true"
             >
               <AnimatedRoute
-                d="M0 82H13 M13 82H60V34H81 M13 82H18V129 M13 82H130V129H137 M180 34H246V82H260 M124 129H130V88H246 M243 129H246V82"
+                d="M0 82H190 M60 82V34H81 M71 82V90 M190 82V90 M180 34H250V156 M71 148V156H250 M190 148V156 M250 82H260"
                 active={jobsActive}
                 tone="teal"
               />
               <motion.circle
-                cx="13"
+                cx="4"
                 cy="82"
                 fill="currentColor"
                 className={
@@ -517,7 +531,7 @@ export function TerminalDemo() {
                 }
               />
               <motion.circle
-                cx="246"
+                cx="256"
                 cy="82"
                 fill="currentColor"
                 className={
@@ -597,9 +611,10 @@ export function TerminalDemo() {
           }`}
         >
           <PanelHeader
-            title="[x] SB0RKA: КАРТА РАССЛЕДОВАНИЯ"
+            title="КАРТА РАССЛЕДОВАНИЯ"
             meta="КОНТЕКСТ СОБРАН"
             active={graphActive}
+            checked={checkedStageCount > 2}
             tone="teal"
           />
 
@@ -611,8 +626,30 @@ export function TerminalDemo() {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
+              <AnimatedRoute d="M0 95H81" active={graphActive} tone="teal" />
+              <motion.circle
+                cx="4"
+                cy="95"
+                fill="currentColor"
+                className={
+                  graphActive
+                    ? "text-teal-600 dark:text-teal-400"
+                    : "text-muted-foreground/40"
+                }
+                initial={false}
+                animate={
+                  graphActive
+                    ? { r: [2.5, 4, 2.5], opacity: [0.55, 1, 0.55] }
+                    : { r: 2.5, opacity: 0.7 }
+                }
+                transition={
+                  graphActive
+                    ? { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
+                    : { duration: 0.2 }
+                }
+              />
               <motion.path
-                d="M0 95H130 M130 95L44 18 M130 95L211 18 M130 95H223 M130 95L213 173 M130 95L44 173"
+                d="M130 95L44 18 M130 95L211 18 M130 95H223 M130 95L213 173 M130 95L44 173"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1"
