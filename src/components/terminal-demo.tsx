@@ -490,7 +490,7 @@ export function TerminalDemo() {
         >
           <PanelHeader
             title="ИСПОЛНЯЮЩИЙ КОНТУР"
-            meta="ЗАПУЩЕНО ЗАДАЧ: N"
+            meta="ЗАПУЩЕНО ЗАДАЧ: 3"
             active={jobsActive}
             checked={checkedStageCount > 1}
             tone="teal"
