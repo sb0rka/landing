@@ -25,6 +25,12 @@
     "cta": "Deploy Project",
     "badge": "Free start ⋅ No credit card required ⋅ Launches in minutes"
   },
+  "supported": {
+    "title": "Supported by",
+    "fasie": "FASIE",
+    "techlab": "TechLab mos.ru",
+    "itmo": "ITMO Accelerator"
+  },
   "footer": {
     "description": "Managed infrastructure for digital services: databases, secrets, and telemetry",
     "status": "Status",
