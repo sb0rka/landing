@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { TerminalDemo } from "@/components/terminal-demo"
 
 export function Hero() {
   const { t } = useTranslation()
@@ -27,7 +26,6 @@ export function Hero() {
         </a>
         <p className="text-muted-foreground text-sm">{t("hero.badge")}</p>
       </div>
-      <TerminalDemo />
     </section>
   )
 }
