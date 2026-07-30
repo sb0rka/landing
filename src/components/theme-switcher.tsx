@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { LuMoon, LuSun } from "react-icons/lu"
 import { useTranslation } from "react-i18next"
-import { Button } from "@components/ui/button"
+import { Button } from "@/components/ui/button"
 import { useTheme } from "./theme-provider"
 
 const iconTransition = {

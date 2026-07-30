@@ -1,10 +1,10 @@
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { LuMenu } from "react-icons/lu"
-import { LogoLink } from "@components/logo"
-import { Button, buttonVariants } from "@components/ui/button"
-import { LanguageSwitcher } from "@components/language-switcher"
-import { ThemeSwitcher } from "@components/theme-switcher"
+import { LogoLink } from "@/components/logo"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import { ThemeSwitcher } from "@/components/theme-switcher"
 import { cn } from "@/lib/utils"
 
 interface MobileMenuProps {

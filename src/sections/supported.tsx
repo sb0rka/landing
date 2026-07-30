@@ -19,7 +19,7 @@ export function Supported() {
           <img
             src="/tech-lab.png"
             alt={t("supported.techlab")}
-            className="h-15 w-auto object-contain opacity-80 contrast-125 grayscale invert-0 dark:brightness-200"
+            className="h-16 w-auto object-contain opacity-80 contrast-125 grayscale invert-0 dark:brightness-200"
           />
         </div>
 
