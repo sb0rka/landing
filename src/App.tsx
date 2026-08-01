@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router"
+import { BrowserRouter, Route, Routes } from "react-router-dom"
 import { LandingPage } from "@/pages/landing"
 import { LegalPage } from "./pages/legal"
 import { Layout } from "./components/layout/layout"
