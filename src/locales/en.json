@@ -11,24 +11,36 @@
     "toggleLanguage": "Change interface language"
   },
   "header": {
-    "pricing": "Pricing",
     "docs": "Documentation",
-    "deploy": "Deploy Project",
+    "cta": {
+      "ir": "Start Investigation",
+      "common": "Launch Agent"
+    },
     "console": "Console",
     "toggleTheme": "Toggle theme"
   },
   "hero": {
-    "title": "Launch PostgreSQL in a minute.",
-    "subtitle": "No SSH console. No engineer. No complexity.",
-    "description": "Sb0rka is a platform for deploying databases and agents in a secure environment. Connect your LLM models, organize team access to data, deploy open-source applications and other services.",
-    "availability": "We will take care of backups, telemetry, and availability.",
-    "cta": "Deploy Project",
-    "badge": "Free start ⋅ No credit card required ⋅ Launches in minutes"
+    "common": {
+      "title": "Launch AI agents\nin production.",
+      "subtitle": "Your models. Your infrastructure. Your execution scenarios.",
+      "description": "Sb0rka is a platform for securely running and orchestrating AI agents. Connect local or cloud LLM models, integrate data and tools. Agents run in isolated micro-VMs, are governed by access controls, and leave an action audit trail.",
+      "availability": "We'll take care of orchestration, isolation, secrets, telemetry, and availability.",
+      "cta": "Launch Agent",
+      "badge": "Cloud or your infrastructure. Local or external models."
+    },
+    "ir": {
+      "title": "Get a complete picture of the incident",
+      "subtitle": "No switching between security systems. No loss of investigation control.",
+      "description": "Sb0rka links events from SIEM, EDR, NDR, and other sources into a single verifiable investigation context. AI agents run repeatable checks, uncover relationships, and build a timeline in isolated sessions with temporary access only to approved data sources.",
+      "availability": "Reconstruct the attack chain and assess the blast radius — in one workspace.",
+      "cta": "Start Investigation",
+      "badge": "All agent actions are logged ⋅ Final decisions stay with the analyst"
+    }
   },
   "supported": {
     "title": "Supported by",
     "fasie": "FASIE",
-    "techlab": "TechLab mos.ru",
+    "imos": "imos mos.ru",
     "itmo": "ITMO Accelerator"
   },
   "footer": {
@@ -37,87 +49,9 @@
     "docs": "Documentation",
     "legal": "Legal Information"
   },
-  "audience": {
-    "title": "Target Audience",
-    "subtitle": "Pilots ⋅ MVP ⋅ Bots & Assistants ⋅ SaaS ⋅ AI Agents ⋅ Test Environments"
-  },
   "security": {
     "title": "Your data is protected on servers in Russia",
     "subtitle": "Automatic backups ⋅ Project isolation"
-  },
-  "features": {
-    "items": {
-      "postgres": {
-        "title": "PostgreSQL",
-        "paragraphs": [
-          "PostgreSQL cluster on demand.",
-          "Minimal configuration. Fast deployment. Ready-to-use connection string.",
-          "Automatic backups, telemetry, and state control."
-        ]
-      },
-      "ai": {
-        "title": "AI Agent",
-        "paragraphs": [
-          "AI agent for working with data.",
-          "Communicate with data in natural language, run SQL queries and get results.",
-          "Control of agent actions and history keeping."
-        ]
-      },
-      "secrets": {
-        "title": "Secrets",
-        "paragraphs": [
-          "Encrypted secrets storage.",
-          "Store passwords, API keys, tokens, and environment variables inside the project.",
-          "Access control and role management."
-        ]
-      }
-    }
-  },
-  "pricing": {
-    "cards": {
-      "free": {
-        "title": "Free",
-        "description": "Ideal for personal projects and prototypes.",
-        "price": "0₽",
-        "period": "",
-        "features": [
-          "1 project and 1 PostgreSQL",
-          "1 vCPU / 0.5 GB RAM",
-          "0.5 GB disk",
-          "5 GB bandwidth",
-          "Support"
-        ],
-        "cta": "Start for free"
-      },
-      "start": {
-        "title": "Start",
-        "description": "Aiming for growth and when stability is needed.",
-        "price": "900₽",
-        "period": "/mo",
-        "features": [
-          "2 projects and 2 PostgreSQL",
-          "1 vCPU / 0.5 GB RAM",
-          "8 GB disk",
-          "200 GB bandwidth",
-          "7-day backup storage",
-          "Support and SLA"
-        ],
-        "cta": "Choose plan"
-      },
-      "custom": {
-        "title": "Enterprise",
-        "description": "Scale resources to match your business needs.",
-        "price": "On request",
-        "period": "",
-        "features": [
-          "Additional PostgreSQL",
-          "Increase CPU and RAM",
-          "Add storage and bandwidth",
-          "Extend backups and retention"
-        ],
-        "cta": "Contact us"
-      }
-    }
   },
   "legalPage": {
     "title": "Legal Information",

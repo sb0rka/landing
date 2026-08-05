@@ -14,7 +14,7 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-10 md:flex-row md:gap-0">
           <div className="flex max-w-sm flex-col gap-3">
             <LogoLink />
-            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed whitespace-pre-line">
               {t("footer.description")}
             </p>
           </div>
@@ -64,7 +64,7 @@ export function Footer() {
         </div>
 
         <div className="text-muted-foreground border-border/60 mt-12 flex flex-col justify-between gap-4 border-t pt-6 text-xs font-medium sm:flex-row">
-          <span>2026 © Sb0rka</span>
+          <span>© 2026 ООО «СБ0РКА»</span>
           <a
             href={`mailto:contact@sb0rka.ru`}
             className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
