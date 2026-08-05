@@ -1,18 +1,20 @@
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { LuMenu } from "react-icons/lu"
+import { LuExternalLink, LuMenu } from "react-icons/lu"
 import { LogoLink } from "@components/logo"
 import { Button, buttonVariants } from "@components/ui/button"
 import { LanguageSwitcher } from "@components/language-switcher"
 import { ThemeSwitcher } from "@components/theme-switcher"
+import { useLandingVariant } from "@/lib/landing-variant"
 import { cn } from "@/lib/utils"
 
 interface MobileMenuProps {
   isOpen: boolean
   toggleMenu: () => void
+  ctaLabel: string
 }
 
-function MobileMenu({ isOpen, toggleMenu }: MobileMenuProps) {
+function MobileMenu({ isOpen, toggleMenu, ctaLabel }: MobileMenuProps) {
   const { t } = useTranslation()
 
   if (!isOpen) return null
@@ -22,20 +24,14 @@ function MobileMenu({ isOpen, toggleMenu }: MobileMenuProps) {
       <div className="fixed inset-0 z-40 md:hidden" onClick={toggleMenu} />
       <nav className="bg-background border-border absolute top-12 right-0 z-50 flex min-w-[240px] flex-col gap-4 rounded-lg border p-6 shadow-lg md:hidden">
         <a
-          href="/#pricing"
-          onClick={toggleMenu}
-          className="text-muted-foreground hover:text-foreground py-1 text-sm font-medium transition-colors"
-        >
-          {t("header.pricing")}
-        </a>
-        <a
           href="https://docs.sb0rka.com"
           target="_blank"
           rel="noopener noreferrer"
           onClick={toggleMenu}
-          className="text-muted-foreground hover:text-foreground py-1 text-sm font-medium transition-colors"
+          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 py-1 text-sm font-medium transition-colors"
         >
           {t("header.docs")}
+          <LuExternalLink className="text-xs" />
         </a>
         <a
           href="https://console.sb0rka.ru"
@@ -59,7 +55,7 @@ function MobileMenu({ isOpen, toggleMenu }: MobileMenuProps) {
             "w-full justify-center",
           )}
         >
-          {t("header.deploy")}
+          {ctaLabel}
         </a>
       </nav>
     </>
@@ -69,6 +65,8 @@ function MobileMenu({ isOpen, toggleMenu }: MobileMenuProps) {
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const { t } = useTranslation()
+  const variant = useLandingVariant()
+  const ctaLabel = t(`header.cta.${variant}`)
 
   function toggleMenu() {
     setIsOpen(!isOpen)
@@ -81,18 +79,13 @@ export function Header() {
         <div className="flex items-center gap-2 md:gap-5">
           <nav className="hidden items-center gap-5 text-sm md:flex">
             <a
-              href="/#pricing"
-              className="text-muted-foreground hover:text-foreground font-medium transition-colors"
-            >
-              {t("header.pricing")}
-            </a>
-            <a
               href="https://docs.sb0rka.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground font-medium transition-colors"
+              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-medium transition-colors"
             >
               {t("header.docs")}
+              <LuExternalLink className="text-xs" />
             </a>
             <a
               href="https://console.sb0rka.ru/register"
@@ -100,7 +93,7 @@ export function Header() {
               rel="noopener noreferrer"
               className={buttonVariants({ variant: "default" })}
             >
-              {t("header.deploy")}
+              {ctaLabel}
             </a>
             <a
               href="https://console.sb0rka.ru"
@@ -125,7 +118,11 @@ export function Header() {
             >
               <LuMenu />
             </Button>
-            <MobileMenu isOpen={isOpen} toggleMenu={toggleMenu} />
+            <MobileMenu
+              isOpen={isOpen}
+              toggleMenu={toggleMenu}
+              ctaLabel={ctaLabel}
+            />
           </div>
         </div>
       </div>

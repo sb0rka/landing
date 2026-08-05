@@ -8,7 +8,4 @@ export const ENV = {
     inn: import.meta.env.VITE_LEGAL_INN || "",
     email: import.meta.env.VITE_LEGAL_EMAIL || "contact@sb0rka.ru",
   },
-  FEATURES: {
-    hidePrice: import.meta.env.VITE_SECTION_PRICE_HIDE === "true",
-  },
 } as const

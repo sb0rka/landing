@@ -8,7 +8,6 @@ interface ImportMetaEnv {
   readonly VITE_LEGAL_ENTITY: string
   readonly VITE_LEGAL_INN: string
   readonly VITE_LEGAL_EMAIL: string
-  readonly VITE_SECTION_PRICE_HIDE: string
 }
 
 interface ImportMeta {
