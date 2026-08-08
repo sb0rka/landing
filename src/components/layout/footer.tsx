@@ -18,6 +18,7 @@ export function Footer() {
               {t("footer.description")}
             </p>
           </div>
+
           <div className="flex flex-wrap items-start gap-8 sm:gap-16">
             <ul className="space-y-3.5 text-sm">
               <li>
@@ -40,6 +41,7 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
+
             <div className="flex gap-4 text-2xl">
               <a
                 href="https://github.com/sb0rka/sb0rka"
@@ -63,7 +65,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="text-muted-foreground border-border/60 mt-12 flex flex-col justify-between gap-4 border-t pt-6 text-xs font-medium sm:flex-row">
+        <div className="border-border/40 mt-10 border-t pt-6">
+          <p className="text-muted-foreground/80 max-w-3xl text-xs leading-relaxed">
+            {t("footer.grantNotice")}
+          </p>
+        </div>
+
+        <div className="text-muted-foreground border-border/60 mt-6 flex flex-col justify-between gap-4 border-t pt-6 text-xs font-medium sm:flex-row">
           <span>© 2026 ООО «СБ0РКА»</span>
           <a
             href={`mailto:contact@sb0rka.ru`}
