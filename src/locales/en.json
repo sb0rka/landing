@@ -13,8 +13,9 @@
   "header": {
     "docs": "Documentation",
     "cta": {
+      "common": "Launch Agent",
       "ir": "Start Investigation",
-      "common": "Launch Agent"
+      "data": "Deploy Project"
     },
     "console": "Console",
     "toggleTheme": "Toggle theme"
@@ -35,6 +36,14 @@
       "availability": "Reconstruct the attack chain and assess the blast radius — in one workspace.",
       "cta": "Start Investigation",
       "badge": "All agent actions are logged ⋅ Final decisions stay with the analyst"
+    },
+    "data": {
+      "title": "Launch PostgreSQL in a minute.",
+      "subtitle": "No SSH console. No engineer. No complexity.",
+      "description": "Sb0rka is a platform for deploying databases and agents in a secure environment. Connect your LLM models, organize team access to data, deploy open-source applications and other services.",
+      "availability": "We will take care of backups, telemetry, and availability.",
+      "cta": "Deploy Project",
+      "badge": "Free start ⋅ No credit card required ⋅ Launches in minutes"
     }
   },
   "supported": {
