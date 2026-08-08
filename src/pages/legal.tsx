@@ -10,19 +10,23 @@ export function LegalPage() {
       <div className="flex flex-col gap-5">
         <h1 className="text-2xl font-bold">{t("legalPage.title")}</h1>
         <ul className="space-y-2 text-sm">
-          <li>{ENV.LEGAL.entity}</li>
-          <li>
-            {t("legalPage.inn")} {ENV.LEGAL.inn}
-          </li>
-          <li>
-            {t("legalPage.email")}:{" "}
-            <a
-              href={`mailto:${ENV.LEGAL.email}`}
-              className="hover:text-muted-foreground underline transition-colors"
-            >
-              {ENV.LEGAL.email}
-            </a>
-          </li>
+          {ENV.LEGAL.entity && <li>{ENV.LEGAL.entity}</li>}
+          {ENV.LEGAL.inn && (
+            <li>
+              {t("legalPage.inn")} {ENV.LEGAL.inn}
+            </li>
+          )}
+          {ENV.LEGAL.email && (
+            <li>
+              {t("legalPage.email")}:{" "}
+              <a
+                href={`mailto:${ENV.LEGAL.email}`}
+                className="hover:text-muted-foreground underline transition-colors"
+              >
+                {ENV.LEGAL.email}
+              </a>
+            </li>
+          )}
         </ul>
       </div>
 
