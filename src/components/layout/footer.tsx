@@ -47,7 +47,7 @@ export function Footer() {
             <div className="flex gap-4 text-2xl">
               <a
                 href={t("footer.repository")}
-                aria-label={t("footer.repoAriaLabel")}
+                aria-label={t("a11y.repo")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
@@ -56,7 +56,7 @@ export function Footer() {
               </a>
               <a
                 href="https://t.me/sb0rka"
-                aria-label={t("footer.telegramChannel")}
+                aria-label={t("a11y.telegramChannel")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"

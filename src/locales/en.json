@@ -6,7 +6,7 @@
   },
   "a11y": {
     "goToHome": "Go to Sborka homepage",
-    "gitHubRepo": "Our GitHub repository",
+    "repo": "Our GitHub repository",
     "telegramChannel": "Our Telegram channel",
     "toggleLanguage": "Change interface language"
   },
@@ -47,7 +47,6 @@
     "description": "Managed infrastructure for digital services: databases, secrets, and telemetry",
     "grantNotice": "The project was implemented with the support of the Innovation Promotion Foundation under the 'Student Startup' program of the 'University Technological Entrepreneurship Platform' initiative within the 'Technologies' federal project",
     "repository": "https://github.com/sb0rka/sb0rka",
-    "repoAriaLabel": "Project source code on GitHub",
     "status": "Status",
     "docs": "Documentation",
     "legal": "Legal Information"
