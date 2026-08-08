@@ -4,9 +4,11 @@ import { IoLogoGithub } from "react-icons/io"
 import { BsTelegram } from "react-icons/bs"
 import { LuExternalLink } from "react-icons/lu"
 import { LogoLink } from "../logo"
+import { SourceCraftIcon } from "../source-craft-icon"
 
 export function Footer() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isRu = i18n.language?.startsWith("ru")
 
   return (
     <footer className="border-border flex shrink-0 items-center justify-between border-t pt-20 pb-6">
@@ -44,13 +46,13 @@ export function Footer() {
 
             <div className="flex gap-4 text-2xl">
               <a
-                href="https://github.com/sb0rka/sb0rka"
-                aria-label={t("footer.gitHubRepo")}
+                href={t("footer.repository")}
+                aria-label={t("footer.repoAriaLabel")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
               >
-                <IoLogoGithub />
+                {isRu ? <SourceCraftIcon /> : <IoLogoGithub />}
               </a>
               <a
                 href="https://t.me/sb0rka"
