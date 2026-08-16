@@ -10,6 +10,10 @@
     "telegramChannel": "Our Telegram channel",
     "toggleLanguage": "Change interface language"
   },
+  "links": {
+    "docs": "https://docs.sb0rka.com/en",
+    "repository": "https://github.com/sb0rka/sb0rka"
+  },
   "header": {
     "docs": "Documentation",
     "cta": {
@@ -55,7 +59,6 @@
   "footer": {
     "description": "Managed infrastructure for digital services: databases, secrets, and telemetry",
     "grantNotice": "The project was implemented with the support of the Innovation Promotion Foundation under the 'Student Startup' program of the 'University Technological Entrepreneurship Platform' initiative within the 'Technologies' federal project",
-    "repository": "https://github.com/sb0rka/sb0rka",
     "status": "Status",
     "docs": "Documentation",
     "legal": "Legal Information"

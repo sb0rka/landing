@@ -25,7 +25,7 @@ export function Footer() {
             <ul className="space-y-3.5 text-sm">
               <li>
                 <a
-                  href="https://docs.sb0rka.com"
+                  href={t("links.docs")}
                   className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-medium transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -46,7 +46,7 @@ export function Footer() {
 
             <div className="flex gap-4 text-2xl">
               <a
-                href={t("footer.repository")}
+                href={t("links.repository")}
                 aria-label={t("a11y.repo")}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -55,7 +55,7 @@ export function Footer() {
                 {isRu ? <SourceCraftIcon /> : <IoLogoGithub />}
               </a>
               <a
-                href="https://t.me/sb0rka"
+                href="https://t.me/sb0rkacloud"
                 aria-label={t("a11y.telegramChannel")}
                 target="_blank"
                 rel="noopener noreferrer"

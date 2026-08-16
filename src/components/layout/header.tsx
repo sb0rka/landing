@@ -79,7 +79,7 @@ export function Header() {
         <div className="flex items-center gap-2 md:gap-5">
           <nav className="hidden items-center gap-5 text-sm md:flex">
             <a
-              href="https://docs.sb0rka.com"
+              href={t("links.docs")}
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-medium transition-colors"
