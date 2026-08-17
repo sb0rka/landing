@@ -67,11 +67,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-border/40 mt-10 border-t pt-6">
-          <p className="text-muted-foreground/80 max-w-3xl text-xs leading-relaxed">
-            {t("footer.grantNotice")}
-          </p>
-        </div>
+        {isRu && (
+          <div className="border-border/40 mt-10 border-t pt-6">
+            <p className="text-muted-foreground/80 max-w-3xl text-xs leading-relaxed">
+              {t("footer.grantNotice")}
+            </p>
+          </div>
+        )}
 
         <div className="text-muted-foreground border-border/60 mt-6 flex flex-col justify-between gap-4 border-t pt-6 text-xs font-medium sm:flex-row">
           <span>© 2026 ООО «СБ0РКА»</span>
