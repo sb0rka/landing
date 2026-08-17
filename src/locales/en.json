@@ -1,123 +1,68 @@
 {
   "language": {
-    "ru": "Russian",
-    "en": "English",
     "toggle": "Switch Language"
   },
   "a11y": {
-    "goToHome": "Go to Sborka homepage",
-    "gitHubRepo": "Our GitHub repository",
+    "goToHome": "Go to Sb0rka homepage",
+    "repo": "Our GitHub repository",
     "telegramChannel": "Our Telegram channel",
     "toggleLanguage": "Change interface language"
   },
+  "links": {
+    "docs": "https://docs.sb0rka.com/en",
+    "repository": "https://github.com/sb0rka/sb0rka"
+  },
   "header": {
-    "pricing": "Pricing",
     "docs": "Documentation",
-    "deploy": "Deploy Project",
+    "cta": {
+      "agent": "Launch Agent",
+      "security": "Start Investigation",
+      "data": "Deploy Project"
+    },
     "console": "Console",
     "toggleTheme": "Toggle theme"
   },
   "hero": {
-    "title": "Launch PostgreSQL in a minute.",
-    "subtitle": "No SSH console. No engineer. No complexity.",
-    "description": "Sb0rka is a platform for deploying databases and agents in a secure environment. Connect your LLM models, organize team access to data, deploy open-source applications and other services.",
-    "availability": "We will take care of backups, telemetry, and availability.",
-    "cta": "Deploy Project",
-    "badge": "Free start ⋅ No credit card required ⋅ Launches in minutes"
+    "agent": {
+      "title": "Launch AI agents\nin production",
+      "subtitle": "Your models ⋅ Your execution scenarios",
+      "description": "Sb0rka is a platform for securely running and orchestrating AI agents. Connect local or cloud LLM models, integrate data and tools. Agents run in isolated micro-VMs, under access control, and leave a log of their actions.",
+      "availability": "We'll take care of orchestration, isolation, secrets, telemetry, and availability.",
+      "cta": "Launch Agent",
+      "badge": "Cloud or your own infrastructure ⋅ Local or external models"
+    },
+    "security": {
+      "title": "Get a complete picture of the incident",
+      "subtitle": "No switching between security systems ⋅ No loss of control over the investigation",
+      "description": "Sb0rka links events from SIEM, EDR, NDR, and other sources into a single verifiable investigation context. AI agents run repeatable checks, uncover relationships, and build a timeline in isolated sessions with temporary access only to approved data sources.",
+      "availability": "Reconstruct the attack chain and assess the scope — in one workspace.",
+      "cta": "Start Investigation",
+      "badge": "All agent actions are logged ⋅ The final decision stays with the analyst"
+    },
+    "data": {
+      "title": "Launch PostgreSQL in a minute",
+      "subtitle": "No SSH console ⋅ No engineer ⋅ No complexity",
+      "description": "Sb0rka is a platform for deploying databases and agents in a secure environment. Connect your LLM models, set up team access to data, and deploy open-source apps and other services.",
+      "availability": "We'll take care of backups, telemetry, and availability.",
+      "cta": "Deploy Project",
+      "badge": "Free to start ⋅ Live in a couple of minutes"
+    }
   },
   "supported": {
     "title": "Supported by",
     "fasie": "FASIE",
-    "techlab": "TechLab mos.ru",
-    "itmo": "ITMO Accelerator"
+    "imos": "IMOS",
+    "itmo": "ITMO University"
   },
   "footer": {
-    "description": "Managed infrastructure for digital services: databases, secrets, and telemetry",
-    "status": "Status",
+    "description": "Managed infrastructure and AI agents\nfor your digital service",
+    "grantNotice": "",
     "docs": "Documentation",
     "legal": "Legal Information"
   },
-  "audience": {
-    "title": "Target Audience",
-    "subtitle": "Pilots ⋅ MVP ⋅ Bots & Assistants ⋅ SaaS ⋅ AI Agents ⋅ Test Environments"
-  },
   "security": {
     "title": "Your data is protected on servers in Russia",
-    "subtitle": "Automatic backups ⋅ Project isolation"
-  },
-  "features": {
-    "items": {
-      "postgres": {
-        "title": "PostgreSQL",
-        "paragraphs": [
-          "PostgreSQL cluster on demand.",
-          "Minimal configuration. Fast deployment. Ready-to-use connection string.",
-          "Automatic backups, telemetry, and state control."
-        ]
-      },
-      "ai": {
-        "title": "AI Agent",
-        "paragraphs": [
-          "AI agent for working with data.",
-          "Communicate with data in natural language, run SQL queries and get results.",
-          "Control of agent actions and history keeping."
-        ]
-      },
-      "secrets": {
-        "title": "Secrets",
-        "paragraphs": [
-          "Encrypted secrets storage.",
-          "Store passwords, API keys, tokens, and environment variables inside the project.",
-          "Access control and role management."
-        ]
-      }
-    }
-  },
-  "pricing": {
-    "cards": {
-      "free": {
-        "title": "Free",
-        "description": "Ideal for personal projects and prototypes.",
-        "price": "0₽",
-        "period": "",
-        "features": [
-          "1 project and 1 PostgreSQL",
-          "1 vCPU / 0.5 GB RAM",
-          "0.5 GB disk",
-          "5 GB bandwidth",
-          "Support"
-        ],
-        "cta": "Start for free"
-      },
-      "start": {
-        "title": "Start",
-        "description": "Aiming for growth and when stability is needed.",
-        "price": "900₽",
-        "period": "/mo",
-        "features": [
-          "2 projects and 2 PostgreSQL",
-          "1 vCPU / 0.5 GB RAM",
-          "8 GB disk",
-          "200 GB bandwidth",
-          "7-day backup storage",
-          "Support and SLA"
-        ],
-        "cta": "Choose plan"
-      },
-      "custom": {
-        "title": "Enterprise",
-        "description": "Scale resources to match your business needs.",
-        "price": "On request",
-        "period": "",
-        "features": [
-          "Additional PostgreSQL",
-          "Increase CPU and RAM",
-          "Add storage and bandwidth",
-          "Extend backups and retention"
-        ],
-        "cta": "Contact us"
-      }
-    }
+    "subtitle": "Automatic backups ⋅ Isolated projects"
   },
   "legalPage": {
     "title": "Legal Information",
@@ -126,10 +71,74 @@
     "cookies": "Cookie Policy",
     "terms": "Terms of Service",
     "offer": "Public Offer",
-    "inn": "Taxpayer ID (INN)",
+    "entity": "LLC SB0RKA",
+    "inn": "Tax ID",
+    "address": "Address",
     "email": "Email"
   },
-  "terminalDemo": {
-    "ariaLabel": "Four security data sources flow through three isolated Sb0rka execution jobs into a structured investigation graph"
+  "security-investigation-demo": {
+    "ariaLabel": "Four security data sources flow through three isolated Sb0rka execution jobs into a structured investigation graph",
+    "sourcesTitle": "EVENT SOURCES",
+    "sourcesMeta": "CONNECTIONS: 4",
+    "dataNormalization": "DATA NORMALIZATION",
+    "streamMerge": "STREAM MERGE",
+    "runtimeTitle": "RUNTIME ENVIRONMENT",
+    "runtimeMeta": "RUNNING JOBS: 3",
+    "statusWaiting": "STATUS: PENDING LAUNCH",
+    "statusRunning": "STATUS: RUNNING",
+    "statusCompleted": "STATUS: CONTEXT ENRICHED",
+    "readOnly": "READ ONLY",
+    "toolLaunch": "TOOL LAUNCH",
+    "contextEnrichment": "CONTEXT ENRICHMENT",
+    "mapTitle": "INVESTIGATION MAP",
+    "mapMeta": "CONTEXT ASSEMBLED",
+    "event0": "EVENT 0",
+    "eventA": "EVENT A",
+    "eventB": "EVENT B",
+    "ip": "IP",
+    "hash": "HASH",
+    "incident1": "INCIDENT 1",
+    "events": "EVENTS",
+    "entities": "ENTITIES",
+    "artifacts": "ARTIFACTS",
+    "jobModules": {
+      "sqlQuery": "SQL QUERY",
+      "pythonCmd": "PYTHON / CMD",
+      "skillMcpCall": "SKILL / MCP CALL"
+    }
+  },
+  "revenue-analytics-demo": {
+    "agentTitle": "[×] [-] [o] LLM_AGENT",
+    "agentActive": "● Active",
+    "promptLabel": "PROMPT:",
+    "promptText": "Show clients with payment growth and churn risk over the last 30 days",
+    "planLabel": "PLAN:",
+    "planItems": [
+      "1. verify access",
+      "2. inspect schema",
+      "3. generate SQL",
+      "4. validate policy",
+      "5. run read-only query"
+    ],
+    "sandboxTitle": "[×] ENGINE_SANDBOX",
+    "sandboxStatus": "STATUS: AGENT RUN...",
+    "sandboxCpu": "CPU: 1 vCPU",
+    "sandboxToken": "TOKEN: ttl 12m",
+    "sandboxScope": "SCOPE: sales.read",
+    "sandboxSpecs": "RAM: 0.5 GB / SLA: 99.9%",
+    "dbTitle": "[×] POSTGRES_DB",
+    "dbPort": "PORT: 5432",
+    "dbResult": "QUERY RESULT (200 OK):",
+    "dbCols": {
+      "region": "region",
+      "revenue": "revenue",
+      "delta": "delta"
+    },
+    "dbRows": [
+      { "region": "Moscow", "revenue": "₽4.8M", "delta": "+18%" },
+      { "region": "SPb", "revenue": "₽2.1M", "delta": "+7%" },
+      { "region": "Kazan", "revenue": "₽1.4M", "delta": "-3%" }
+    ],
+    "dbFooter": "Latency: 18ms | Rows: 3"
   }
 }

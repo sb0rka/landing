@@ -1,14 +1,23 @@
+const privacyUrl = import.meta.env.VITE_LEGAL_PRIVACY_URL
+const cookieUrl = import.meta.env.VITE_LEGAL_COOKIE_URL
+const termsUrl = import.meta.env.VITE_LEGAL_TERMS_URL
+const offerUrl = import.meta.env.VITE_LEGAL_OFFER_URL
+
 export const ENV = {
-  LEGAL: {
-    privacyUrl: import.meta.env.VITE_LEGAL_PRIVACY_URL || "#",
-    cookieUrl: import.meta.env.VITE_LEGAL_COOKIE_URL || "#",
-    termsUrl: import.meta.env.VITE_LEGAL_TERMS_URL || "#",
-    offerUrl: import.meta.env.VITE_LEGAL_OFFER_URL || "#",
-    entity: import.meta.env.VITE_LEGAL_ENTITY || "Sb0rka Cloud",
-    inn: import.meta.env.VITE_LEGAL_INN || "",
-    email: import.meta.env.VITE_LEGAL_EMAIL || "contact@sb0rka.ru",
+  UTM: {
+    activeContent: import.meta.env.VITE_UTM_ACTIVE_CONTENT,
   },
-  FEATURES: {
-    hidePrice: import.meta.env.VITE_SECTION_PRICE_HIDE === "true",
+  LEGAL: {
+    privacyUrl,
+    cookieUrl,
+    termsUrl,
+    offerUrl,
+    hasDocuments: Boolean(privacyUrl || cookieUrl || termsUrl || offerUrl),
+    inn: import.meta.env.VITE_LEGAL_INN,
+    address: {
+      ru: import.meta.env.VITE_LEGAL_ADDRESS_RU,
+      en: import.meta.env.VITE_LEGAL_ADDRESS_EN,
+    },
+    email: import.meta.env.VITE_LEGAL_EMAIL,
   },
 } as const

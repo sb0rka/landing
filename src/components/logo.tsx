@@ -22,13 +22,13 @@ export function LogoLink({ className }: { className?: string }) {
       aria-label={t("a11y.goToHome")}
       className={className}
     >
-      <SborkaLogo />
+      <Sb0rkaLogo />
     </Link>
   )
 }
 
 /** Icon-only mark for collapsed sidebar (matches design system node 2882:45188). */
-export function SborkaLogoMark({ className }: { className?: string }) {
+export function Sb0rkaLogoMark({ className }: { className?: string }) {
   return (
     <svg
       width="25"
@@ -52,7 +52,7 @@ export function SborkaLogoMark({ className }: { className?: string }) {
   )
 }
 
-const sborkaLogoWordmarkPaths = (
+const Sb0rkaLogoWordmarkPaths = (
   <>
     <path
       d="M97.5905 18.6244C96.9548 18.6244 96.4224 18.4258 95.9933 18.0285C95.5952 17.6457 95.3373 17.1376 95.2195 16.5042C95.2117 16.4622 95.1754 16.4313 95.1327 16.4313C95.0922 16.4313 95.0571 16.4592 95.0472 16.4985C94.8493 17.2761 94.4336 17.8735 93.8002 18.2907C93.1486 18.7039 92.346 18.9105 91.3925 18.9105C90.137 18.9105 89.1755 18.5768 88.508 17.9093C87.8406 17.2418 87.5068 16.3598 87.5068 15.2632C87.5068 13.9442 87.9836 12.9668 88.9371 12.3311C89.9066 11.6795 91.2177 11.3537 92.8705 11.3537H94.1041C94.5155 11.3537 94.8491 11.0202 94.8491 10.6088V10.5671C94.8491 9.96317 94.6901 9.4864 94.3723 9.13677C94.0544 8.77125 93.5221 8.58849 92.7751 8.58849C92.0759 8.58849 91.5196 8.73947 91.1064 9.04142C90.9338 9.16759 90.7736 9.30069 90.6259 9.44073C90.3041 9.74588 89.7915 9.80952 89.4596 9.51535L88.4742 8.64192C88.1937 8.3933 88.1374 7.97091 88.3816 7.68657C88.8123 7.18508 89.3153 6.77852 89.8907 6.46688C90.6694 6.03779 91.7183 5.82324 93.0373 5.82324C94.8173 5.82324 96.1522 6.2126 97.0422 6.99132C97.9321 7.77004 98.3771 8.90634 98.3771 10.4002V15.299C98.3771 15.6215 98.6386 15.883 98.9612 15.883C99.2837 15.883 99.5452 16.1445 99.5452 16.4671V17.8795C99.5452 18.2909 99.2117 18.6244 98.8003 18.6244H97.5905ZM92.7036 16.4552C93.2916 16.4552 93.7922 16.328 94.2054 16.0737C94.6345 15.8195 94.8491 15.4063 94.8491 14.8341V14.1011C94.8491 13.6897 94.5155 13.3562 94.1041 13.3562H93.1327C91.7501 13.3562 91.0588 13.825 91.0588 14.7626V15.1202C91.0588 15.5811 91.2018 15.9228 91.4878 16.1453C91.7739 16.3519 92.1792 16.4552 92.7036 16.4552Z"
@@ -81,8 +81,8 @@ const sborkaLogoWordmarkPaths = (
   </>
 )
 
-/** Sidebar wordmark text — pair with {@link SborkaLogoMark}. */
-export function SborkaLogoWordmarkText({ className }: { className?: string }) {
+/** Sidebar wordmark text — pair with {@link Sb0rkaLogoMark}. */
+export function Sb0rkaLogoWordmarkText({ className }: { className?: string }) {
   return (
     <span
       className={cn(
@@ -96,8 +96,8 @@ export function SborkaLogoWordmarkText({ className }: { className?: string }) {
   )
 }
 
-/** “sborka” letterforms only — pair with {@link SborkaLogoMark} for animated collapse. */
-export function SborkaLogoWordmark({ className }: { className?: string }) {
+/** “Sb0rka” letterforms only — pair with {@link Sb0rkaLogoMark} for animated collapse. */
+export function Sb0rkaLogoWordmark({ className }: { className?: string }) {
   return (
     <svg
       width="100"
@@ -108,12 +108,12 @@ export function SborkaLogoWordmark({ className }: { className?: string }) {
       className={cn("text-foreground block shrink-0", className)}
       aria-hidden
     >
-      {sborkaLogoWordmarkPaths}
+      {Sb0rkaLogoWordmarkPaths}
     </svg>
   )
 }
 
-export function SborkaLogo({ className }: { className?: string }) {
+export function Sb0rkaLogo({ className }: { className?: string }) {
   return (
     <svg
       width="100"
@@ -138,7 +138,7 @@ export function SborkaLogo({ className }: { className?: string }) {
         rx="0.744949"
         fill="currentColor"
       />
-      {sborkaLogoWordmarkPaths}
+      {Sb0rkaLogoWordmarkPaths}
     </svg>
   )
 }

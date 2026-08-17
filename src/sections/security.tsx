@@ -4,7 +4,7 @@ export function Security() {
   const { t } = useTranslation()
 
   return (
-    <section className="my-28 flex flex-col gap-3 text-center">
+    <section className="my-10 flex flex-col gap-3 text-center">
       <h2 className="text-xl font-bold tracking-tight">
         {t("security.title")}
       </h2>
