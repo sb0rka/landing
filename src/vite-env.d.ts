@@ -7,6 +7,7 @@ interface ImportMetaEnv {
   readonly VITE_LEGAL_OFFER_URL: string
   readonly VITE_LEGAL_ENTITY: string
   readonly VITE_LEGAL_INN: string
+  readonly VITE_LEGAL_ADDRESS: string
   readonly VITE_LEGAL_EMAIL: string
 }
 

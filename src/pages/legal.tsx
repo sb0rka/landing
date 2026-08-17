@@ -13,7 +13,12 @@ export function LegalPage() {
           {ENV.LEGAL.entity && <li>{ENV.LEGAL.entity}</li>}
           {ENV.LEGAL.inn && (
             <li>
-              {t("legalPage.inn")} {ENV.LEGAL.inn}
+              {t("legalPage.inn")}: {ENV.LEGAL.inn}
+            </li>
+          )}
+          {ENV.LEGAL.address && (
+            <li>
+              {t("legalPage.address")}: {ENV.LEGAL.address}
             </li>
           )}
           {ENV.LEGAL.email && (

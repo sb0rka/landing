@@ -12,6 +12,7 @@ export const ENV = {
     hasDocuments: Boolean(privacyUrl || cookieUrl || termsUrl || offerUrl),
     entity: import.meta.env.VITE_LEGAL_ENTITY,
     inn: import.meta.env.VITE_LEGAL_INN,
+    address: import.meta.env.VITE_LEGAL_ADDRESS,
     email: import.meta.env.VITE_LEGAL_EMAIL,
   },
 } as const

@@ -74,7 +74,8 @@
     "cookies": "Cookie Policy",
     "terms": "Terms of Service",
     "offer": "Public Offer",
-    "inn": "Taxpayer ID (INN)",
+    "inn": "Tax ID",
+    "address": "Address",
     "email": "Email"
   },
   "security-investigation-demo": {
