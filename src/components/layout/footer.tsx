@@ -76,7 +76,7 @@ export function Footer() {
         )}
 
         <div className="text-muted-foreground border-border/60 mt-6 flex flex-col justify-between gap-4 border-t pt-6 text-xs font-medium sm:flex-row">
-          <span>© 2026 ООО «СБ0РКА»</span>
+          <span>© 2026 {t("legalPage.entity")}</span>
           <a
             href={`mailto:contact@sb0rka.ru`}
             className="hover:text-foreground underline-offset-4 transition-colors hover:underline"

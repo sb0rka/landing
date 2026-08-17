@@ -3,22 +3,25 @@ import { LuExternalLink } from "react-icons/lu"
 import { ENV } from "@/lib/config"
 
 export function LegalPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const address = i18n.language?.startsWith("ru")
+    ? ENV.LEGAL.address.ru
+    : ENV.LEGAL.address.en
 
   return (
     <div className="flex w-full flex-col gap-10 py-10">
       <div className="flex flex-col gap-5">
         <h1 className="text-2xl font-bold">{t("legalPage.title")}</h1>
         <ul className="space-y-2 text-sm">
-          {ENV.LEGAL.entity && <li>{ENV.LEGAL.entity}</li>}
+          <li>{t("legalPage.entity")}</li>
           {ENV.LEGAL.inn && (
             <li>
               {t("legalPage.inn")}: {ENV.LEGAL.inn}
             </li>
           )}
-          {ENV.LEGAL.address && (
+          {address && (
             <li>
-              {t("legalPage.address")}: {ENV.LEGAL.address}
+              {t("legalPage.address")}: {address}
             </li>
           )}
           {ENV.LEGAL.email && (

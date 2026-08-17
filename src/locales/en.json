@@ -1,11 +1,9 @@
 {
   "language": {
-    "ru": "Russian",
-    "en": "English",
     "toggle": "Switch Language"
   },
   "a11y": {
-    "goToHome": "Go to Sborka homepage",
+    "goToHome": "Go to Sb0rka homepage",
     "repo": "Our GitHub repository",
     "telegramChannel": "Our Telegram channel",
     "toggleLanguage": "Change interface language"
@@ -17,55 +15,54 @@
   "header": {
     "docs": "Documentation",
     "cta": {
-      "common": "Launch Agent",
-      "ir": "Start Investigation",
+      "agent": "Launch Agent",
+      "security": "Start Investigation",
       "data": "Deploy Project"
     },
     "console": "Console",
     "toggleTheme": "Toggle theme"
   },
   "hero": {
-    "common": {
-      "title": "Launch AI agents\nin production.",
-      "subtitle": "Your models. Your infrastructure. Your execution scenarios.",
-      "description": "Sb0rka is a platform for securely running and orchestrating AI agents. Connect local or cloud LLM models, integrate data and tools. Agents run in isolated micro-VMs, are governed by access controls, and leave an action audit trail.",
+    "agent": {
+      "title": "Launch AI agents\nin production",
+      "subtitle": "Your models ⋅ Your execution scenarios",
+      "description": "Sb0rka is a platform for securely running and orchestrating AI agents. Connect local or cloud LLM models, integrate data and tools. Agents run in isolated micro-VMs, under access control, and leave a log of their actions.",
       "availability": "We'll take care of orchestration, isolation, secrets, telemetry, and availability.",
       "cta": "Launch Agent",
-      "badge": "Cloud or your infrastructure. Local or external models."
+      "badge": "Cloud or your own infrastructure ⋅ Local or external models"
     },
-    "ir": {
+    "security": {
       "title": "Get a complete picture of the incident",
-      "subtitle": "No switching between security systems. No loss of investigation control.",
+      "subtitle": "No switching between security systems ⋅ No loss of control over the investigation",
       "description": "Sb0rka links events from SIEM, EDR, NDR, and other sources into a single verifiable investigation context. AI agents run repeatable checks, uncover relationships, and build a timeline in isolated sessions with temporary access only to approved data sources.",
-      "availability": "Reconstruct the attack chain and assess the blast radius — in one workspace.",
+      "availability": "Reconstruct the attack chain and assess the scope — in one workspace.",
       "cta": "Start Investigation",
-      "badge": "All agent actions are logged ⋅ Final decisions stay with the analyst"
+      "badge": "All agent actions are logged ⋅ The final decision stays with the analyst"
     },
     "data": {
-      "title": "Launch PostgreSQL in a minute.",
-      "subtitle": "No SSH console. No engineer. No complexity.",
-      "description": "Sb0rka is a platform for deploying databases and agents in a secure environment. Connect your LLM models, organize team access to data, deploy open-source applications and other services.",
-      "availability": "We will take care of backups, telemetry, and availability.",
+      "title": "Launch PostgreSQL in a minute",
+      "subtitle": "No SSH console ⋅ No engineer ⋅ No complexity",
+      "description": "Sb0rka is a platform for deploying databases and agents in a secure environment. Connect your LLM models, set up team access to data, and deploy open-source apps and other services.",
+      "availability": "We'll take care of backups, telemetry, and availability.",
       "cta": "Deploy Project",
-      "badge": "Free start ⋅ No credit card required ⋅ Launches in minutes"
+      "badge": "Free to start ⋅ Live in a couple of minutes"
     }
   },
   "supported": {
     "title": "Supported by",
     "fasie": "FASIE",
-    "imos": "imos mos.ru",
-    "itmo": "ITMO Accelerator"
+    "imos": "IMOS",
+    "itmo": "ITMO University"
   },
   "footer": {
-    "description": "Managed infrastructure for digital services: databases, secrets, and telemetry",
+    "description": "Managed infrastructure and AI agents\nfor your digital service",
     "grantNotice": "",
-    "status": "Status",
     "docs": "Documentation",
     "legal": "Legal Information"
   },
   "security": {
     "title": "Your data is protected on servers in Russia",
-    "subtitle": "Automatic backups ⋅ Project isolation"
+    "subtitle": "Automatic backups ⋅ Isolated projects"
   },
   "legalPage": {
     "title": "Legal Information",
@@ -74,6 +71,7 @@
     "cookies": "Cookie Policy",
     "terms": "Terms of Service",
     "offer": "Public Offer",
+    "entity": "LLC SB0RKA",
     "inn": "Tax ID",
     "address": "Address",
     "email": "Email"

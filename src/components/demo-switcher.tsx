@@ -5,7 +5,7 @@ import { RevenueAnalyticsDemo } from "./revenue-analytics-demo"
 export function DemoSwitcher() {
   const variant = useLandingVariant()
 
-  return variant === "ir" ? (
+  return variant === "security" ? (
     <SecurityInvestigationDemo />
   ) : (
     <RevenueAnalyticsDemo />

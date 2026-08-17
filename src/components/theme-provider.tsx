@@ -21,7 +21,7 @@ const ThemeContext = createContext<ThemeProviderState>({
   theme: getSystemTheme(),
   toggleTheme: () => null,
 })
-const themeStorageKey = "sborka.landing.theme"
+const themeStorageKey = "Sb0rka.landing.theme"
 
 function getSystemTheme() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches

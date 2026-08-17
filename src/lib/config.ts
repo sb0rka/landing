@@ -4,15 +4,20 @@ const termsUrl = import.meta.env.VITE_LEGAL_TERMS_URL
 const offerUrl = import.meta.env.VITE_LEGAL_OFFER_URL
 
 export const ENV = {
+  UTM: {
+    activeContent: import.meta.env.VITE_UTM_ACTIVE_CONTENT,
+  },
   LEGAL: {
     privacyUrl,
     cookieUrl,
     termsUrl,
     offerUrl,
     hasDocuments: Boolean(privacyUrl || cookieUrl || termsUrl || offerUrl),
-    entity: import.meta.env.VITE_LEGAL_ENTITY,
     inn: import.meta.env.VITE_LEGAL_INN,
-    address: import.meta.env.VITE_LEGAL_ADDRESS,
+    address: {
+      ru: import.meta.env.VITE_LEGAL_ADDRESS_RU,
+      en: import.meta.env.VITE_LEGAL_ADDRESS_EN,
+    },
     email: import.meta.env.VITE_LEGAL_EMAIL,
   },
 } as const
