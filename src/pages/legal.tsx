@@ -30,63 +30,65 @@ export function LegalPage() {
         </ul>
       </div>
 
-      <div className="flex flex-col gap-3">
-        <h3 className="font-bold">{t("legalPage.documents")}</h3>
-        <ul className="space-y-2 text-sm">
-          {ENV.LEGAL.privacyUrl && (
-            <li>
-              <a
-                href={ENV.LEGAL.privacyUrl}
-                className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("legalPage.privacy")}
-                <LuExternalLink className="text-xs opacity-75" />
-              </a>
-            </li>
-          )}
-          {ENV.LEGAL.cookieUrl && (
-            <li>
-              <a
-                href={ENV.LEGAL.cookieUrl}
-                className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("legalPage.cookies")}
-                <LuExternalLink className="text-xs opacity-75" />
-              </a>
-            </li>
-          )}
-          {ENV.LEGAL.termsUrl && (
-            <li>
-              <a
-                href={ENV.LEGAL.termsUrl}
-                className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("legalPage.terms")}
-                <LuExternalLink className="text-xs opacity-75" />
-              </a>
-            </li>
-          )}
-          {ENV.LEGAL.offerUrl && (
-            <li>
-              <a
-                href={ENV.LEGAL.offerUrl}
-                className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("legalPage.offer")}
-                <LuExternalLink className="text-xs opacity-75" />
-              </a>
-            </li>
-          )}
-        </ul>
-      </div>
+      {ENV.LEGAL.hasDocuments && (
+        <div className="flex flex-col gap-3">
+          <h3 className="font-bold">{t("legalPage.documents")}</h3>
+          <ul className="space-y-2 text-sm">
+            {ENV.LEGAL.privacyUrl && (
+              <li>
+                <a
+                  href={ENV.LEGAL.privacyUrl}
+                  className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("legalPage.privacy")}
+                  <LuExternalLink className="text-xs opacity-75" />
+                </a>
+              </li>
+            )}
+            {ENV.LEGAL.cookieUrl && (
+              <li>
+                <a
+                  href={ENV.LEGAL.cookieUrl}
+                  className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("legalPage.cookies")}
+                  <LuExternalLink className="text-xs opacity-75" />
+                </a>
+              </li>
+            )}
+            {ENV.LEGAL.termsUrl && (
+              <li>
+                <a
+                  href={ENV.LEGAL.termsUrl}
+                  className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("legalPage.terms")}
+                  <LuExternalLink className="text-xs opacity-75" />
+                </a>
+              </li>
+            )}
+            {ENV.LEGAL.offerUrl && (
+              <li>
+                <a
+                  href={ENV.LEGAL.offerUrl}
+                  className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("legalPage.offer")}
+                  <LuExternalLink className="text-xs opacity-75" />
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
     </div>
   )
 }

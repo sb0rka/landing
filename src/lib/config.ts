@@ -1,9 +1,15 @@
+const privacyUrl = import.meta.env.VITE_LEGAL_PRIVACY_URL
+const cookieUrl = import.meta.env.VITE_LEGAL_COOKIE_URL
+const termsUrl = import.meta.env.VITE_LEGAL_TERMS_URL
+const offerUrl = import.meta.env.VITE_LEGAL_OFFER_URL
+
 export const ENV = {
   LEGAL: {
-    privacyUrl: import.meta.env.VITE_LEGAL_PRIVACY_URL,
-    cookieUrl: import.meta.env.VITE_LEGAL_COOKIE_URL,
-    termsUrl: import.meta.env.VITE_LEGAL_TERMS_URL,
-    offerUrl: import.meta.env.VITE_LEGAL_OFFER_URL,
+    privacyUrl,
+    cookieUrl,
+    termsUrl,
+    offerUrl,
+    hasDocuments: Boolean(privacyUrl || cookieUrl || termsUrl || offerUrl),
     entity: import.meta.env.VITE_LEGAL_ENTITY,
     inn: import.meta.env.VITE_LEGAL_INN,
     email: import.meta.env.VITE_LEGAL_EMAIL,
