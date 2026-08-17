@@ -32,7 +32,7 @@
       "badge": "Cloud or your own infrastructure ⋅ Local or external models"
     },
     "security": {
-      "title": "Get a complete picture of the incident",
+      "title": "Get a complete picture\nof the incident",
       "subtitle": "No switching between security systems ⋅ No loss of control over the investigation",
       "description": "Sb0rka links events from SIEM, EDR, NDR, and other sources into a single verifiable investigation context. AI agents run repeatable checks, uncover relationships, and build a timeline in isolated sessions with temporary access only to approved data sources.",
       "availability": "Reconstruct the attack chain and assess the scope — in one workspace.",
