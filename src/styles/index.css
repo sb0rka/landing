@@ -246,6 +246,22 @@
   }
 }
 
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.route-dash {
+  animation: route-dash 1.25s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-dash {
+    animation: none;
+  }
+}
+
 @utility pressable {
   @apply transition-transform duration-150 ease-out active:scale-[0.97] active:duration-75;
 }

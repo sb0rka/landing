@@ -107,6 +107,65 @@
       "skillMcpCall": "SKILL / MCP CALL"
     }
   },
+  "agent-runtime-demo": {
+    "ariaLabel": "Сбор изолированной среды агента, оркестрация микро-ВМ и поток телеметрии Sb0rka",
+    "envTitle": "КОНФИГУРАЦИЯ СРЕДЫ",
+    "envMeta": "КОНТУР ГОТОВ",
+    "envMetaProgress": "СБОРКА: {{count}}/5",
+    "envFooterLeft": "ВИРТУАЛИЗАЦИЯ И МОДЕЛИ",
+    "envFooterRight": "ИНФРАСТРУКТУРА ПОД ЗАДАЧУ",
+    "agentId": "АГЕНТ-01",
+    "isolatedSession": "ИЗОЛЯЦИЯ",
+    "sessionId": "СЕССИЯ 7F2A",
+    "nodes": {
+      "model": { "label": "LLM", "hint": "ОБЛАЧНАЯ" },
+      "secrets": { "label": "СЕКРЕТЫ", "hint": "ЧТЕНИЕ" }
+    },
+    "stats": {
+      "resources": {
+        "label": "MICRO VM",
+        "value": "1 CPU / 1 RAM",
+        "hint": "ВЫДЕЛЕНО"
+      },
+      "storage": {
+        "label": "ХРАНИЛИЩЕ",
+        "value": "6 GB",
+        "hint": "ПОДКЛЮЧЕНО"
+      },
+      "integrations": {
+        "label": "ИНТЕГРАЦИИ",
+        "value": "3 MCP",
+        "hint": "РАЗРЕШЕНО"
+      }
+    },
+    "orchTitle": "ОРКЕСТРАЦИЯ АГЕНТОВ",
+    "orchMeta": "АКТИВНЫХ ВМ: {{count}}",
+    "controlPlane": "КОНТУР УПРАВЛЕНИЯ",
+    "controlPlaneHint": "ПОЛИТИКИ · ПЛАНИРОВЩИК",
+    "isolatedMicroVm": "МИКРО-ВМ",
+    "statusPending": "СТАТУС: ОЖИДАЕТ ЗАПУСКА",
+    "statusScaling": "СТАТУС: МАСШТАБИРОВАНИЕ",
+    "statusReady": "СТАТУС: РАЗВЕРТЫВАНИЕ ЗАВЕРШЕНО",
+    "isolatedRuntime": "ИЗОЛИРОВАННЫЙ КОНТУР",
+    "parallelExecution": "ПАРАЛЛЕЛЬНЫЙ ЗАПУСК",
+    "vms": {
+      "vm01": { "id": "ВМ-01", "role": "РАЗРАБОТКА" },
+      "vm02": { "id": "ВМ-02", "role": "ПАРСИНГ" },
+      "vm03": { "id": "ВМ-03", "role": "ОБРАБОТКА" },
+      "vm04": { "id": "ВМ-04", "role": "РАЗРАБОТКА" },
+      "vm05": { "id": "ВМ-05", "role": "ПРОВЕРКА" },
+      "vm06": { "id": "ВМ-06", "role": "ОТЧЕТ" }
+    },
+    "telTitle": "ТЕЛЕМЕТРИЯ",
+    "telMetaProgress": "СБОР ПОТОКОВ",
+    "collect": "СБОР",
+    "store": "ХРАНЕНИЕ",
+    "log": "ЛОГ",
+    "trace": "СОСТОЯНИЕ",
+    "audit": "СНИМКИ",
+    "systemState": "СОСТОЯНИЕ СИСТЕМЫ",
+    "collectMonitor": "АУДИТ И КОНТРОЛЬ"
+  },
   "revenue-analytics-demo": {
     "agentTitle": "[×] [-] [o] LLM_AGENT",
     "agentActive": "● Активен",

@@ -107,6 +107,65 @@
       "skillMcpCall": "SKILL / MCP CALL"
     }
   },
+  "agent-runtime-demo": {
+    "ariaLabel": "Isolated agent environment assembly, micro-VM orchestration, and Sb0rka telemetry flow",
+    "envTitle": "ENVIRONMENT CONFIG",
+    "envMeta": "RUNTIME READY",
+    "envMetaProgress": "ASSEMBLY: {{count}}/5",
+    "envFooterLeft": "VIRTUALIZATION AND MODELS",
+    "envFooterRight": "INFRASTRUCTURE FOR THE TASK",
+    "agentId": "AGENT-01",
+    "isolatedSession": "ISOLATED",
+    "sessionId": "SESSION 7F2A",
+    "nodes": {
+      "model": { "label": "LLM", "hint": "CLOUD" },
+      "secrets": { "label": "SECRETS", "hint": "READ" }
+    },
+    "stats": {
+      "resources": {
+        "label": "MICRO VM",
+        "value": "1 CPU / 1 RAM",
+        "hint": "ALLOCATED"
+      },
+      "storage": {
+        "label": "STORAGE",
+        "value": "6 GB",
+        "hint": "MOUNTED"
+      },
+      "integrations": {
+        "label": "INTEGRATIONS",
+        "value": "3 MCP",
+        "hint": "ALLOWED"
+      }
+    },
+    "orchTitle": "AGENT ORCHESTRATION",
+    "orchMeta": "ACTIVE VMS: {{count}}",
+    "controlPlane": "CONTROL PLANE",
+    "controlPlaneHint": "POLICY · SCHEDULER",
+    "isolatedMicroVm": "MICRO-VM",
+    "statusPending": "STATUS: PENDING LAUNCH",
+    "statusScaling": "STATUS: SCALING",
+    "statusReady": "STATUS: DEPLOYMENT COMPLETE",
+    "isolatedRuntime": "ISOLATED RUNTIME",
+    "parallelExecution": "PARALLEL EXECUTION",
+    "vms": {
+      "vm01": { "id": "VM-01", "role": "DEVELOP" },
+      "vm02": { "id": "VM-02", "role": "PARSE" },
+      "vm03": { "id": "VM-03", "role": "PROCESS" },
+      "vm04": { "id": "VM-04", "role": "DEVELOP" },
+      "vm05": { "id": "VM-05", "role": "REVIEW" },
+      "vm06": { "id": "VM-06", "role": "REPORT" }
+    },
+    "telTitle": "TELEMETRY",
+    "telMetaProgress": "COLLECTING STREAMS",
+    "collect": "COLLECT",
+    "store": "STORE",
+    "log": "LOG",
+    "trace": "STATE",
+    "audit": "SNAPSHOTS",
+    "systemState": "SYSTEM STATE",
+    "collectMonitor": "AUDIT AND CONTROL"
+  },
   "revenue-analytics-demo": {
     "agentTitle": "[×] [-] [o] LLM_AGENT",
     "agentActive": "● Active",

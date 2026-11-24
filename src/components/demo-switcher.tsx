@@ -1,13 +1,12 @@
 import { useLandingVariant } from "@/lib/landing-variant"
-import { SecurityInvestigationDemo } from "./security-investigation-demo"
+import { AgentRuntimeDemo } from "./agent-runtime-demo"
 import { RevenueAnalyticsDemo } from "./revenue-analytics-demo"
+import { SecurityInvestigationDemo } from "./security-investigation-demo"
 
 export function DemoSwitcher() {
   const variant = useLandingVariant()
 
-  return variant === "security" ? (
-    <SecurityInvestigationDemo />
-  ) : (
-    <RevenueAnalyticsDemo />
-  )
+  if (variant === "security") return <SecurityInvestigationDemo />
+  if (variant === "agent") return <AgentRuntimeDemo />
+  return <RevenueAnalyticsDemo />
 }
