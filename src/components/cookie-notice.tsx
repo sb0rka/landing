@@ -12,7 +12,10 @@ export function CookieNotice() {
   const [offset, setOffset] = useState(0)
 
   useEffect(() => {
-    const onScroll = () => setOffset(Math.min(window.scrollY, 65))
+    const onScroll = () => {
+      const cap = window.matchMedia("(max-width: 640px)").matches ? 96 : 65
+      setOffset(Math.min(window.scrollY, cap))
+    }
     onScroll()
     window.addEventListener("scroll", onScroll)
 
