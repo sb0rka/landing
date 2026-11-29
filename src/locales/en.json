@@ -76,6 +76,10 @@
     "address": "Address",
     "email": "Email"
   },
+  "cookie-notice": {
+    "description": "We use cookies to improve your experience. <cookie>Cookie policy</cookie>",
+    "cta": "Ok"
+  },
   "security-investigation-demo": {
     "ariaLabel": "Four security data sources flow through three isolated Sb0rka execution jobs into a structured investigation graph",
     "sourcesTitle": "EVENT SOURCES",
