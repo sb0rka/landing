@@ -77,7 +77,7 @@
     "email": "Эл. почта"
   },
   "cookie-notice": {
-    "description": "Мы используем файлы cookie для улучшения вашего опыта. <cookie>Политика использования файлов Cookie</cookie>",
+    "description": "Мы используем технические <cookie>cookie</cookie>, чтобы вам было удобнее пользоваться сервисом.",
     "cta": "Хорошо"
   },
   "security-investigation-demo": {
