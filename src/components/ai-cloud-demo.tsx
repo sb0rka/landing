@@ -94,15 +94,15 @@ const ENV_NODES: Array<
   }
 > = [
   {
-    labelKey: "agent-runtime-demo.nodes.model.label",
-    hintKey: "agent-runtime-demo.nodes.model.hint",
+    labelKey: "ai-cloud-demo.nodes.model.label",
+    hintKey: "ai-cloud-demo.nodes.model.hint",
     icon: LuCpu,
     className: "top-2 left-0 w-[calc(40%-10px)]",
     minCount: 3,
   },
   {
-    labelKey: "agent-runtime-demo.nodes.secrets.label",
-    hintKey: "agent-runtime-demo.nodes.secrets.hint",
+    labelKey: "ai-cloud-demo.nodes.secrets.label",
+    hintKey: "ai-cloud-demo.nodes.secrets.hint",
     icon: LuKey,
     className: "top-2 right-0 w-[calc(40%-10px)]",
     minCount: 5,
@@ -111,41 +111,41 @@ const ENV_NODES: Array<
 
 const FLEET_VMS: Array<{ idKey: string; roleKey: string; icon: IconType }> = [
   {
-    idKey: "agent-runtime-demo.vms.vm01.id",
-    roleKey: "agent-runtime-demo.vms.vm01.role",
+    idKey: "ai-cloud-demo.vms.vm01.id",
+    roleKey: "ai-cloud-demo.vms.vm01.role",
     icon: LuCode,
   },
   {
-    idKey: "agent-runtime-demo.vms.vm02.id",
-    roleKey: "agent-runtime-demo.vms.vm02.role",
+    idKey: "ai-cloud-demo.vms.vm02.id",
+    roleKey: "ai-cloud-demo.vms.vm02.role",
     icon: LuSquareTerminal,
   },
   {
-    idKey: "agent-runtime-demo.vms.vm03.id",
-    roleKey: "agent-runtime-demo.vms.vm03.role",
+    idKey: "ai-cloud-demo.vms.vm03.id",
+    roleKey: "ai-cloud-demo.vms.vm03.role",
     icon: LuCog,
   },
   {
-    idKey: "agent-runtime-demo.vms.vm04.id",
-    roleKey: "agent-runtime-demo.vms.vm04.role",
+    idKey: "ai-cloud-demo.vms.vm04.id",
+    roleKey: "ai-cloud-demo.vms.vm04.role",
     icon: LuCode,
   },
   {
-    idKey: "agent-runtime-demo.vms.vm05.id",
-    roleKey: "agent-runtime-demo.vms.vm05.role",
+    idKey: "ai-cloud-demo.vms.vm05.id",
+    roleKey: "ai-cloud-demo.vms.vm05.role",
     icon: LuShield,
   },
   {
-    idKey: "agent-runtime-demo.vms.vm06.id",
-    roleKey: "agent-runtime-demo.vms.vm06.role",
+    idKey: "ai-cloud-demo.vms.vm06.id",
+    roleKey: "ai-cloud-demo.vms.vm06.role",
     icon: LuFileText,
   },
 ]
 
 const PIPE_SINKS: Array<{ labelKey: string; icon: IconType }> = [
-  { labelKey: "agent-runtime-demo.log", icon: LuLogs },
-  { labelKey: "agent-runtime-demo.trace", icon: LuGauge },
-  { labelKey: "agent-runtime-demo.audit", icon: LuSquareStack },
+  { labelKey: "ai-cloud-demo.log", icon: LuLogs },
+  { labelKey: "ai-cloud-demo.trace", icon: LuGauge },
+  { labelKey: "ai-cloud-demo.audit", icon: LuSquareStack },
 ]
 
 function PanelHeader({
@@ -569,7 +569,7 @@ interface Props {
   onLoop?: () => void
 }
 
-export function AgentRuntimeDemo({ onLoop }: Props) {
+export function AiCloudDemo({ onLoop }: Props) {
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
   const timeline = useStepCycle(12, 1200, onLoop)
@@ -613,10 +613,10 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
   })
   const orchStatus =
     activeStage < 1
-      ? t("agent-runtime-demo.statusPending")
+      ? t("ai-cloud-demo.statusPending")
       : activeStage > 1 || stageTick === 2
-        ? t("agent-runtime-demo.statusReady")
-        : t("agent-runtime-demo.statusScaling")
+        ? t("ai-cloud-demo.statusReady")
+        : t("ai-cloud-demo.statusScaling")
   const orchProgress =
     activeStage < 1
       ? "0%"
@@ -628,7 +628,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
     <figure
       className={`w-full py-2 font-mono select-none sm:py-6 ${FONT.root}`}
       role="img"
-      aria-label={t("agent-runtime-demo.ariaLabel")}
+      aria-label={t("ai-cloud-demo.ariaLabel")}
     >
       <div
         className="flex w-full flex-col items-center justify-center lg:flex-row lg:items-stretch"
@@ -638,13 +638,13 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
           className={`${CARD_CLASS} ${envActive ? AMBER_CARD_ACTIVE : "border-border"}`}
         >
           <PanelHeader
-            title={t("agent-runtime-demo.envTitle")}
+            title={t("ai-cloud-demo.envTitle")}
             meta={
               envActive
-                ? t("agent-runtime-demo.envMetaProgress", {
+                ? t("ai-cloud-demo.envMetaProgress", {
                     count: envAssembled,
                   })
-                : t("agent-runtime-demo.envMeta")
+                : t("ai-cloud-demo.envMeta")
             }
             active={envActive}
             checked={checkedStageCount > 0}
@@ -710,12 +710,12 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
                 </span>
                 <span className="min-w-0 flex-1 leading-tight">
                   <span className="block truncate font-semibold text-sky-700 dark:text-sky-300">
-                    {t("agent-runtime-demo.agentId")}
+                    {t("ai-cloud-demo.agentId")}
                   </span>
                   <span
                     className={`text-muted-foreground block truncate ${FONT.caption}`}
                   >
-                    {t("agent-runtime-demo.sessionId")}
+                    {t("ai-cloud-demo.sessionId")}
                   </span>
                 </span>
                 <span
@@ -732,24 +732,24 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
 
             <div className="absolute inset-x-0 bottom-0 grid h-9 grid-cols-3">
               <RuntimeStat
-                label={t("agent-runtime-demo.stats.resources.label")}
-                value={t("agent-runtime-demo.stats.resources.value")}
+                label={t("ai-cloud-demo.stats.resources.label")}
+                value={t("ai-cloud-demo.stats.resources.value")}
                 icon={LuCpu}
                 ready={envAssembled >= 2}
                 active={envActive && stageTick === 0}
                 className="justify-self-center"
               />
               <RuntimeStat
-                label={t("agent-runtime-demo.stats.storage.label")}
-                value={t("agent-runtime-demo.stats.storage.value")}
+                label={t("ai-cloud-demo.stats.storage.label")}
+                value={t("ai-cloud-demo.stats.storage.value")}
                 icon={LuDatabase}
                 ready={envAssembled >= 2}
                 active={envActive && stageTick === 0}
                 className="justify-self-center"
               />
               <RuntimeStat
-                label={t("agent-runtime-demo.stats.integrations.label")}
-                value={t("agent-runtime-demo.stats.integrations.value")}
+                label={t("ai-cloud-demo.stats.integrations.label")}
+                value={t("ai-cloud-demo.stats.integrations.value")}
                 icon={LuLayers}
                 ready={envAssembled >= 5}
                 active={envActive && stageTick === 2}
@@ -762,7 +762,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
             className={`border-border/60 mt-auto flex h-10 items-center justify-between border-t pt-2 ${FONT.body}`}
           >
             <span className="text-muted-foreground truncate">
-              {t("agent-runtime-demo.envFooterLeft")}
+              {t("ai-cloud-demo.envFooterLeft")}
             </span>
             <span
               className={`truncate text-right ${
@@ -771,7 +771,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
                   : "text-foreground"
               }`}
             >
-              {t("agent-runtime-demo.envFooterRight")}
+              {t("ai-cloud-demo.envFooterRight")}
             </span>
           </div>
         </div>
@@ -782,8 +782,8 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
           className={`${CARD_CLASS} ${orchActive ? TEAL_CARD_ACTIVE : "border-border"}`}
         >
           <PanelHeader
-            title={t("agent-runtime-demo.orchTitle")}
-            meta={t("agent-runtime-demo.orchMeta", { count: activeVmCount })}
+            title={t("ai-cloud-demo.orchTitle")}
+            meta={t("ai-cloud-demo.orchMeta", { count: activeVmCount })}
             active={orchActive}
             checked={checkedStageCount > 1}
             tone="teal"
@@ -841,12 +841,12 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
               </span>
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block truncate font-semibold text-sky-700 dark:text-sky-300">
-                  {t("agent-runtime-demo.controlPlane")}
+                  {t("ai-cloud-demo.controlPlane")}
                 </span>
                 <span
                   className={`text-muted-foreground block truncate ${FONT.caption}`}
                 >
-                  {t("agent-runtime-demo.controlPlaneHint")}
+                  {t("ai-cloud-demo.controlPlaneHint")}
                 </span>
               </span>
               <span
@@ -878,7 +878,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
                     key={vm.idKey}
                     id={t(vm.idKey)}
                     role={t(vm.roleKey)}
-                    hint={t("agent-runtime-demo.isolatedMicroVm")}
+                    hint={t("ai-cloud-demo.isolatedMicroVm")}
                     icon={vm.icon}
                     ready={ready}
                     dispatched={dispatched}
@@ -915,8 +915,8 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
             <div
               className={`text-muted-foreground mt-2 flex items-center justify-between ${FONT.body}`}
             >
-              <span>{t("agent-runtime-demo.isolatedRuntime")}</span>
-              <span>{t("agent-runtime-demo.parallelExecution")}</span>
+              <span>{t("ai-cloud-demo.isolatedRuntime")}</span>
+              <span>{t("ai-cloud-demo.parallelExecution")}</span>
             </div>
           </div>
         </div>
@@ -927,8 +927,8 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
           className={`${CARD_CLASS} ${telActive ? TEAL_CARD_ACTIVE : "border-border"}`}
         >
           <PanelHeader
-            title={t("agent-runtime-demo.telTitle")}
-            meta={t("agent-runtime-demo.telMetaProgress")}
+            title={t("ai-cloud-demo.telTitle")}
+            meta={t("ai-cloud-demo.telMetaProgress")}
             blink
             active={telActive}
             checked={checkedStageCount > 2}
@@ -1032,10 +1032,10 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
                   : "text-foreground"
               }
             >
-              {t("agent-runtime-demo.systemState")}
+              {t("ai-cloud-demo.systemState")}
             </span>
             <span className="text-muted-foreground">
-              {t("agent-runtime-demo.collectMonitor")}
+              {t("ai-cloud-demo.collectMonitor")}
             </span>
           </div>
         </div>

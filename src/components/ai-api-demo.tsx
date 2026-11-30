@@ -11,14 +11,14 @@ interface Props {
   onLoop?: () => void
 }
 
-export function RevenueAnalyticsDemo({ onLoop }: Props) {
+export function AiApiDemo({ onLoop }: Props) {
   const { t } = useTranslation()
   const activeStep = useStepCycle(3, 4200, onLoop)
 
-  const planItems = (t("revenue-analytics-demo.planItems", {
+  const planItems = (t("ai-api-demo.planItems", {
     returnObjects: true,
   }) || []) as string[]
-  const dbRows = (t("revenue-analytics-demo.dbRows", { returnObjects: true }) ||
+  const dbRows = (t("ai-api-demo.dbRows", { returnObjects: true }) ||
     []) as DbRow[]
 
   const cardLayoutClass =
@@ -36,28 +36,28 @@ export function RevenueAnalyticsDemo({ onLoop }: Props) {
         >
           <div>
             <div className="border-border text-muted-foreground mb-2 flex items-center justify-between border-b pb-1.5 sm:mb-3 sm:pb-2">
-              <span>{t("revenue-analytics-demo.agentTitle")}</span>
+              <span>{t("ai-api-demo.agentTitle")}</span>
               <span
                 className={
                   activeStep === 0 ? "text-primary animate-terminal-pulse" : ""
                 }
               >
-                {t("revenue-analytics-demo.agentActive")}
+                {t("ai-api-demo.agentActive")}
               </span>
             </div>
             <div className="text-muted-foreground space-y-1.5">
               <p className="text-primary font-bold">
-                {t("revenue-analytics-demo.promptLabel")}
+                {t("ai-api-demo.promptLabel")}
               </p>
               <p className="text-foreground leading-normal">
-                "{t("revenue-analytics-demo.promptText")}"
+                "{t("ai-api-demo.promptText")}"
               </p>
             </div>
           </div>
 
           <div className="border-border/50 space-y-1.5 border-t pt-2">
             <p className="text-primary font-bold">
-              {t("revenue-analytics-demo.planLabel")}
+              {t("ai-api-demo.planLabel")}
             </p>
             <div className="space-y-1 text-[10px]">
               {planItems.map((item, idx) => {
@@ -133,9 +133,9 @@ export function RevenueAnalyticsDemo({ onLoop }: Props) {
         >
           <div>
             <div className="text-muted-foreground flex items-center justify-between">
-              <span>{t("revenue-analytics-demo.sandboxTitle")}</span>
+              <span>{t("ai-api-demo.sandboxTitle")}</span>
               <span className="text-[10px]">
-                {t("revenue-analytics-demo.sandboxCpu")}
+                {t("ai-api-demo.sandboxCpu")}
               </span>
             </div>
 
@@ -187,7 +187,7 @@ export function RevenueAnalyticsDemo({ onLoop }: Props) {
 
           <div className="w-full space-y-1 text-center">
             <p className="text-muted-foreground">
-              {t("revenue-analytics-demo.sandboxStatus")}{" "}
+              {t("ai-api-demo.sandboxStatus")}{" "}
               <span className="text-foreground animate-terminal-pulse">
                 AGENT RUN...
               </span>
@@ -199,10 +199,10 @@ export function RevenueAnalyticsDemo({ onLoop }: Props) {
               />
             </div>
             <div className="text-muted-foreground mt-2 space-y-0.5 text-[9px]">
-              <p>{t("revenue-analytics-demo.sandboxToken")}</p>
-              <p>{t("revenue-analytics-demo.sandboxScope")}</p>
+              <p>{t("ai-api-demo.sandboxToken")}</p>
+              <p>{t("ai-api-demo.sandboxScope")}</p>
               <p className="border-border/50 border-t pt-1 text-[8px]">
-                {t("revenue-analytics-demo.sandboxSpecs")}
+                {t("ai-api-demo.sandboxSpecs")}
               </p>
             </div>
           </div>
@@ -254,25 +254,25 @@ export function RevenueAnalyticsDemo({ onLoop }: Props) {
         >
           <div>
             <div className="border-border text-muted-foreground mb-2 flex items-center justify-between border-b pb-1.5 sm:mb-3 sm:pb-2">
-              <span>{t("revenue-analytics-demo.dbTitle")}</span>
-              <span>{t("revenue-analytics-demo.dbPort")}</span>
+              <span>{t("ai-api-demo.dbTitle")}</span>
+              <span>{t("ai-api-demo.dbPort")}</span>
             </div>
             <div className="text-muted-foreground space-y-1">
               <p className="text-primary font-bold">
-                {t("revenue-analytics-demo.dbResult")}
+                {t("ai-api-demo.dbResult")}
               </p>
               <div className="border-border/50 bg-muted/30 text-foreground overflow-x-auto rounded border p-2 font-mono text-[9px]">
                 <table className="w-full min-w-[150px] text-left">
                   <thead>
                     <tr className="border-border/50 text-muted-foreground border-b">
                       <th className="pr-2 pb-1">
-                        {t("revenue-analytics-demo.dbCols.region")}
+                        {t("ai-api-demo.dbCols.region")}
                       </th>
                       <th className="pr-2 pb-1">
-                        {t("revenue-analytics-demo.dbCols.revenue")}
+                        {t("ai-api-demo.dbCols.revenue")}
                       </th>
                       <th className="pb-1 text-right">
-                        {t("revenue-analytics-demo.dbCols.delta")}
+                        {t("ai-api-demo.dbCols.delta")}
                       </th>
                     </tr>
                   </thead>
@@ -302,7 +302,7 @@ export function RevenueAnalyticsDemo({ onLoop }: Props) {
           </div>
 
           <p className="text-muted-foreground border-border/50 border-t pt-1.5 text-[9px]">
-            {t("revenue-analytics-demo.dbFooter")}
+            {t("ai-api-demo.dbFooter")}
           </p>
         </div>
       </div>

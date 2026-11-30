@@ -15,15 +15,15 @@
   "header": {
     "docs": "Documentation",
     "cta": {
-      "agent": "Launch Agent",
-      "security": "Start Investigation",
-      "data": "Deploy Project"
+      "ai-cloud": "Launch Agent",
+      "ai-soc": "Start Investigation",
+      "ai-api": "Deploy Project"
     },
     "console": "Console",
     "toggleTheme": "Toggle theme"
   },
   "hero": {
-    "agent": {
+    "ai-cloud": {
       "title": "Launch AI agents\nin production",
       "subtitle": "Your models ⋅ Your execution scenarios",
       "description": "Sb0rka is a platform for securely running and orchestrating AI agents. Connect local or cloud LLM models, integrate data and tools. Agents run in isolated micro-VMs, under access control, and leave a log of their actions.",
@@ -31,7 +31,7 @@
       "cta": "Launch Agent",
       "badge": "Cloud or your own infrastructure ⋅ Local or external models"
     },
-    "security": {
+    "ai-soc": {
       "title": "Get a complete picture\nof the incident",
       "subtitle": "No switching between security systems ⋅ No loss of control over the investigation",
       "description": "Sb0rka links events from SIEM, EDR, NDR, and other sources into a single verifiable investigation context. AI agents run repeatable checks, uncover relationships, and build a timeline in isolated sessions with temporary access only to approved data sources.",
@@ -39,7 +39,7 @@
       "cta": "Start Investigation",
       "badge": "All agent actions are logged ⋅ The final decision stays with the analyst"
     },
-    "data": {
+    "ai-api": {
       "title": "Launch PostgreSQL in a minute",
       "subtitle": "No SSH console ⋅ No engineer ⋅ No complexity",
       "description": "Sb0rka is a platform for deploying databases and agents in a secure environment. Connect your LLM models, set up team access to data, and deploy open-source apps and other services.",
@@ -76,7 +76,7 @@
     "address": "Address",
     "email": "Email"
   },
-  "security-investigation-demo": {
+  "ai-soc-demo": {
     "ariaLabel": "Four security data sources flow through three isolated Sb0rka execution jobs into a structured investigation graph",
     "sourcesTitle": "EVENT SOURCES",
     "sourcesMeta": "CONNECTIONS: 4",
@@ -107,7 +107,7 @@
       "skillMcpCall": "SKILL / MCP CALL"
     }
   },
-  "agent-runtime-demo": {
+  "ai-cloud-demo": {
     "ariaLabel": "Isolated agent environment assembly, micro-VM orchestration, and Sb0rka telemetry flow",
     "envTitle": "ENVIRONMENT CONFIG",
     "envMeta": "RUNTIME READY",
@@ -166,7 +166,7 @@
     "systemState": "SYSTEM STATE",
     "collectMonitor": "AUDIT AND CONTROL"
   },
-  "revenue-analytics-demo": {
+  "ai-api-demo": {
     "agentTitle": "[×] [-] [o] LLM_AGENT",
     "agentActive": "● Active",
     "promptLabel": "PROMPT:",

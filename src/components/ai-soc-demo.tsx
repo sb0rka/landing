@@ -82,19 +82,19 @@ const JOB_MODULES: Array<
   Pick<JobModuleProps, "icon" | "job" | "className"> & { labelKey: string }
 > = [
   {
-    labelKey: "security-investigation-demo.jobModules.sqlQuery",
+    labelKey: "ai-soc-demo.jobModules.sqlQuery",
     icon: LuDatabase,
     job: "JOB-01",
     className: "top-1 left-[31%] w-[38%]",
   },
   {
-    labelKey: "security-investigation-demo.jobModules.pythonCmd",
+    labelKey: "ai-soc-demo.jobModules.pythonCmd",
     icon: LuSquareTerminal,
     job: "JOB-02",
     className: "bottom-4 left-[7%] w-[41%]",
   },
   {
-    labelKey: "security-investigation-demo.jobModules.skillMcpCall",
+    labelKey: "ai-soc-demo.jobModules.skillMcpCall",
     icon: LuPlug,
     job: "JOB-03",
     className: "right-[7%] bottom-4 w-[41%]",
@@ -105,27 +105,27 @@ const GRAPH_NODES: Array<
   Pick<GraphNodeProps, "value" | "className"> & { labelKey: string }
 > = [
   {
-    labelKey: "security-investigation-demo.eventB",
+    labelKey: "ai-soc-demo.eventB",
     value: "login: unknown",
     className: "top-0 left-0 w-[34%]",
   },
   {
-    labelKey: "security-investigation-demo.eventA",
+    labelKey: "ai-soc-demo.eventA",
     value: "process: powershell",
     className: "top-0 right-0 w-[38%]",
   },
   {
-    labelKey: "security-investigation-demo.ip",
+    labelKey: "ai-soc-demo.ip",
     value: "185.x.x.x",
     className: "top-[40%] right-0 w-[29%]",
   },
   {
-    labelKey: "security-investigation-demo.hash",
+    labelKey: "ai-soc-demo.hash",
     value: "a94f...",
     className: "right-[2%] bottom-0 w-[36%]",
   },
   {
-    labelKey: "security-investigation-demo.incident1",
+    labelKey: "ai-soc-demo.incident1",
     value: "SIEM alert",
     className: "bottom-0 left-0 w-[34%]",
   },
@@ -376,7 +376,7 @@ interface Props {
   onLoop?: () => void
 }
 
-export function SecurityInvestigationDemo({ onLoop }: Props) {
+export function AiSocDemo({ onLoop }: Props) {
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
   const activeStep = useStepCycle(3, 4200, onLoop)
@@ -389,10 +389,10 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
 
   const jobStatus =
     activeStage === 0
-      ? t("security-investigation-demo.statusWaiting")
+      ? t("ai-soc-demo.statusWaiting")
       : activeStage === 2
-        ? t("security-investigation-demo.statusCompleted")
-        : t("security-investigation-demo.statusRunning")
+        ? t("ai-soc-demo.statusCompleted")
+        : t("ai-soc-demo.statusRunning")
 
   const progress =
     activeStage === 0 ? "14%" : activeStage === 2 ? "100%" : "38%"
@@ -401,7 +401,7 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
     <figure
       className={`w-full py-2 font-mono select-none sm:py-6 ${FONT.root}`}
       role="img"
-      aria-label={t("security-investigation-demo.ariaLabel")}
+      aria-label={t("ai-soc-demo.ariaLabel")}
     >
       <div
         className="flex w-full flex-col items-center justify-center lg:flex-row lg:items-stretch"
@@ -415,8 +415,8 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
           }`}
         >
           <PanelHeader
-            title={t("security-investigation-demo.sourcesTitle")}
-            meta={t("security-investigation-demo.sourcesMeta")}
+            title={t("ai-soc-demo.sourcesTitle")}
+            meta={t("ai-soc-demo.sourcesMeta")}
             active={sourceActive}
             checked={checkedStageCount > 0}
             tone="amber"
@@ -484,7 +484,7 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
             className={`border-border/60 mt-auto flex h-10 items-center justify-between border-t pt-2 ${FONT.body}`}
           >
             <span className="text-muted-foreground">
-              {t("security-investigation-demo.dataNormalization")}
+              {t("ai-soc-demo.dataNormalization")}
             </span>
             <span
               className={
@@ -493,7 +493,7 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
                   : "text-foreground"
               }
             >
-              {t("security-investigation-demo.streamMerge")}
+              {t("ai-soc-demo.streamMerge")}
             </span>
           </div>
         </div>
@@ -508,8 +508,8 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
           }`}
         >
           <PanelHeader
-            title={t("security-investigation-demo.runtimeTitle")}
-            meta={t("security-investigation-demo.runtimeMeta")}
+            title={t("ai-soc-demo.runtimeTitle")}
+            meta={t("ai-soc-demo.runtimeMeta")}
             active={jobsActive}
             checked={checkedStageCount > 1}
             tone="teal"
@@ -618,9 +618,9 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
             <div
               className={`text-muted-foreground mt-2 grid grid-cols-3 gap-1 text-center ${FONT.caption}`}
             >
-              <span>{t("security-investigation-demo.readOnly")}</span>
-              <span>{t("security-investigation-demo.toolLaunch")}</span>
-              <span>{t("security-investigation-demo.contextEnrichment")}</span>
+              <span>{t("ai-soc-demo.readOnly")}</span>
+              <span>{t("ai-soc-demo.toolLaunch")}</span>
+              <span>{t("ai-soc-demo.contextEnrichment")}</span>
             </div>
           </div>
         </div>
@@ -635,8 +635,8 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
           }`}
         >
           <PanelHeader
-            title={t("security-investigation-demo.mapTitle")}
-            meta={t("security-investigation-demo.mapMeta")}
+            title={t("ai-soc-demo.mapTitle")}
+            meta={t("ai-soc-demo.mapMeta")}
             active={graphActive}
             checked={checkedStageCount > 2}
             tone="teal"
@@ -709,7 +709,7 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
             ))}
 
             <GraphNode
-              label={t("security-investigation-demo.event0")}
+              label={t("ai-soc-demo.event0")}
               value="HOST: WS-17"
               className="top-1/2 left-1/2 w-[38%] -translate-x-1/2 -translate-y-1/2"
               active={graphActive}
@@ -723,7 +723,7 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
           >
             <div>
               <span className="text-muted-foreground block">
-                {t("security-investigation-demo.events")}
+                {t("ai-soc-demo.events")}
               </span>
               <span className="text-foreground mt-0.5 block font-semibold">
                 27
@@ -731,7 +731,7 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
             </div>
             <div className="border-border/60 border-x">
               <span className="text-muted-foreground block">
-                {t("security-investigation-demo.entities")}
+                {t("ai-soc-demo.entities")}
               </span>
               <span
                 className={`mt-0.5 block font-semibold ${
@@ -745,7 +745,7 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
             </div>
             <div>
               <span className="text-muted-foreground block">
-                {t("security-investigation-demo.artifacts")}
+                {t("ai-soc-demo.artifacts")}
               </span>
               <span className="text-foreground mt-0.5 block font-semibold">
                 4
