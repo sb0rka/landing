@@ -40,12 +40,12 @@
       "badge": "All agent actions are logged ⋅ The final decision stays with the analyst"
     },
     "ai-api": {
-      "title": "Launch PostgreSQL in a minute",
-      "subtitle": "No SSH console ⋅ No engineer ⋅ No complexity",
-      "description": "Sb0rka is a platform for deploying databases and agents in a secure environment. Connect your LLM models, set up team access to data, and deploy open-source apps and other services.",
-      "availability": "We'll take care of backups, telemetry, and availability.",
-      "cta": "Deploy Project",
-      "badge": "Free to start ⋅ Live in a couple of minutes"
+      "title": "Leading AI models through one API",
+      "subtitle": "One integration ⋅ Hundreds of capabilities",
+      "description": "Sb0rka is a platform for connecting AI models to your products. Use GPT, DeepSeek, and other LLMs through a single API. Switch between models, manage team access, and control spend.",
+      "availability": "We'll take care of request routing, usage tracking, and provider integration.",
+      "cta": "Get an API key",
+      "badge": "Pay in rubles ⋅ One balance ⋅ Documents for business"
     }
   },
   "supported": {
