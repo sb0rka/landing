@@ -22,6 +22,7 @@ import {
 } from "react-icons/lu"
 import { useTranslation } from "react-i18next"
 import { useStepCycle } from "@/hooks/use-step-cycle"
+import { cn } from "@/lib/utils"
 
 const CARD_CLASS =
   "bg-card relative flex h-[326px] w-full max-w-[340px] flex-col overflow-hidden rounded-lg border p-3.5 shadow-sm transition-[border-color,box-shadow,background-color] duration-500 lg:max-w-none lg:flex-1"
@@ -72,6 +73,7 @@ interface EnvNodeProps {
   active: boolean
   ready: boolean
   delay: number
+  dot?: boolean
 }
 
 interface FleetVmProps {
@@ -95,14 +97,14 @@ const ENV_NODES: Array<
     labelKey: "agent-runtime-demo.nodes.model.label",
     hintKey: "agent-runtime-demo.nodes.model.hint",
     icon: LuCpu,
-    className: "top-2 left-0 w-[40%]",
+    className: "top-2 left-0 w-[calc(40%-10px)]",
     minCount: 3,
   },
   {
     labelKey: "agent-runtime-demo.nodes.secrets.label",
     hintKey: "agent-runtime-demo.nodes.secrets.hint",
     icon: LuKey,
-    className: "top-2 right-0 w-[40%]",
+    className: "top-2 right-0 w-[calc(40%-10px)]",
     minCount: 5,
   },
 ]
@@ -184,7 +186,7 @@ function PanelHeader({
         className={`flex shrink-0 items-center gap-1 whitespace-nowrap transition-colors duration-300 ${active ? activeText : ""} ${blink ? "motion-safe:animate-pulse" : ""}`}
       >
         <span
-          className={`size-1 rounded-full transition-colors duration-300 ${active || blink ? activeDot : "bg-border"} ${active && !blink ? "motion-safe:animate-pulse" : ""}`}
+          className={`size-1 rounded-full transition-colors duration-300 ${active ? activeDot : "bg-border"} ${active && !blink ? "motion-safe:animate-pulse" : ""}`}
         />
         {meta}
       </span>
@@ -270,16 +272,19 @@ function EnvNode({
   active,
   ready,
   delay,
+  dot = true,
 }: EnvNodeProps) {
   return (
     <motion.div
-      className={`bg-card absolute z-10 flex h-9 min-w-0 items-center gap-1.5 rounded-md border px-1.5 transition-[border-color,color,background-color] duration-300 ${className} ${
+      className={cn(
+        "bg-card absolute z-10 flex h-9 min-w-0 items-center gap-1.5 rounded-md border px-1.5 transition-[border-color,color,background-color] duration-300",
         active
           ? "border-amber-500/50 bg-amber-500/[0.05] dark:border-amber-400/45"
           : ready
             ? "border-teal-500/30 dark:border-teal-400/25"
-            : "border-border/80"
-      }`}
+            : "border-border/80",
+        className,
+      )}
       initial={false}
       animate={
         active ? { opacity: [0.65, 1], y: [2, 0] } : { opacity: 1, y: 0 }
@@ -307,16 +312,18 @@ function EnvNode({
           {hint}
         </span>
       </span>
-      <span
-        className={`size-1 shrink-0 rounded-full transition-colors duration-300 ${
-          active
-            ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400"
-            : ready
-              ? "bg-teal-500 dark:bg-teal-400"
-              : "bg-border"
-        }`}
-        style={{ animationDelay: `${delay}ms` }}
-      />
+      {dot ? (
+        <span
+          className={`size-1 shrink-0 rounded-full transition-colors duration-300 ${
+            active
+              ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400"
+              : ready
+                ? "bg-teal-500 dark:bg-teal-400"
+                : "bg-border"
+          }`}
+          style={{ animationDelay: `${delay}ms` }}
+        />
+      ) : null}
     </motion.div>
   )
 }
@@ -324,7 +331,7 @@ function EnvNode({
 function RuntimeStat({
   label,
   value,
-  icon: Icon,
+  icon,
   active,
   ready,
   className,
@@ -337,37 +344,16 @@ function RuntimeStat({
   className: string
 }) {
   return (
-    <div
-      className={`bg-card absolute bottom-0 z-10 flex h-9 w-[31%] min-w-0 items-center gap-0.5 rounded-md border px-1 ${
-        active
-          ? "border-amber-500/50 bg-amber-500/[0.05] dark:border-amber-400/45"
-          : ready
-            ? "border-teal-500/30 dark:border-teal-400/25"
-            : "border-border"
-      } ${className}`}
-    >
-      <span
-        className={`flex size-4 shrink-0 items-center justify-center rounded-md border transition-colors duration-300 ${
-          active
-            ? "border-amber-500/30 bg-amber-500/[0.08] text-amber-700 dark:text-amber-300"
-            : ready
-              ? "border-teal-500/25 bg-teal-500/[0.06] text-teal-700 dark:text-teal-300"
-              : "border-border/70 bg-muted/30 text-teal-700 dark:text-teal-300"
-        }`}
-      >
-        <Icon className="size-2.5" aria-hidden="true" />
-      </span>
-      <span className="min-w-0 leading-tight">
-        <span className="text-foreground block truncate font-semibold tracking-tight">
-          {value}
-        </span>
-        <span
-          className={`text-muted-foreground block truncate ${FONT.caption}`}
-        >
-          {label}
-        </span>
-      </span>
-    </div>
+    <EnvNode
+      label={value}
+      hint={label}
+      icon={icon}
+      className={cn("relative bottom-auto w-max min-w-0", className)}
+      active={active}
+      ready={ready}
+      delay={0}
+      dot={false}
+    />
   )
 }
 
@@ -474,12 +460,8 @@ function TelemetryNode({
             : "border-border/80"
       }`}
       initial={false}
-      animate={
-        complete
-          ? { scale: [0.985, 1], opacity: [0.8, 1] }
-          : { scale: 1, opacity: 1 }
-      }
-      transition={{ duration: 0.35, ease: "easeOut" }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
     >
       <span
         className={`flex shrink-0 items-center justify-center rounded border ${
@@ -495,15 +477,13 @@ function TelemetryNode({
       <span className="text-foreground min-w-0 truncate font-semibold">
         {label}
       </span>
-      {compact ? (
-        <span
-          className={`ml-auto size-1 shrink-0 rounded-full ${
-            active
-              ? "bg-teal-500 dark:bg-teal-400"
-              : "bg-border"
-          }`}
-        />
-      ) : null}
+      <span
+        className={`ml-auto size-1 shrink-0 rounded-full ${
+          active || complete
+            ? "bg-teal-500 dark:bg-teal-400"
+            : "bg-border"
+        }`}
+      />
     </motion.div>
   )
 }
@@ -529,28 +509,39 @@ function PipelineCell({
         <span
           className={`size-1.5 rounded-full ${active ? "bg-teal-600 motion-safe:animate-pulse dark:bg-teal-400" : complete ? "bg-teal-500/70 dark:bg-teal-400/70" : "border-muted-foreground/40 border border-dashed"}`}
         />
-        <span className="bg-muted-foreground/25 h-0.5 w-3 rounded-full" />
+        <span
+          className={`h-0.5 w-3 rounded-full transition-colors duration-300 ${
+            active
+              ? "bg-teal-600 motion-safe:animate-pulse dark:bg-teal-400"
+              : complete
+                ? "bg-teal-500/70 dark:bg-teal-400/70"
+                : "bg-muted-foreground/25"
+          }`}
+        />
       </span>
     )
   } else if (kind === 1) {
     content = (
-      <span className="flex w-full items-center gap-1 px-1.5">
+      <span className="flex w-[calc(75%+12px)] -ml-3 items-center gap-1">
         <LuDatabase
-          className={`size-2.5 shrink-0 ${active ? "text-teal-700 dark:text-teal-300" : complete ? "text-teal-600 dark:text-teal-400" : "text-muted-foreground/45"}`}
+          className={`size-2.5 shrink-0 ${active ? "text-amber-700 dark:text-amber-300" : complete ? "text-teal-600 dark:text-teal-400" : "text-muted-foreground/45"}`}
           aria-hidden="true"
         />
         <span className="bg-muted h-0.5 min-w-0 flex-1 overflow-hidden rounded-full">
           <span
-            className={`block h-full rounded-full transition-[width,background-color] duration-500 ${active || complete ? "bg-teal-600 dark:bg-teal-400" : "bg-muted-foreground/30"}`}
+            className={`block h-full rounded-full transition-[width,background-color] duration-500 ${active ? "bg-amber-500 dark:bg-amber-400" : complete ? "bg-teal-600 dark:bg-teal-400" : "bg-muted-foreground/30"}`}
             style={{ width: complete ? "100%" : active ? "68%" : "16%" }}
           />
         </span>
+        <span
+          className={`size-1.5 shrink-0 rounded-full ${active ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400" : complete ? "bg-teal-500/70 dark:bg-teal-400/70" : "border-muted-foreground/40 border border-dashed"}`}
+        />
       </span>
     )
   } else {
     content = (
       <LuCheck
-        className={`size-3 ${active ? "text-teal-700 dark:text-teal-300" : "text-muted-foreground/35"}`}
+        className={`size-3 ${active ? "text-amber-700 dark:text-amber-300" : complete ? "text-teal-700 dark:text-teal-300" : "text-muted-foreground/35"}`}
         aria-hidden="true"
       />
     )
@@ -558,16 +549,8 @@ function PipelineCell({
 
   return (
     <motion.div
-      className={`flex items-center justify-center ${
-        bare
-          ? "h-full"
-          : `mx-1 h-7 rounded border transition-[border-color,background-color,box-shadow] duration-300 ${
-              active
-                ? "border-teal-500/50 bg-teal-500/[0.08] shadow-[0_0_12px_rgba(20,184,166,0.13)] dark:border-teal-400/45"
-                : complete
-                  ? "border-teal-500/25 bg-teal-500/[0.025] dark:border-teal-400/20"
-                  : "border-border/65 bg-muted/15"
-            }`
+      className={`flex items-center ${
+        bare ? "h-full justify-end" : "mr-1 h-7 justify-start"
       }`}
       initial={false}
       animate={
@@ -677,7 +660,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
               aria-hidden="true"
             >
               <AnimatedRoute
-                d="M130 64V54 M52 44V54H208V44 M130 120V136 M40 136V152 M130 136V152 M220 136V152 M40 136H220"
+                d="M130 64V54 M52 44V54H208V44 M130 120V136 M43 136V152 M130 136V152 M217 136V152 M43 136H217"
                 active={envActive}
                 tone="amber"
               />
@@ -697,6 +680,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
                   active={active}
                   ready={ready}
                   delay={(index % 2) * 90}
+                  dot={false}
                 />
               )
             })}
@@ -724,7 +708,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-md border border-sky-400/40 bg-sky-400/10 text-sky-700 dark:border-sky-300/35 dark:text-sky-300">
                   <LuBot className="size-3.5" aria-hidden="true" />
                 </span>
-                <span className="min-w-0 leading-tight">
+                <span className="min-w-0 flex-1 leading-tight">
                   <span className="block truncate font-semibold text-sky-700 dark:text-sky-300">
                     {t("agent-runtime-demo.agentId")}
                   </span>
@@ -734,33 +718,44 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
                     {t("agent-runtime-demo.sessionId")}
                   </span>
                 </span>
+                <span
+                  className={`size-1 shrink-0 rounded-full ${
+                    envActive
+                      ? "bg-sky-500 motion-safe:animate-pulse dark:bg-sky-400"
+                      : activeStage > 0 || activeStage < 0
+                        ? "bg-sky-500 dark:bg-sky-400"
+                        : "bg-border"
+                  }`}
+                />
               </div>
             </motion.div>
 
-            <RuntimeStat
-              label={t("agent-runtime-demo.stats.resources.label")}
-              value={t("agent-runtime-demo.stats.resources.value")}
-              icon={LuCpu}
-              ready={envAssembled >= 2}
-              active={envActive && stageTick === 0}
-              className="left-0"
-            />
-            <RuntimeStat
-              label={t("agent-runtime-demo.stats.storage.label")}
-              value={t("agent-runtime-demo.stats.storage.value")}
-              icon={LuDatabase}
-              ready={envAssembled >= 2}
-              active={envActive && stageTick === 0}
-              className="left-[34.5%]"
-            />
-            <RuntimeStat
-              label={t("agent-runtime-demo.stats.integrations.label")}
-              value={t("agent-runtime-demo.stats.integrations.value")}
-              icon={LuLayers}
-              ready={envAssembled >= 5}
-              active={envActive && stageTick === 2}
-              className="right-0"
-            />
+            <div className="absolute inset-x-0 bottom-0 grid h-9 grid-cols-3">
+              <RuntimeStat
+                label={t("agent-runtime-demo.stats.resources.label")}
+                value={t("agent-runtime-demo.stats.resources.value")}
+                icon={LuCpu}
+                ready={envAssembled >= 2}
+                active={envActive && stageTick === 0}
+                className="justify-self-center"
+              />
+              <RuntimeStat
+                label={t("agent-runtime-demo.stats.storage.label")}
+                value={t("agent-runtime-demo.stats.storage.value")}
+                icon={LuDatabase}
+                ready={envAssembled >= 2}
+                active={envActive && stageTick === 0}
+                className="justify-self-center"
+              />
+              <RuntimeStat
+                label={t("agent-runtime-demo.stats.integrations.label")}
+                value={t("agent-runtime-demo.stats.integrations.value")}
+                icon={LuLayers}
+                ready={envAssembled >= 5}
+                active={envActive && stageTick === 2}
+                className="justify-self-center"
+              />
+            </div>
           </div>
 
           <div
@@ -769,7 +764,13 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
             <span className="text-muted-foreground truncate">
               {t("agent-runtime-demo.envFooterLeft")}
             </span>
-            <span className="truncate text-right text-teal-700 dark:text-teal-300">
+            <span
+              className={`truncate text-right ${
+                envActive
+                  ? "text-teal-700 dark:text-teal-300"
+                  : "text-foreground"
+              }`}
+            >
               {t("agent-runtime-demo.envFooterRight")}
             </span>
           </div>
@@ -849,7 +850,13 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
                 </span>
               </span>
               <span
-                className={`size-1 shrink-0 rounded-full ${orchActive ? "bg-sky-500 motion-safe:animate-pulse dark:bg-sky-400" : "bg-border"}`}
+                className={`size-1 shrink-0 rounded-full ${
+                  orchActive
+                    ? "bg-sky-500 motion-safe:animate-pulse dark:bg-sky-400"
+                    : activeStage > 1 || activeStage < 0
+                      ? "bg-sky-500 dark:bg-sky-400"
+                      : "bg-border"
+                }`}
               />
             </div>
 
@@ -906,7 +913,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
               />
             </div>
             <div
-              className={`text-muted-foreground mt-2 flex items-center justify-between ${FONT.caption}`}
+              className={`text-muted-foreground mt-2 flex items-center justify-between ${FONT.body}`}
             >
               <span>{t("agent-runtime-demo.isolatedRuntime")}</span>
               <span>{t("agent-runtime-demo.parallelExecution")}</span>
@@ -937,7 +944,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
               aria-hidden="true"
             >
               <path
-                d="M62 14H88 M62 46H88 M62 79H88 M62 111H88 M62 143H88 M62 176H88"
+                d="M71 14H99 M71 46H99 M71 79H99 M71 111H99 M71 143H99 M71 176H99"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1"
@@ -948,7 +955,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
                 className={`transition-colors duration-500 ${telActive ? "route-dash text-teal-600/75 dark:text-teal-400/70" : "text-muted-foreground/30"}`}
               />
               <path
-                d="M168 32H187 M168 95H187 M168 158H187"
+                d="M156 95H166 M166 32V158 M156 32H177 M166 95H177 M156 158H177"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1"
@@ -960,7 +967,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
               />
             </svg>
 
-            <div className="absolute inset-y-0 left-1.5 z-10 grid w-[22%] grid-rows-6 gap-1">
+            <div className="absolute inset-y-0 left-1.5 z-10 grid w-[25%] grid-rows-6 gap-1">
               {FLEET_VMS.map((vm) => (
                 <TelemetryNode
                   key={vm.idKey}
@@ -1001,7 +1008,7 @@ export function AgentRuntimeDemo({ onLoop }: Props) {
               </div>
             </div>
 
-            <div className="absolute inset-y-0 right-0 z-10 grid w-[28%] grid-rows-3">
+            <div className="absolute inset-y-0 right-0 z-10 grid w-[32%] grid-rows-3">
               {PIPE_SINKS.map((sink, index) => (
                 <div key={sink.labelKey} className="flex items-center">
                   <TelemetryNode

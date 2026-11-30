@@ -124,7 +124,7 @@
     "stats": {
       "resources": {
         "label": "MICRO VM",
-        "value": "1 CPU / 1 RAM",
+        "value": "1 CPU/RAM",
         "hint": "ALLOCATED"
       },
       "storage": {

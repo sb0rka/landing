@@ -123,8 +123,8 @@
     },
     "stats": {
       "resources": {
-        "label": "MICRO VM",
-        "value": "1 CPU / 1 RAM",
+        "label": "МИКРО-ВМ",
+        "value": "1 CPU/RAM",
         "hint": "ВЫДЕЛЕНО"
       },
       "storage": {
