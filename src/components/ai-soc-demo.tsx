@@ -134,11 +134,11 @@ const GRAPH_NODES: Array<
 function PanelHeader({ title, meta, active, checked, tone }: PanelHeaderProps) {
   const activeText =
     tone === "amber"
-      ? "text-amber-600 dark:text-amber-400"
+      ? "text-orange"
       : "text-teal-700 dark:text-teal-300"
   const activeDot =
     tone === "amber"
-      ? "bg-amber-500 dark:bg-amber-400"
+      ? "bg-orange"
       : "bg-teal-600 dark:bg-teal-400"
   const markerColor = active
     ? `${activeText} motion-safe:animate-pulse`
@@ -177,7 +177,7 @@ function PanelHeader({ title, meta, active, checked, tone }: PanelHeaderProps) {
 function AnimatedRoute({ d, active, tone }: AnimatedRouteProps) {
   const activeColor =
     tone === "amber"
-      ? "text-amber-500/80 dark:text-amber-400/70"
+      ? "text-orange/80 dark:text-orange/70"
       : "text-teal-600/75 dark:text-teal-400/70"
 
   return (
@@ -207,7 +207,7 @@ function SourceNode({ label, icon: Icon, active, delay }: SourceNodeProps) {
     <div
       className={`bg-card relative z-10 flex h-12 min-w-0 items-center gap-1.5 rounded-md border px-2 transition-[border-color,color] duration-300 ${
         active
-          ? "border-amber-500/45 bg-amber-500/[0.04] text-amber-700 dark:border-amber-400/40 dark:text-amber-300"
+          ? "border-orange/45 bg-orange/[0.04] text-orange dark:border-orange/40"
           : "border-border/80 text-foreground"
       }`}
       style={{ transitionDelay: `${delay}ms` }}
@@ -215,7 +215,7 @@ function SourceNode({ label, icon: Icon, active, delay }: SourceNodeProps) {
       <span
         className={`flex size-5 shrink-0 items-center justify-center rounded border transition-colors duration-300 ${
           active
-            ? "border-amber-500/35 bg-amber-500/10"
+            ? "border-orange/35 bg-orange/10"
             : "border-border/70 bg-muted/40"
         }`}
       >
@@ -227,7 +227,7 @@ function SourceNode({ label, icon: Icon, active, delay }: SourceNodeProps) {
       <span
         className={`ml-auto size-1 shrink-0 rounded-full ${
           active
-            ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400"
+            ? "bg-orange motion-safe:animate-pulse"
             : "bg-border"
         }`}
         style={{ animationDelay: `${delay}ms` }}
@@ -347,7 +347,7 @@ function FlowConnector({
 }: Pick<PanelHeaderProps, "active" | "tone">) {
   const activeColor =
     tone === "amber"
-      ? "border-amber-500/45 bg-amber-500/[0.06] text-amber-700 dark:border-amber-400/40 dark:text-amber-300"
+      ? "border-orange/45 bg-orange/[0.06] text-orange dark:border-orange/40"
       : "border-teal-500/45 bg-teal-500/[0.06] text-teal-700 dark:border-teal-400/40 dark:text-teal-300"
 
   return (
@@ -410,7 +410,7 @@ export function AiSocDemo({ onLoop }: Props) {
         <div
           className={`${CARD_CLASS} ${
             sourceActive
-              ? "border-amber-500/50 bg-amber-500/[0.015] ring-1 ring-amber-500/15 dark:border-amber-400/45"
+              ? "border-orange/50 bg-orange/[0.015] ring-1 ring-orange/15 dark:border-orange/45"
               : "border-border"
           }`}
         >
@@ -441,7 +441,7 @@ export function AiSocDemo({ onLoop }: Props) {
                 fill="currentColor"
                 className={
                   sourceActive
-                    ? "text-amber-500 dark:text-amber-400"
+                    ? "text-orange"
                     : "text-muted-foreground/40"
                 }
                 initial={false}
@@ -472,7 +472,7 @@ export function AiSocDemo({ onLoop }: Props) {
             <span
               className={`bg-card absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded border px-1 py-0.5 leading-none ${FONT.caption} ${
                 sourceActive
-                  ? "border-amber-500/40 text-amber-700 dark:text-amber-300"
+                  ? "border-orange/40 text-orange"
                   : "border-border/70 text-muted-foreground"
               }`}
             >
@@ -489,7 +489,7 @@ export function AiSocDemo({ onLoop }: Props) {
             <span
               className={
                 sourceActive
-                  ? "text-amber-700 dark:text-amber-300"
+                  ? "text-orange"
                   : "text-foreground"
               }
             >

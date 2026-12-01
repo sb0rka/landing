@@ -41,7 +41,7 @@ const FLOW_TRANSITION = {
 }
 
 const AMBER_CARD_ACTIVE =
-  "border-amber-500/50 bg-amber-500/[0.015] ring-1 ring-amber-500/15 dark:border-amber-400/45"
+  "border-orange/50 bg-orange/[0.015] ring-1 ring-orange/15 dark:border-orange/45"
 const TEAL_CARD_ACTIVE =
   "border-teal-500/50 bg-teal-500/[0.015] ring-1 ring-teal-500/15 dark:border-teal-400/45"
 
@@ -158,11 +158,11 @@ function PanelHeader({
 }: PanelHeaderProps) {
   const activeText =
     tone === "amber"
-      ? "text-amber-700 dark:text-amber-300"
+      ? "text-orange"
       : "text-teal-700 dark:text-teal-300"
   const activeDot =
     tone === "amber"
-      ? "bg-amber-500 dark:bg-amber-400"
+      ? "bg-orange"
       : "bg-teal-600 dark:bg-teal-400"
   const markerColor = active
     ? `${activeText} motion-safe:animate-pulse`
@@ -203,7 +203,7 @@ function AnimatedRoute({
 }: AnimatedRouteProps) {
   const activeColor =
     tone === "amber"
-      ? "text-amber-500/80 dark:text-amber-400/70"
+      ? "text-orange/80 dark:text-orange/70"
       : "text-teal-600/75 dark:text-teal-400/70"
 
   return (
@@ -241,7 +241,7 @@ function AnimatedRoute({
 function FlowConnector({ active, tone }: { active: boolean; tone: Tone }) {
   const activeColor =
     tone === "amber"
-      ? "border-amber-500/45 bg-amber-500/[0.06] text-amber-700 dark:border-amber-400/40 dark:text-amber-300"
+      ? "border-orange/45 bg-orange/[0.06] text-orange dark:border-orange/40"
       : "border-teal-500/45 bg-teal-500/[0.06] text-teal-700 dark:border-teal-400/40 dark:text-teal-300"
 
   return (
@@ -279,7 +279,7 @@ function EnvNode({
       className={cn(
         "bg-card absolute z-10 flex h-9 min-w-0 items-center gap-1.5 rounded-md border px-1.5 transition-[border-color,color,background-color] duration-300",
         active
-          ? "border-amber-500/50 bg-amber-500/[0.05] dark:border-amber-400/45"
+          ? "border-orange/50 bg-orange/[0.05] dark:border-orange/45"
           : ready
             ? "border-teal-500/30 dark:border-teal-400/25"
             : "border-border/80",
@@ -294,7 +294,7 @@ function EnvNode({
       <span
         className={`flex size-5 shrink-0 items-center justify-center rounded border transition-colors duration-300 ${
           active
-            ? "border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+            ? "border-orange/35 bg-orange/10 text-orange"
             : ready
               ? "border-teal-500/25 bg-teal-500/[0.06] text-teal-700 dark:text-teal-300"
               : "border-border/70 bg-muted/40 text-foreground"
@@ -316,7 +316,7 @@ function EnvNode({
         <span
           className={`size-1 shrink-0 rounded-full transition-colors duration-300 ${
             active
-              ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400"
+              ? "bg-orange motion-safe:animate-pulse"
               : ready
                 ? "bg-teal-500 dark:bg-teal-400"
                 : "bg-border"
@@ -370,7 +370,7 @@ function FleetVm({
     <motion.div
       className={`bg-card relative z-10 flex min-h-0 min-w-0 flex-col justify-center rounded-md border px-1.5 py-1 transition-[border-color,box-shadow,background-color] duration-300 ${
         dispatched
-          ? "border-amber-500/50 bg-amber-500/[0.06] shadow-[0_0_16px_rgba(245,158,11,0.18)] dark:border-amber-400/45 dark:shadow-[0_0_16px_rgba(251,191,36,0.12)]"
+          ? "border-orange/50 bg-orange/[0.06] shadow-[0_0_16px_color-mix(in_srgb,var(--orange)_18%,transparent)] dark:border-orange/45 dark:shadow-[0_0_16px_color-mix(in_srgb,var(--orange)_12%,transparent)]"
           : ready
             ? "border-teal-500/40 bg-teal-500/[0.03] dark:border-teal-400/35"
             : "border-border/80"
@@ -391,7 +391,7 @@ function FleetVm({
         <span
           className={
             dispatched
-              ? "text-amber-700 dark:text-amber-300"
+              ? "text-orange"
               : "text-muted-foreground"
           }
         >
@@ -400,7 +400,7 @@ function FleetVm({
         <span
           className={`size-1 rounded-full ${
             dispatched
-              ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400"
+              ? "bg-orange motion-safe:animate-pulse"
               : ready
                 ? "bg-teal-600 dark:bg-teal-400"
                 : "bg-border"
@@ -412,7 +412,7 @@ function FleetVm({
         <span
           className={`flex size-5 shrink-0 items-center justify-center rounded border ${
             dispatched
-              ? "border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+              ? "border-orange/35 bg-orange/10 text-orange"
               : ready
                 ? "border-teal-500/25 bg-teal-500/[0.06] text-teal-700 dark:text-teal-300"
                 : "border-border/70 bg-muted/40 text-foreground"
@@ -524,24 +524,24 @@ function PipelineCell({
     content = (
       <span className="flex w-[calc(75%+12px)] -ml-3 items-center gap-1">
         <LuDatabase
-          className={`size-2.5 shrink-0 ${active ? "text-amber-700 dark:text-amber-300" : complete ? "text-teal-600 dark:text-teal-400" : "text-muted-foreground/45"}`}
+          className={`size-2.5 shrink-0 ${active ? "text-orange" : complete ? "text-teal-600 dark:text-teal-400" : "text-muted-foreground/45"}`}
           aria-hidden="true"
         />
         <span className="bg-muted h-0.5 min-w-0 flex-1 overflow-hidden rounded-full">
           <span
-            className={`block h-full rounded-full transition-[width,background-color] duration-500 ${active ? "bg-amber-500 dark:bg-amber-400" : complete ? "bg-teal-600 dark:bg-teal-400" : "bg-muted-foreground/30"}`}
+            className={`block h-full rounded-full transition-[width,background-color] duration-500 ${active ? "bg-orange" : complete ? "bg-teal-600 dark:bg-teal-400" : "bg-muted-foreground/30"}`}
             style={{ width: complete ? "100%" : active ? "68%" : "16%" }}
           />
         </span>
         <span
-          className={`size-1.5 shrink-0 rounded-full ${active ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400" : complete ? "bg-teal-500/70 dark:bg-teal-400/70" : "border-muted-foreground/40 border border-dashed"}`}
+          className={`size-1.5 shrink-0 rounded-full ${active ? "bg-orange motion-safe:animate-pulse" : complete ? "bg-teal-500/70 dark:bg-teal-400/70" : "border-muted-foreground/40 border border-dashed"}`}
         />
       </span>
     )
   } else {
     content = (
       <LuCheck
-        className={`size-3 ${active ? "text-amber-700 dark:text-amber-300" : complete ? "text-teal-700 dark:text-teal-300" : "text-muted-foreground/35"}`}
+        className={`size-3 ${active ? "text-orange" : complete ? "text-teal-700 dark:text-teal-300" : "text-muted-foreground/35"}`}
         aria-hidden="true"
       />
     )
