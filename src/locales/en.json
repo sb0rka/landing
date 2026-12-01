@@ -50,14 +50,14 @@
     "itmo": "ITMO University"
   },
   "footer": {
-    "description": "Managed infrastructure and AI agents\nfor your digital service",
+    "description": "Managed infrastructure and\nAI agents for your digital service",
     "grantNotice": "",
     "docs": "Documentation",
     "legal": "Legal Information"
   },
   "security": {
-    "title": "Your data is protected on servers in Russia",
-    "subtitle": "Automatic backups ⋅ Isolated projects"
+    "title": "Russian infrastructure and security by default",
+    "subtitle": "Project isolation ⋅ Access control ⋅ Automatic backups"
   },
   "legalPage": {
     "title": "Legal Information",
@@ -66,7 +66,7 @@
     "cookies": "Cookie Policy",
     "terms": "Terms of Service",
     "offer": "Public Offer",
-    "entity": "LLC SB0RKA",
+    "entity": "LLC Sb0rka",
     "inn": "Tax ID",
     "address": "Address",
     "email": "Email"
