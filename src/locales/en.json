@@ -14,11 +14,6 @@
   },
   "header": {
     "docs": "Documentation",
-    "cta": {
-      "ai-cloud": "Launch Agent",
-      "ai-soc": "Start Investigation",
-      "ai-api": "Deploy Project"
-    },
     "console": "Console",
     "toggleTheme": "Toggle theme"
   },
@@ -40,7 +35,7 @@
       "badge": "All agent actions are logged ⋅ The final decision stays with the analyst"
     },
     "ai-api": {
-      "title": "Leading AI models through one API",
+      "title": "Leading AI models\nthrough one API",
       "subtitle": "One integration ⋅ Hundreds of capabilities",
       "description": "Sb0rka is a platform for connecting AI models to your products. Use GPT, DeepSeek, and other LLMs through a single API. Switch between models, manage team access, and control spend.",
       "availability": "We'll take care of request routing, usage tracking, and provider integration.",
@@ -167,37 +162,54 @@
     "collectMonitor": "AUDIT AND CONTROL"
   },
   "ai-api-demo": {
-    "agentTitle": "[×] [-] [o] LLM_AGENT",
-    "agentActive": "● Active",
-    "promptLabel": "PROMPT:",
-    "promptText": "Show clients with payment growth and churn risk over the last 30 days",
-    "planLabel": "PLAN:",
-    "planItems": [
-      "1. verify access",
-      "2. inspect schema",
-      "3. generate SQL",
-      "4. validate policy",
-      "5. run read-only query"
-    ],
-    "sandboxTitle": "[×] ENGINE_SANDBOX",
-    "sandboxStatus": "STATUS: AGENT RUN...",
-    "sandboxCpu": "CPU: 1 vCPU",
-    "sandboxToken": "TOKEN: ttl 12m",
-    "sandboxScope": "SCOPE: sales.read",
-    "sandboxSpecs": "RAM: 0.5 GB / SLA: 99.9%",
-    "dbTitle": "[×] POSTGRES_DB",
-    "dbPort": "PORT: 5432",
-    "dbResult": "QUERY RESULT (200 OK):",
-    "dbCols": {
-      "region": "region",
-      "revenue": "revenue",
-      "delta": "delta"
-    },
-    "dbRows": [
-      { "region": "Moscow", "revenue": "₽4.8M", "delta": "+18%" },
-      { "region": "SPb", "revenue": "₽2.1M", "delta": "+7%" },
-      { "region": "Kazan", "revenue": "₽1.4M", "delta": "-3%" }
-    ],
-    "dbFooter": "Latency: 18ms | Rows: 3"
+    "overview": "AI API demo. Team members share the Sb0rka gateway. Selecting a key highlights its model permissions, routes, and spend.",
+    "access": "Configuration",
+    "members": "3 members",
+    "keysMeta": "Keys: {{count}}/{{total}}",
+    "streamsMeta": "Streams: {{count}}",
+    "tokensMeta": "Tokens: {{value}}",
+    "organization": "North Studio",
+    "anna": "Anton",
+    "lev": "Ksenia",
+    "ira": "Vova",
+    "model": "Model",
+    "allowed": "Allowed",
+    "locked": "Restricted",
+    "routing": "Request routing",
+    "streams_one": "{{count}} stream",
+    "streams_other": "{{count}} streams",
+    "team": "Members",
+    "models": "Models",
+    "gateway": "Gateway",
+    "assembly": "Sb0rka",
+    "telemetry": "Monitoring",
+    "day": "Sample day",
+    "keyFilter": "Filter by API key",
+    "allKeys": "All keys",
+    "selectKey": "Select the {{key}} key",
+    "routeDescription": "{{member}} uses the {{key}} key to reach {{model}}.",
+    "chartKey": "Hourly token usage for the {{key}} key.",
+    "dailyTokens": "{{value}} tokens/day",
+    "tokenRate": "Tokens per hour",
+    "chartLabel": "Hourly token usage. The teal line is the prod key and the gold line is the lab key.",
+    "spend": "Daily spend",
+    "awaitAccess": "Awaiting access",
+    "assignKeys": "Assigning keys",
+    "applyRules": "Permissions · {{key}}",
+    "collecting": "Collecting data",
+    "analyzing": "Analyzing spend",
+    "readingHours": "Collecting 24 hours",
+    "fourK": "4k",
+    "twoK": "2k",
+    "envFooterLeft": "TEAM ACCESS",
+    "envFooterRight": "MODEL SELECTION",
+    "statusPending": "STATUS: AWAITING REQUESTS",
+    "statusSetup": "STATUS: SETTING UP STREAMS",
+    "statusScaling": "STATUS: SWITCHING STREAMS",
+    "statusReady": "STATUS: MAINTAINING STREAMS",
+    "isolatedRuntime": "ACCESS POLICIES",
+    "parallelExecution": "UNIFIED API",
+    "systemState": "CONSUMPTION CALCULATION",
+    "collectMonitor": "SPEND CONTROL"
   }
 }

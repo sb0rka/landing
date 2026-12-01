@@ -66,7 +66,7 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const { t } = useTranslation()
   const variant = useLandingVariant()
-  const ctaLabel = t(`header.cta.${variant}`)
+  const ctaLabel = t(`hero.${variant}.cta`)
 
   function toggleMenu() {
     setIsOpen(!isOpen)

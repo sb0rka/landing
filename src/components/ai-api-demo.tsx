@@ -1,247 +1,886 @@
-import type { ReactNode } from "react"
+import { useId, useState, type ReactNode } from "react"
 import { motion, useReducedMotion } from "framer-motion"
-import type { IconType } from "react-icons"
 import {
   LuArrowDown,
   LuArrowRight,
-  LuBot,
   LuCheck,
-  LuCode,
-  LuCog,
-  LuCpu,
-  LuDatabase,
-  LuFileText,
-  LuGauge,
-  LuKey,
-  LuLayers,
-  LuLogs,
-  LuNetwork,
-  LuShield,
-  LuSquareStack,
-  LuSquareTerminal,
+  LuKeyRound,
+  LuLockKeyhole,
+  LuUser,
 } from "react-icons/lu"
 import { useTranslation } from "react-i18next"
 import { useStepCycle } from "@/hooks/use-step-cycle"
 import { cn } from "@/lib/utils"
 
-const CARD_CLASS =
-  "bg-card relative flex h-[326px] w-full max-w-[340px] flex-col overflow-hidden rounded-lg border p-3.5 shadow-sm transition-[border-color,box-shadow,background-color] duration-500 lg:max-w-none lg:flex-1"
+const keys = ["prod", "lab"] as const
+type ApiKey = (typeof keys)[number]
+type Scope = "all" | ApiKey
 
-const FONT = {
-  root: "text-[10px]",
-  header: "text-[10px]",
-  body: "text-[10px]",
-  caption: "text-[9px]",
+const models = ["GPT-4o mini", "DeepSeek", "YandexGPT"] as const
+type Model = (typeof models)[number]
+
+interface ModelUsage {
+  hourlyTokens: number[]
+  dailyRubles: number
+}
+
+// Each entry is a model granted to the key, with a sample day of usage.
+const keyModels: Record<ApiKey, Partial<Record<Model, ModelUsage>>> = {
+  prod: {
+    "GPT-4o mini": {
+      hourlyTokens: [
+        348, 284, 264, 240, 264, 420, 636, 992, 1644, 1844, 1552, 1448, 2092,
+        2296, 1732, 1400, 1488, 1792, 1556, 1232, 1080, 816, 612, 540,
+      ],
+      dailyRubles: 3,
+    },
+    DeepSeek: {
+      hourlyTokens: [
+        160, 148, 124, 112, 132, 168, 324, 420, 688, 736, 576, 736, 864, 952,
+        772, 644, 688, 832, 656, 504, 448, 352, 284, 208,
+      ],
+      dailyRubles: 1,
+    },
+  },
+  lab: {
+    DeepSeek: {
+      hourlyTokens: [
+        112, 84, 92, 100, 84, 124, 176, 236, 260, 432, 616, 820, 648, 496, 684,
+        900, 1016, 844, 552, 436, 348, 228, 168, 132,
+      ],
+      dailyRubles: 1,
+    },
+    "YandexGPT": {
+      hourlyTokens: [
+        60, 52, 44, 36, 52, 96, 104, 124, 148, 252, 312, 456, 352, 264, 440,
+        528, 596, 504, 352, 256, 180, 128, 88, 72,
+      ],
+      dailyRubles: 1,
+    },
+  },
+}
+
+const members = [
+  { id: "anna", key: "prod", startRoute: 1 },
+  { id: "lev", key: "prod", startRoute: 0 },
+  { id: "ira", key: "lab", startRoute: 1 },
+] as const satisfies readonly { id: string; key: ApiKey; startRoute: number }[]
+
+const hourlyTotals = Object.fromEntries(
+  keys.map((key) => [
+    key,
+    Array.from({ length: 24 }, (_, hour) =>
+      Object.values(keyModels[key]).reduce(
+        (sum, usage) => sum + usage.hourlyTokens[hour],
+        0,
+      ),
+    ),
+  ]),
+) as Record<ApiKey, number[]>
+
+const TICK_MS = 1200
+const ROUTING_START = 3
+const TELEMETRY_START = 7
+const ANALYSIS_START = 9
+const CYCLE_LENGTH = 12
+type PanelState = "pending" | "active" | "done"
+
+const ink = {
+  prod: "text-teal-700 dark:text-teal-300",
+  lab: "text-orange",
+}
+const tint = {
+  prod: "border-teal-600/30 bg-teal-500/[0.08]",
+  lab: "border-orange/30 bg-orange/[0.09]",
+}
+const memberFace = {
+  prod: {
+    card: "border-teal-500/30 dark:border-teal-400/25",
+    live: "border-teal-500/45 bg-teal-500/[0.05] dark:border-teal-400/40",
+    icon: "border-teal-500/25 bg-teal-500/[0.06] text-teal-700 dark:text-teal-300",
+    iconLive: "border-teal-500/35 bg-teal-500/10 text-teal-700 dark:text-teal-300",
+    dot: "bg-teal-500 dark:bg-teal-400",
+    dotLive: "bg-teal-600 motion-safe:animate-pulse dark:bg-teal-400",
+  },
+  lab: {
+    card: "border-orange/35 dark:border-orange/30",
+    live: "border-orange/50 bg-orange/[0.05] dark:border-orange/45",
+    icon: "border-orange/25 bg-orange/[0.08] text-orange",
+    iconLive: "border-orange/35 bg-orange/10 text-orange",
+    dot: "bg-orange",
+    dotLive: "bg-orange motion-safe:animate-pulse",
+  },
 } as const
+const useDemoText = () =>
+  useTranslation(undefined, { keyPrefix: "ai-api-demo" })
 
-const FLOW_TRANSITION = {
-  duration: 1.25,
-  ease: "linear" as const,
-  repeat: Infinity,
-}
-
-const AMBER_CARD_ACTIVE =
-  "border-amber-500/50 bg-amber-500/[0.015] ring-1 ring-amber-500/15 dark:border-amber-400/45"
-const TEAL_CARD_ACTIVE =
-  "border-teal-500/50 bg-teal-500/[0.015] ring-1 ring-teal-500/15 dark:border-teal-400/45"
-
-type Tone = "amber" | "teal"
-type PipelinePhase = 0 | 1 | 2
-
-interface PanelHeaderProps {
-  title: string
-  meta: string
-  active: boolean
-  checked: boolean
-  tone: Tone
-  blink?: boolean
-}
-
-interface AnimatedRouteProps {
-  d: string
-  active: boolean
-  tone: Tone
-  delay?: number
-  solid?: boolean
-}
-
-interface EnvNodeProps {
-  label: string
-  hint: string
-  icon: IconType
-  className: string
-  active: boolean
-  ready: boolean
-  delay: number
-  dot?: boolean
-}
-
-interface FleetVmProps {
-  id: string
-  role: string
-  hint: string
-  icon: IconType
-  ready: boolean
-  dispatched: boolean
-  delay: number
-}
-
-const ENV_NODES: Array<
-  Pick<EnvNodeProps, "icon" | "className"> & {
-    labelKey: string
-    hintKey: string
-    minCount: number
-  }
-> = [
-  {
-    labelKey: "ai-cloud-demo.nodes.model.label",
-    hintKey: "ai-cloud-demo.nodes.model.hint",
-    icon: LuCpu,
-    className: "top-2 left-0 w-[calc(40%-10px)]",
-    minCount: 3,
-  },
-  {
-    labelKey: "ai-cloud-demo.nodes.secrets.label",
-    hintKey: "ai-cloud-demo.nodes.secrets.hint",
-    icon: LuKey,
-    className: "top-2 right-0 w-[calc(40%-10px)]",
-    minCount: 5,
-  },
-]
-
-const FLEET_VMS: Array<{ idKey: string; roleKey: string; icon: IconType }> = [
-  {
-    idKey: "ai-cloud-demo.vms.vm01.id",
-    roleKey: "ai-cloud-demo.vms.vm01.role",
-    icon: LuCode,
-  },
-  {
-    idKey: "ai-cloud-demo.vms.vm02.id",
-    roleKey: "ai-cloud-demo.vms.vm02.role",
-    icon: LuSquareTerminal,
-  },
-  {
-    idKey: "ai-cloud-demo.vms.vm03.id",
-    roleKey: "ai-cloud-demo.vms.vm03.role",
-    icon: LuCog,
-  },
-  {
-    idKey: "ai-cloud-demo.vms.vm04.id",
-    roleKey: "ai-cloud-demo.vms.vm04.role",
-    icon: LuCode,
-  },
-  {
-    idKey: "ai-cloud-demo.vms.vm05.id",
-    roleKey: "ai-cloud-demo.vms.vm05.role",
-    icon: LuShield,
-  },
-  {
-    idKey: "ai-cloud-demo.vms.vm06.id",
-    roleKey: "ai-cloud-demo.vms.vm06.role",
-    icon: LuFileText,
-  },
-]
-
-const PIPE_SINKS: Array<{ labelKey: string; icon: IconType }> = [
-  { labelKey: "ai-cloud-demo.log", icon: LuLogs },
-  { labelKey: "ai-cloud-demo.trace", icon: LuGauge },
-  { labelKey: "ai-cloud-demo.audit", icon: LuSquareStack },
-]
-
-function PanelHeader({
+function Panel({
   title,
   meta,
-  active,
-  checked,
-  tone,
-  blink = false,
-}: PanelHeaderProps) {
-  const activeText =
-    tone === "amber"
-      ? "text-amber-700 dark:text-amber-300"
-      : "text-teal-700 dark:text-teal-300"
-  const activeDot =
-    tone === "amber"
-      ? "bg-amber-500 dark:bg-amber-400"
-      : "bg-teal-600 dark:bg-teal-400"
-  const markerColor = active
-    ? `${activeText} motion-safe:animate-pulse`
-    : checked
-      ? "text-foreground"
-      : "text-muted-foreground/50"
-
+  state,
+  tone = "teal",
+  children,
+}: {
+  title: string
+  meta: string
+  state: PanelState
+  tone?: "amber" | "teal"
+  children: ReactNode
+}) {
+  const active = state === "active"
+  const color = tone === "amber" ? ink.lab : ink.prod
   return (
-    <div
-      className={`border-border/70 text-muted-foreground flex h-8 shrink-0 items-center justify-between gap-1 border-b pb-2 ${FONT.header}`}
+    <section
+      aria-current={active ? "step" : undefined}
+      className={cn(
+        "bg-card flex h-[326px] w-full max-w-[340px] min-w-0 flex-col rounded-lg border p-3.5 shadow-sm motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300 lg:max-w-none lg:flex-1",
+        active &&
+          (tone === "amber"
+            ? "border-orange/55 ring-1 ring-orange/15"
+            : "border-teal-500/55 ring-1 ring-teal-500/15"),
+      )}
     >
-      <span className="flex min-w-0 items-center gap-1 font-semibold tracking-[-0.02em]">
+      <header className="border-border/75 flex h-8 shrink-0 items-center justify-between gap-1 border-b pb-2">
+        <h2 className="flex items-center gap-1.5 text-[11px] leading-tight font-semibold">
+          <span
+            aria-hidden="true"
+            className={cn("text-muted-foreground text-[10px]", active && color)}
+          >
+            {state === "pending" ? "[ ]" : "[x]"}
+          </span>
+          <span className="uppercase">{title}</span>
+        </h2>
         <span
-          className={`shrink-0 transition-colors duration-300 ${markerColor}`}
+          className={cn(
+            "flex shrink-0 items-center gap-1 text-[10px] whitespace-nowrap uppercase transition-colors duration-300",
+            active ? color : "text-muted-foreground",
+          )}
         >
-          {checked ? "[x]" : "[ ]"}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "size-1 rounded-full transition-colors duration-300",
+              active
+                ? tone === "amber"
+                  ? "bg-orange motion-safe:animate-pulse"
+                  : "bg-teal-600 motion-safe:animate-pulse dark:bg-teal-400"
+                : "bg-border",
+            )}
+          />
+          {meta}
         </span>
-        <span className="text-foreground truncate">{title}</span>
+      </header>
+      {children}
+    </section>
+  )
+}
+
+function MemberNode({
+  name,
+  apiKey,
+  active,
+  ready,
+  dimmed,
+  delay,
+  className,
+}: {
+  name: string
+  apiKey: ApiKey
+  active: boolean
+  ready: boolean
+  dimmed: boolean
+  delay: number
+  className?: string
+}) {
+  const idle = dimmed || (!active && !ready)
+  const face = memberFace[apiKey]
+  return (
+    <motion.span
+      className={cn(
+        "bg-card flex h-9 min-w-0 flex-1 items-center gap-1 rounded-md border px-1.5 transition-[border-color,color,background-color] duration-300",
+        idle ? "border-border/80" : active ? face.live : face.card,
+        className,
+      )}
+      initial={false}
+      animate={
+        active
+          ? { opacity: [0.65, 1], y: [2, 0] }
+          : { opacity: dimmed ? 0.55 : 1, y: 0 }
+      }
+      transition={{ duration: 0.4, delay: delay / 1000, ease: "easeOut" }}
+    >
+      <span
+        className={cn(
+          "flex size-5 shrink-0 items-center justify-center rounded border transition-colors duration-300",
+          idle
+            ? "border-border/70 bg-muted/40 text-muted-foreground"
+            : active
+              ? face.iconLive
+              : face.icon,
+        )}
+      >
+        <LuUser className="size-3" aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1 leading-tight">
+        <span className="text-foreground block truncate text-[10px] font-semibold">
+          {name}
+        </span>
+        <span
+          className={cn(
+            "block truncate text-[9px]",
+            idle ? "text-muted-foreground" : ink[apiKey],
+          )}
+        >
+          {apiKey}
+        </span>
       </span>
       <span
-        className={`flex shrink-0 items-center gap-1 whitespace-nowrap transition-colors duration-300 ${active ? activeText : ""} ${blink ? "motion-safe:animate-pulse" : ""}`}
+        className={cn(
+          "size-1 shrink-0 rounded-full transition-colors duration-300",
+          idle ? "bg-border" : active ? face.dotLive : face.dot,
+        )}
+        style={{ animationDelay: `${delay}ms` }}
+      />
+    </motion.span>
+  )
+}
+
+function Access({
+  tick,
+  scope,
+  onScope,
+}: {
+  tick: number
+  scope: Scope
+  onScope: (scope: Scope) => void
+}) {
+  const { t } = useDemoText()
+  return (
+    <Panel
+      title={t("access")}
+      state={tick < ROUTING_START ? "active" : "done"}
+      meta={t("keysMeta", {
+        count: Math.min(tick, keys.length),
+        total: keys.length,
+      })}
+    >
+      <table className="mt-3.5 w-full table-fixed border-separate border-spacing-0 text-[11px]">
+        <caption className="sr-only">{t("access")}</caption>
+        <thead>
+          <tr>
+            <th
+              scope="col"
+              className="text-muted-foreground w-[44%] border-b pb-2 text-left align-middle font-medium"
+            >
+              {t("models")}
+            </th>
+            {keys.map((key) => (
+              <th
+                key={key}
+                scope="col"
+                className={cn("border-b pb-2 text-center font-medium", ink[key])}
+              >
+                <button
+                  type="button"
+                  aria-pressed={scope === key}
+                  aria-label={t("selectKey", { key })}
+                  onClick={() => onScope(scope === key ? "all" : key)}
+                  className={cn(
+                    "hover:bg-muted inline-flex min-h-6 items-center gap-1 rounded px-2 focus-visible:outline-2",
+                    scope === key && tint[key],
+                  )}
+                >
+                  <LuKeyRound className="size-3" />
+                  {key}
+                </button>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {models.map((model, row) => (
+            <tr key={model}>
+              <th
+                scope="row"
+                className={cn(
+                  "h-[34px] text-left font-medium",
+                  row < models.length - 1 && "border-border/65 border-b",
+                )}
+              >
+                {model}
+              </th>
+              {keys.map((key, index) => {
+                const assigned = tick > index
+                const allowed = !!keyModels[key][model]
+                return (
+                  <td
+                    key={key}
+                    className={cn(
+                      "text-center",
+                      row < models.length - 1 && "border-border/65 border-b",
+                      scope === key && "bg-muted/55",
+                    )}
+                  >
+                    <motion.span
+                      key={String(assigned)}
+                      initial={
+                        tick < ROUTING_START && assigned
+                          ? { opacity: 0.2, scale: 0.75 }
+                          : false
+                      }
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.3 }}
+                      className={cn(
+                        "inline-flex h-5 w-7 items-center justify-center rounded align-middle",
+                        assigned && allowed
+                          ? [ink[key], tint[key]]
+                          : "text-muted-foreground/65",
+                      )}
+                    >
+                      {!assigned ? (
+                        <span aria-hidden="true">—</span>
+                      ) : allowed ? (
+                        <LuCheck className="size-3.5" />
+                      ) : (
+                        <LuLockKeyhole className="size-3" />
+                      )}
+                      <span className="sr-only">
+                        {t(
+                          !assigned
+                            ? "assignKeys"
+                            : allowed
+                              ? "allowed"
+                              : "locked",
+                        )}
+                      </span>
+                    </motion.span>
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="mt-auto mb-3.5 flex gap-1.5">
+        {members.map(({ id, key }, index) => {
+          const keyIndex = keys.indexOf(key)
+          return (
+            <MemberNode
+              key={id}
+              name={t(id)}
+              apiKey={key}
+              active={tick === keyIndex + 1}
+              ready={tick > keyIndex + 1}
+              dimmed={scope !== "all" && scope !== key}
+              delay={index * 110}
+            />
+          )
+        })}
+      </div>
+      <div className="border-border/60 flex h-10 items-center justify-between border-t pt-2 text-[10px]">
+        <span className="text-muted-foreground truncate">
+          {t("envFooterLeft")}
+        </span>
+        <span className="text-muted-foreground truncate text-right">
+          {t("envFooterRight")}
+        </span>
+      </div>
+    </Panel>
+  )
+}
+
+const rowY = (index: number) => 21 + 48 * index
+function Gateway({ scope, tick }: { scope: Scope; tick: number }) {
+  const { t } = useDemoText()
+  const waiting = tick < ROUTING_START
+  const routing = !waiting && tick < TELEMETRY_START
+  const frame = tick >= ROUTING_START + 2 && tick < CYCLE_LENGTH ? 1 : 0
+  const streams = members.map(({ id, key, startRoute }, index) => {
+    const allowed = models.filter((model) => keyModels[key][model])
+    const model = allowed[(frame + startRoute) % allowed.length]
+    const from = rowY(index)
+    const to = rowY(models.indexOf(model))
+    return {
+      id,
+      key,
+      model,
+      from,
+      to,
+      visible: scope === "all" || scope === key,
+      path: `M90 ${from} H116 C146 ${from} 164 ${to} 194 ${to} H218`,
+    }
+  })
+  // Draw highlighted routes last when two requests share an output port.
+  const paths = streams.toSorted(
+    (a, b) => Number(a.visible) - Number(b.visible),
+  )
+  const routeStep = tick - ROUTING_START
+  const routeProgress =
+    tick < ROUTING_START
+      ? "0%"
+      : routeStep >= 2
+        ? "100%"
+        : `${33 * (routeStep + 1)}%`
+  return (
+    <Panel
+      title={t("routing")}
+      state={tick < ROUTING_START ? "pending" : routing ? "active" : "done"}
+      meta={t("streamsMeta", {
+        count: waiting ? 0 : streams.filter((s) => s.visible).length,
+      })}
+    >
+      <ul className="sr-only">
+        {streams
+          .filter((s) => s.visible)
+          .map((s) => (
+            <li key={s.id}>
+              {t("routeDescription", {
+                member: t(s.id),
+                key: s.key,
+                model: s.model,
+              })}
+            </li>
+          ))}
+      </ul>
+      <div aria-hidden="true" className="relative mt-3 h-[178px]">
+        <div className="bg-muted/35 border-border absolute inset-y-0 left-[39%] w-[27%] rounded-lg border">
+          <div className="text-foreground flex h-full flex-col items-center justify-between py-2 text-center text-[10px] font-semibold">
+            <span>{t("gateway")}</span>
+            <span>{t("assembly")}</span>
+          </div>
+        </div>
+        <div className="absolute inset-x-0 inset-y-5">
+          <svg
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full"
+            viewBox="0 0 300 138"
+            preserveAspectRatio="none"
+            fill="none"
+            strokeLinecap="round"
+          >
+            {paths.map(({ id, key, path, visible }, index) => (
+              <g
+                key={id}
+                className={
+                  visible && !waiting ? ink[key] : "text-muted-foreground/25"
+                }
+              >
+                <path
+                  d={path}
+                  stroke="var(--card)"
+                  strokeWidth="3"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <path
+                  d={path}
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  vectorEffect="non-scaling-stroke"
+                />
+                {visible && routing && (
+                  <motion.path
+                    key={frame}
+                    d={path}
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    vectorEffect="non-scaling-stroke"
+                    initial={{ pathLength: 0.065, pathOffset: 0, opacity: 0 }}
+                    animate={{ pathOffset: 0.93, opacity: [0, 1, 1, 0] }}
+                    transition={{
+                      duration: 0.95,
+                      delay: index * 0.08,
+                      repeat: 1,
+                      repeatDelay: 0.12,
+                      ease: "easeInOut",
+                    }}
+                  />
+                )}
+              </g>
+            ))}
+            {streams.map(({ id, key, from, visible }) => (
+              <circle
+                key={id}
+                cx="106"
+                cy={from}
+                r="2.4"
+                fill="var(--card)"
+                stroke="currentColor"
+                strokeWidth="1.3"
+                className={
+                  visible && !waiting ? ink[key] : "text-muted-foreground/35"
+                }
+              />
+            ))}
+            {models.map((model, index) => (
+              <circle
+                key={model}
+                cx="206"
+                cy={rowY(index)}
+                r="2.4"
+                fill="var(--card)"
+                stroke="currentColor"
+                strokeWidth="1.3"
+                className={
+                  !waiting &&
+                  streams.some((s) => s.visible && s.model === model)
+                    ? "text-foreground/75"
+                    : "text-muted-foreground/30"
+                }
+              />
+            ))}
+          </svg>
+          {streams.map(({ id, key, from, visible }, index) => (
+            <div
+              key={id}
+              style={{ top: `${(100 * from) / 138}%` }}
+              className="absolute left-0 w-[30%] -translate-y-1/2"
+            >
+              <MemberNode
+                name={t(id)}
+                apiKey={key}
+                active={routing && visible}
+                ready={!waiting && visible}
+                dimmed={!visible}
+                delay={index * 110}
+                className="w-full"
+              />
+            </div>
+          ))}
+          {models.map((model, index) => {
+            const linked =
+              !waiting && streams.some((s) => s.visible && s.model === model)
+            return (
+              <span
+                key={model}
+                style={{ top: `${(100 * rowY(index)) / 138}%` }}
+                className={cn(
+                  "bg-card absolute right-0 flex h-7 w-[27%] -translate-y-1/2 items-center gap-1 rounded-md border px-1.5 text-[10px] font-semibold",
+                  linked
+                    ? "border-teal-500/30 dark:border-teal-400/25"
+                    : "text-muted-foreground border-border/60",
+                )}
+              >
+                <span className="min-w-0 flex-1 truncate">{model}</span>
+                <span
+                  className={cn(
+                    "size-1 shrink-0 rounded-full",
+                    linked
+                      ? "bg-teal-500 dark:bg-teal-400"
+                      : "bg-border",
+                    routing && linked && "motion-safe:animate-pulse",
+                  )}
+                />
+              </span>
+            )
+          })}
+        </div>
+      </div>
+      <div className="border-border/60 mt-auto border-t pt-2">
+        <div className="flex items-center justify-between gap-2 text-[10px]">
+          <span
+            className={
+              routing
+                ? "text-teal-700 dark:text-teal-300"
+                : "text-foreground"
+            }
+          >
+            {t(
+              tick < ROUTING_START
+                ? "statusPending"
+                : routeStep === 0
+                  ? "statusSetup"
+                  : routeStep === 1
+                    ? "statusScaling"
+                    : "statusReady",
+            )}
+          </span>
+          <span className="text-muted-foreground tabular-nums">
+            {routeProgress}
+          </span>
+        </div>
+        <div className="bg-muted mt-1.5 h-1 overflow-hidden rounded-full">
+          <div
+            className={cn(
+              "h-full rounded-full transition-[width,background-color] duration-700",
+              routing
+                ? "bg-teal-600 dark:bg-teal-400"
+                : "bg-muted-foreground/45",
+            )}
+            style={{ width: routeProgress }}
+          />
+        </div>
+        <div className="text-muted-foreground mt-2 flex items-center justify-between text-[10px]">
+          <span>{t("isolatedRuntime")}</span>
+          <span>{t("parallelExecution")}</span>
+        </div>
+      </div>
+    </Panel>
+  )
+}
+
+// Gridlines share the 77px axis column: pt-1, pb-1.5, three 9px labels.
+const chartTop = 4 + 9 / 2
+const chartBottom = 77 - 6 - 9 / 2
+const chartX = (hour: number) => (268 * (hour + 0.5)) / 24
+const chartY = (tokens: number) =>
+  chartBottom - (tokens / 4000) * (chartBottom - chartTop)
+function curve(values: number[]) {
+  return values.reduce((path, value, i) => {
+    if (i === 0) return `M${chartX(i)} ${chartY(value)}`
+    const mid = (chartX(i - 1) + chartX(i)) / 2
+    return `${path} C${mid} ${chartY(values[i - 1])} ${mid} ${chartY(value)} ${chartX(i)} ${chartY(value)}`
+  }, "")
+}
+
+function TrafficChart({
+  scope,
+  collecting,
+  waiting,
+}: {
+  scope: Scope
+  collecting: boolean
+  waiting: boolean
+}) {
+  const { t } = useDemoText()
+  const gradient = useId()
+  return (
+    <div
+      role="img"
+      aria-label={
+        scope === "all" ? t("chartLabel") : t("chartKey", { key: scope })
+      }
+      className="text-muted-foreground mt-1 grid grid-cols-[2.4ch_1fr] gap-x-1.5 text-[9px] leading-none"
+    >
+      <div className="flex h-[77px] flex-col justify-between pt-1 pb-1.5">
+        <span>{t("fourK")}</span>
+        <span>{t("twoK")}</span>
+        <span>0</span>
+      </div>
+      <svg
+        viewBox="0 0 268 77"
+        preserveAspectRatio="none"
+        className="h-[77px] w-full overflow-visible"
+        aria-hidden="true"
       >
-        <span
-          className={`size-1 rounded-full transition-colors duration-300 ${active ? activeDot : "bg-border"} ${active && !blink ? "motion-safe:animate-pulse" : ""}`}
-        />
-        {meta}
-      </span>
+        <defs>
+          {collecting && (
+            <clipPath id={`${gradient}-scan`}>
+              <motion.rect
+                height="77"
+                initial={{ width: 0 }}
+                animate={{ width: 268 }}
+                transition={{
+                  duration:
+                    ((ANALYSIS_START - TELEMETRY_START) * TICK_MS) / 1000,
+                  ease: "linear",
+                }}
+              />
+            </clipPath>
+          )}
+          {keys.map((key) => (
+            <linearGradient
+              key={key}
+              id={`${gradient}-${key}`}
+              x1="0"
+              x2="0"
+              y1="0"
+              y2="1"
+              className={ink[key]}
+            >
+              <stop stopColor="currentColor" stopOpacity=".23" />
+              <stop offset="1" stopColor="currentColor" stopOpacity=".025" />
+            </linearGradient>
+          ))}
+        </defs>
+        {[0, 2000, 4000].map((value) => (
+          <line
+            key={value}
+            x1="0"
+            x2="268"
+            y1={chartY(value)}
+            y2={chartY(value)}
+            stroke="var(--border)"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+        {keys
+          .filter((key) => scope === "all" || scope === key)
+          .map((key) => {
+            const values = hourlyTotals[key]
+            const d = curve(values)
+            return (
+              <g
+                key={key}
+                className={waiting ? "text-muted-foreground" : ink[key]}
+                clipPath={collecting ? `url(#${gradient}-scan)` : undefined}
+              >
+                <path
+                  d={`${d} V${chartY(0)} H${chartX(0)} Z`}
+                  fill={waiting ? "none" : `url(#${gradient}-${key})`}
+                />
+                <path
+                  d={d}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.1"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <circle
+                  cx={chartX(23)}
+                  cy={chartY(values[23])}
+                  r="2"
+                  fill="currentColor"
+                />
+              </g>
+            )
+          })}
+      </svg>
+      <div className="col-start-2 flex justify-between">
+        <span>00:00</span>
+        <span>12:00</span>
+        <span>24:00</span>
+      </div>
     </div>
   )
 }
 
-function AnimatedRoute({
-  d,
-  active,
-  tone,
-  delay = 0,
-  solid = false,
-}: AnimatedRouteProps) {
-  const activeColor =
-    tone === "amber"
-      ? "text-amber-500/80 dark:text-amber-400/70"
-      : "text-teal-600/75 dark:text-teal-400/70"
-
+function Telemetry({ scope, tick }: { tick: number; scope: Scope }) {
+  const { t, i18n } = useDemoText()
+  const collecting = tick >= TELEMETRY_START && tick < ANALYSIS_START
+  const analyzing = tick === ANALYSIS_START
+  const reportReady = tick >= ANALYSIS_START
+  const selectedKeys = keys.filter((key) => scope === "all" || key === scope)
+  const formatMoney = new Intl.NumberFormat(i18n.resolvedLanguage, {
+    style: "currency",
+    currency: "RUB",
+    currencyDisplay: "narrowSymbol",
+    maximumFractionDigits: 0,
+  })
+  const totalTokens = selectedKeys.reduce(
+    (sum, key) => sum + hourlyTotals[key].reduce((a, b) => a + b, 0),
+    0,
+  )
+  const spend = models.map((model) =>
+    selectedKeys.reduce(
+      (sum, key) => sum + (keyModels[key][model]?.dailyRubles ?? 0),
+      0,
+    ),
+  )
+  const total = spend.reduce((sum, n) => sum + n, 0)
+  const tokenSteps = ANALYSIS_START - TELEMETRY_START
+  const shownTokens = Math.round(
+    totalTokens *
+      (tick < TELEMETRY_START
+        ? 0
+        : tick >= ANALYSIS_START
+          ? 1
+          : (tick - TELEMETRY_START + 1) / (tokenSteps + 1)),
+  )
+  const maxModelSpend = Math.max(
+    ...models.map((model) =>
+      keys.reduce(
+        (sum, key) => sum + (keyModels[key][model]?.dailyRubles ?? 0),
+        0,
+      ),
+    ),
+  )
   return (
-    <motion.path
-      d={d}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeDasharray={solid ? undefined : "3 4"}
-      vectorEffect="non-scaling-stroke"
-      className={`transition-colors duration-500 ${active ? activeColor : "text-muted-foreground/30"}`}
-      initial={false}
-      animate={
-        active
-          ? solid
-            ? { pathLength: [0, 1], opacity: [0.35, 1] }
-            : { strokeDashoffset: [0, -14] }
-          : solid
-            ? { pathLength: 1, opacity: 0.65 }
-            : { strokeDashoffset: 0 }
+    <Panel
+      title={t("telemetry")}
+      state={
+        tick < TELEMETRY_START
+          ? "pending"
+          : tick < CYCLE_LENGTH
+            ? "active"
+            : "done"
       }
-      transition={
-        active
-          ? solid
-            ? { duration: 0.8, delay, ease: "easeOut" }
-            : { ...FLOW_TRANSITION, delay }
-          : { duration: 0.2 }
-      }
-    />
+      meta={t("tokensMeta", {
+        value: shownTokens.toLocaleString(i18n.resolvedLanguage),
+      })}
+    >
+      <div className="flex flex-1 flex-col justify-center gap-4">
+        <div
+          className={cn(
+            "motion-safe:transition-opacity",
+            tick < TELEMETRY_START && "opacity-55",
+          )}
+        >
+          <TrafficChart
+            scope={scope}
+            collecting={collecting}
+            waiting={tick < TELEMETRY_START}
+          />
+        </div>
+        <div>
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <span className="text-muted-foreground text-[11px] font-medium">
+            {t("spend")}
+          </span>
+          <strong className="text-muted-foreground text-[13px] font-normal tabular-nums">
+            {reportReady ? formatMoney.format(total) : "—"}
+          </strong>
+        </div>
+        {models.map((model, index) => (
+          <div
+            key={model}
+            className="grid h-5 grid-cols-[13ch_minmax(0,1fr)_4ch] items-center gap-2 text-[10px]"
+          >
+            <span className="text-[11px] font-medium">{model}</span>
+            <span className="bg-muted block h-2 overflow-hidden rounded-sm">
+              <motion.span
+                key={String(analyzing)}
+                className="flex h-full origin-left"
+                initial={analyzing ? { scaleX: 0 } : false}
+                animate={{
+                  scaleX: 1,
+                  opacity: reportReady ? 1 : 0,
+                }}
+                transition={{
+                  duration: 0.55,
+                  delay: analyzing ? index * 0.12 : 0,
+                }}
+              >
+                {selectedKeys.map((key) => (
+                  <span
+                    key={key}
+                    className={cn(
+                      "block h-full motion-safe:transition-[width] motion-safe:duration-300",
+                      key === "prod"
+                        ? "bg-teal-600 dark:bg-teal-400"
+                        : "bg-orange",
+                    )}
+                    style={{
+                      width: `${(100 * (keyModels[key][model]?.dailyRubles ?? 0)) / maxModelSpend}%`,
+                    }}
+                  />
+                ))}
+              </motion.span>
+            </span>
+            <span className="text-right tabular-nums">
+              {reportReady ? formatMoney.format(spend[index]) : "—"}
+            </span>
+          </div>
+        ))}
+        </div>
+      </div>
+      <div className="border-border/60 mt-auto flex h-10 items-center justify-between border-t pt-2 text-[10px]">
+        <span className="text-muted-foreground">{t("systemState")}</span>
+        <span className="text-muted-foreground">{t("collectMonitor")}</span>
+      </div>
+    </Panel>
   )
 }
 
-function FlowConnector({ active, tone }: { active: boolean; tone: Tone }) {
+function Connector({
+  active,
+  tone,
+}: {
+  active: boolean
+  tone: "amber" | "teal"
+}) {
   const activeColor =
     tone === "amber"
-      ? "border-amber-500/45 bg-amber-500/[0.06] text-amber-700 dark:border-amber-400/40 dark:text-amber-300"
+      ? "border-orange/45 bg-orange/[0.06] text-orange dark:border-orange/40"
       : "border-teal-500/45 bg-teal-500/[0.06] text-teal-700 dark:border-teal-400/40 dark:text-teal-300"
 
   return (
@@ -264,781 +903,23 @@ function FlowConnector({ active, tone }: { active: boolean; tone: Tone }) {
   )
 }
 
-function EnvNode({
-  label,
-  hint,
-  icon: Icon,
-  className,
-  active,
-  ready,
-  delay,
-  dot = true,
-}: EnvNodeProps) {
-  return (
-    <motion.div
-      className={cn(
-        "bg-card absolute z-10 flex h-9 min-w-0 items-center gap-1.5 rounded-md border px-1.5 transition-[border-color,color,background-color] duration-300",
-        active
-          ? "border-amber-500/50 bg-amber-500/[0.05] dark:border-amber-400/45"
-          : ready
-            ? "border-teal-500/30 dark:border-teal-400/25"
-            : "border-border/80",
-        className,
-      )}
-      initial={false}
-      animate={
-        active ? { opacity: [0.65, 1], y: [2, 0] } : { opacity: 1, y: 0 }
-      }
-      transition={{ duration: 0.4, delay: delay / 1000, ease: "easeOut" }}
-    >
-      <span
-        className={`flex size-5 shrink-0 items-center justify-center rounded border transition-colors duration-300 ${
-          active
-            ? "border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-            : ready
-              ? "border-teal-500/25 bg-teal-500/[0.06] text-teal-700 dark:text-teal-300"
-              : "border-border/70 bg-muted/40 text-foreground"
-        }`}
-      >
-        <Icon className="size-3" aria-hidden="true" />
-      </span>
-      <span className="min-w-0 flex-1 leading-tight">
-        <span className="text-foreground block truncate font-semibold">
-          {label}
-        </span>
-        <span
-          className={`text-muted-foreground block truncate ${FONT.caption}`}
-        >
-          {hint}
-        </span>
-      </span>
-      {dot ? (
-        <span
-          className={`size-1 shrink-0 rounded-full transition-colors duration-300 ${
-            active
-              ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400"
-              : ready
-                ? "bg-teal-500 dark:bg-teal-400"
-                : "bg-border"
-          }`}
-          style={{ animationDelay: `${delay}ms` }}
-        />
-      ) : null}
-    </motion.div>
-  )
-}
-
-function RuntimeStat({
-  label,
-  value,
-  icon,
-  active,
-  ready,
-  className,
-}: {
-  label: string
-  value: string
-  icon: IconType
-  active: boolean
-  ready: boolean
-  className: string
-}) {
-  return (
-    <EnvNode
-      label={value}
-      hint={label}
-      icon={icon}
-      className={cn("relative bottom-auto w-max min-w-0", className)}
-      active={active}
-      ready={ready}
-      delay={0}
-      dot={false}
-    />
-  )
-}
-
-function FleetVm({
-  id,
-  role,
-  hint,
-  icon: Icon,
-  ready,
-  dispatched,
-  delay,
-}: FleetVmProps) {
-  return (
-    <motion.div
-      className={`bg-card relative z-10 flex min-h-0 min-w-0 flex-col justify-center rounded-md border px-1.5 py-1 transition-[border-color,box-shadow,background-color] duration-300 ${
-        dispatched
-          ? "border-amber-500/50 bg-amber-500/[0.06] shadow-[0_0_16px_rgba(245,158,11,0.18)] dark:border-amber-400/45 dark:shadow-[0_0_16px_rgba(251,191,36,0.12)]"
-          : ready
-            ? "border-teal-500/40 bg-teal-500/[0.03] dark:border-teal-400/35"
-            : "border-border/80"
-      }`}
-      initial={false}
-      animate={
-        dispatched
-          ? { y: [1, -1, 0], opacity: [0.72, 1], scale: [0.98, 1] }
-          : ready
-            ? { opacity: [0.75, 1], scale: [0.985, 1] }
-            : { y: 0, opacity: 1, scale: 1 }
-      }
-      transition={{ duration: 0.42, delay: delay / 1000, ease: "easeOut" }}
-    >
-      <div
-        className={`flex items-center justify-between gap-1 leading-none ${FONT.caption}`}
-      >
-        <span
-          className={
-            dispatched
-              ? "text-amber-700 dark:text-amber-300"
-              : "text-muted-foreground"
-          }
-        >
-          {id}
-        </span>
-        <span
-          className={`size-1 rounded-full ${
-            dispatched
-              ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400"
-              : ready
-                ? "bg-teal-600 dark:bg-teal-400"
-                : "bg-border"
-          }`}
-          style={{ animationDelay: `${delay}ms` }}
-        />
-      </div>
-      <div className="mt-1 flex min-w-0 items-center gap-1.5">
-        <span
-          className={`flex size-5 shrink-0 items-center justify-center rounded border ${
-            dispatched
-              ? "border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-              : ready
-                ? "border-teal-500/25 bg-teal-500/[0.06] text-teal-700 dark:text-teal-300"
-                : "border-border/70 bg-muted/40 text-foreground"
-          }`}
-        >
-          <Icon className="size-3" aria-hidden="true" />
-        </span>
-        <span className="min-w-0 leading-tight">
-          <span className="text-foreground block truncate font-semibold">
-            {role}
-          </span>
-          <span
-            className={`text-muted-foreground block truncate ${FONT.caption}`}
-          >
-            {hint}
-          </span>
-        </span>
-      </div>
-    </motion.div>
-  )
-}
-
-function TelemetryNode({
-  label,
-  icon: Icon,
-  active,
-  complete = false,
-  compact = false,
-}: {
-  label: string
-  icon: IconType
-  active: boolean
-  complete?: boolean
-  compact?: boolean
-}) {
-  return (
-    <motion.div
-      className={`bg-card flex min-w-0 items-center rounded-md border transition-[border-color,background-color,box-shadow] duration-300 ${
-        compact ? "h-full gap-1 px-1.5" : "h-10 w-full gap-1 px-1.5"
-      } ${
-        complete
-          ? "border-teal-500/45 bg-teal-500/[0.05] shadow-[0_0_12px_rgba(20,184,166,0.12)] dark:border-teal-400/40"
-          : active
-            ? "border-teal-500/35 bg-teal-500/[0.025] dark:border-teal-400/30"
-            : "border-border/80"
-      }`}
-      initial={false}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-    >
-      <span
-        className={`flex shrink-0 items-center justify-center rounded border ${
-          compact ? "size-3.5" : "size-4"
-        } ${
-          active || complete
-            ? "border-teal-500/30 bg-teal-500/[0.08] text-teal-700 dark:text-teal-300"
-            : "border-border/70 bg-muted/40 text-foreground"
-        }`}
-      >
-        <Icon className={compact ? "size-2" : "size-2.5"} aria-hidden="true" />
-      </span>
-      <span className="text-foreground min-w-0 truncate font-semibold">
-        {label}
-      </span>
-      <span
-        className={`ml-auto size-1 shrink-0 rounded-full ${
-          active || complete
-            ? "bg-teal-500 dark:bg-teal-400"
-            : "bg-border"
-        }`}
-      />
-    </motion.div>
-  )
-}
-
-function PipelineCell({
-  kind,
-  phase,
-  enabled,
-  bare = false,
-}: {
-  kind: PipelinePhase
-  phase: PipelinePhase
-  enabled: boolean
-  bare?: boolean
-}) {
-  const active = enabled && phase === kind
-  const complete = enabled && (phase > kind || (kind === 2 && phase === 2))
-
-  let content: ReactNode
-  if (kind === 0) {
-    content = (
-      <span className="flex items-center gap-1">
-        <span
-          className={`size-1.5 rounded-full ${active ? "bg-teal-600 motion-safe:animate-pulse dark:bg-teal-400" : complete ? "bg-teal-500/70 dark:bg-teal-400/70" : "border-muted-foreground/40 border border-dashed"}`}
-        />
-        <span
-          className={`h-0.5 w-3 rounded-full transition-colors duration-300 ${
-            active
-              ? "bg-teal-600 motion-safe:animate-pulse dark:bg-teal-400"
-              : complete
-                ? "bg-teal-500/70 dark:bg-teal-400/70"
-                : "bg-muted-foreground/25"
-          }`}
-        />
-      </span>
-    )
-  } else if (kind === 1) {
-    content = (
-      <span className="flex w-[calc(75%+12px)] -ml-3 items-center gap-1">
-        <LuDatabase
-          className={`size-2.5 shrink-0 ${active ? "text-amber-700 dark:text-amber-300" : complete ? "text-teal-600 dark:text-teal-400" : "text-muted-foreground/45"}`}
-          aria-hidden="true"
-        />
-        <span className="bg-muted h-0.5 min-w-0 flex-1 overflow-hidden rounded-full">
-          <span
-            className={`block h-full rounded-full transition-[width,background-color] duration-500 ${active ? "bg-amber-500 dark:bg-amber-400" : complete ? "bg-teal-600 dark:bg-teal-400" : "bg-muted-foreground/30"}`}
-            style={{ width: complete ? "100%" : active ? "68%" : "16%" }}
-          />
-        </span>
-        <span
-          className={`size-1.5 shrink-0 rounded-full ${active ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400" : complete ? "bg-teal-500/70 dark:bg-teal-400/70" : "border-muted-foreground/40 border border-dashed"}`}
-        />
-      </span>
-    )
-  } else {
-    content = (
-      <LuCheck
-        className={`size-3 ${active ? "text-amber-700 dark:text-amber-300" : complete ? "text-teal-700 dark:text-teal-300" : "text-muted-foreground/35"}`}
-        aria-hidden="true"
-      />
-    )
-  }
-
-  return (
-    <motion.div
-      className={`flex items-center ${
-        bare ? "h-full justify-end" : "mr-1 h-7 justify-start"
-      }`}
-      initial={false}
-      animate={
-        !bare && active
-          ? { y: [1, -1, 0], scale: [0.97, 1] }
-          : { y: 0, scale: 1 }
-      }
-      transition={{ duration: 0.36, ease: "easeOut" }}
-    >
-      {content}
-    </motion.div>
-  )
-}
-
-interface Props {
-  onLoop?: () => void
-}
-
-export function AiApiDemo({ onLoop }: Props) {
-  const { t } = useTranslation()
+export function AiApiDemo({ onLoop }: { onLoop?: () => void }) {
+  const { t } = useDemoText()
+  const [scope, setScope] = useState<Scope>("all")
   const reduceMotion = useReducedMotion()
-  const timeline = useStepCycle(12, 1200, onLoop)
-
-  const activeStage = reduceMotion
-    ? -1
-    : timeline < 3
-      ? 0
-      : timeline < 6
-        ? 1
-        : 2
-  const stageTick = timeline % 3
-  const pipeTick = Math.max(0, timeline - 6)
-  const envActive = activeStage === 0
-  const orchActive = activeStage === 1
-  const routeClass = orchActive
-    ? "route-dash text-teal-600/75 dark:text-teal-400/70"
-    : "text-muted-foreground/30"
-  const telActive = activeStage === 2
-  const checkedStageCount = activeStage < 0 ? 3 : activeStage + 1
-
-  const envAssembled =
-    activeStage < 0 || activeStage > 0
-      ? 5
-      : stageTick === 0
-        ? 2
-        : stageTick === 1
-          ? 3
-          : 5
-  const activeVmCount =
-    activeStage < 0 || activeStage > 1
-      ? 6
-      : activeStage < 1
-        ? 0
-        : (stageTick + 1) * 2
-
-  const rowPhases = [0, 1, 2].map((row) => {
-    if (activeStage < 0) return 2 as PipelinePhase
-    if (!telActive) return 0 as PipelinePhase
-    return Math.min(2, Math.max(0, pipeTick - row)) as PipelinePhase
-  })
-  const orchStatus =
-    activeStage < 1
-      ? t("ai-cloud-demo.statusPending")
-      : activeStage > 1 || stageTick === 2
-        ? t("ai-cloud-demo.statusReady")
-        : t("ai-cloud-demo.statusScaling")
-  const orchProgress =
-    activeStage < 1
-      ? "0%"
-      : activeStage > 1
-        ? "100%"
-        : `${34 + stageTick * 33}%`
-
+  const step = useStepCycle(CYCLE_LENGTH, TICK_MS, onLoop)
+  const tick = reduceMotion ? CYCLE_LENGTH : step
   return (
     <figure
-      className={`w-full py-2 font-mono select-none sm:py-6 ${FONT.root}`}
-      role="img"
-      aria-label={t("ai-cloud-demo.ariaLabel")}
+      className="w-full py-2 font-mono sm:py-6"
+      aria-label={t("overview")}
     >
-      <div
-        className="flex w-full flex-col items-center justify-center lg:flex-row lg:items-stretch"
-        aria-hidden="true"
-      >
-        <div
-          className={`${CARD_CLASS} ${envActive ? AMBER_CARD_ACTIVE : "border-border"}`}
-        >
-          <PanelHeader
-            title={t("ai-cloud-demo.envTitle")}
-            meta={
-              envActive
-                ? t("ai-cloud-demo.envMetaProgress", {
-                    count: envAssembled,
-                  })
-                : t("ai-cloud-demo.envMeta")
-            }
-            active={envActive}
-            checked={checkedStageCount > 0}
-            tone="amber"
-          />
-
-          <div className="relative mt-2 h-[188px] shrink-0">
-            <svg
-              className="absolute inset-0 h-full w-full"
-              viewBox="0 0 260 188"
-              fill="none"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <AnimatedRoute
-                d="M130 64V54 M52 44V54H208V44 M130 120V136 M43 136V152 M130 136V152 M217 136V152 M43 136H217"
-                active={envActive}
-                tone="amber"
-              />
-            </svg>
-
-            {ENV_NODES.map((node, index) => {
-              const ready = envAssembled >= node.minCount
-              const active = envActive && envAssembled === node.minCount
-
-              return (
-                <EnvNode
-                  key={node.labelKey}
-                  icon={node.icon}
-                  className={node.className}
-                  label={t(node.labelKey)}
-                  hint={t(node.hintKey)}
-                  active={active}
-                  ready={ready}
-                  delay={(index % 2) * 90}
-                  dot={false}
-                />
-              )
-            })}
-
-            <motion.div
-              className={`pointer-events-none absolute top-[60px] left-[27%] z-0 h-14 w-[46%] rounded-full bg-sky-400/20 blur-2xl transition-opacity duration-500 dark:bg-sky-300/10 ${envActive ? "opacity-100" : "opacity-40"}`}
-              aria-hidden="true"
-            />
-
-            <motion.div
-              className={`bg-card absolute top-[64px] left-[27%] z-20 flex h-[56px] w-[46%] min-w-0 flex-col justify-center rounded-lg border px-2 transition-[border-color,box-shadow,background-color] duration-500 ${
-                envActive
-                  ? "border-sky-400/60 bg-sky-400/[0.07] shadow-[0_0_16px_rgba(56,189,248,0.2)] dark:border-sky-300/50 dark:shadow-[0_0_16px_rgba(56,189,248,0.14)]"
-                  : "border-sky-400/40 bg-sky-400/[0.04] dark:border-sky-300/30"
-              }`}
-              initial={false}
-              animate={
-                envActive
-                  ? { scale: [0.985, 1.015, 1], opacity: [0.85, 1] }
-                  : { scale: 1, opacity: 1 }
-              }
-              transition={{ duration: 0.5, ease: "easeOut" }}
-            >
-              <div className="flex items-center gap-1.5">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md border border-sky-400/40 bg-sky-400/10 text-sky-700 dark:border-sky-300/35 dark:text-sky-300">
-                  <LuBot className="size-3.5" aria-hidden="true" />
-                </span>
-                <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block truncate font-semibold text-sky-700 dark:text-sky-300">
-                    {t("ai-cloud-demo.agentId")}
-                  </span>
-                  <span
-                    className={`text-muted-foreground block truncate ${FONT.caption}`}
-                  >
-                    {t("ai-cloud-demo.sessionId")}
-                  </span>
-                </span>
-                <span
-                  className={`size-1 shrink-0 rounded-full ${
-                    envActive
-                      ? "bg-sky-500 motion-safe:animate-pulse dark:bg-sky-400"
-                      : activeStage > 0 || activeStage < 0
-                        ? "bg-sky-500 dark:bg-sky-400"
-                        : "bg-border"
-                  }`}
-                />
-              </div>
-            </motion.div>
-
-            <div className="absolute inset-x-0 bottom-0 grid h-9 grid-cols-3">
-              <RuntimeStat
-                label={t("ai-cloud-demo.stats.resources.label")}
-                value={t("ai-cloud-demo.stats.resources.value")}
-                icon={LuCpu}
-                ready={envAssembled >= 2}
-                active={envActive && stageTick === 0}
-                className="justify-self-center"
-              />
-              <RuntimeStat
-                label={t("ai-cloud-demo.stats.storage.label")}
-                value={t("ai-cloud-demo.stats.storage.value")}
-                icon={LuDatabase}
-                ready={envAssembled >= 2}
-                active={envActive && stageTick === 0}
-                className="justify-self-center"
-              />
-              <RuntimeStat
-                label={t("ai-cloud-demo.stats.integrations.label")}
-                value={t("ai-cloud-demo.stats.integrations.value")}
-                icon={LuLayers}
-                ready={envAssembled >= 5}
-                active={envActive && stageTick === 2}
-                className="justify-self-center"
-              />
-            </div>
-          </div>
-
-          <div
-            className={`border-border/60 mt-auto flex h-10 items-center justify-between border-t pt-2 ${FONT.body}`}
-          >
-            <span className="text-muted-foreground truncate">
-              {t("ai-cloud-demo.envFooterLeft")}
-            </span>
-            <span
-              className={`truncate text-right ${
-                envActive
-                  ? "text-teal-700 dark:text-teal-300"
-                  : "text-foreground"
-              }`}
-            >
-              {t("ai-cloud-demo.envFooterRight")}
-            </span>
-          </div>
-        </div>
-
-        <FlowConnector active={envActive} tone="amber" />
-
-        <div
-          className={`${CARD_CLASS} ${orchActive ? TEAL_CARD_ACTIVE : "border-border"}`}
-        >
-          <PanelHeader
-            title={t("ai-cloud-demo.orchTitle")}
-            meta={t("ai-cloud-demo.orchMeta", { count: activeVmCount })}
-            active={orchActive}
-            checked={checkedStageCount > 1}
-            tone="teal"
-          />
-
-          <div className="relative mt-2 h-[196px] shrink-0">
-            <svg
-              className="absolute inset-0 z-0 h-full w-full"
-              viewBox="0 0 260 196"
-              fill="none"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-            <path
-              d="M130 42V63 M45 63V84 M130 63V84 M215 63V84 M45 63H215"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray="3 4"
-              vectorEffect="non-scaling-stroke"
-              className={`transition-colors duration-500 ${routeClass}`}
-            />
-            {["M45 131V143", "M130 131V143", "M215 131V143"].map((d) => (
-              <path
-                key={d}
-                d={d}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeDasharray="3 4"
-                vectorEffect="non-scaling-stroke"
-                className={`transition-colors duration-500 ${routeClass}`}
-              />
-            ))}
-            </svg>
-
-            <div
-              className={`pointer-events-none absolute top-0 left-1/2 z-0 h-[42px] w-[54%] -translate-x-1/2 rounded-full bg-sky-400/20 blur-2xl transition-opacity duration-500 dark:bg-sky-300/10 ${orchActive ? "opacity-100" : "opacity-40"}`}
-              aria-hidden="true"
-            />
-
-            <div
-              className={`bg-card absolute top-0 left-1/2 z-20 flex h-[42px] w-[54%] -translate-x-1/2 items-center gap-1.5 rounded-md border px-2 transition-[border-color,box-shadow,background-color] duration-500 ${
-                orchActive
-                  ? "border-sky-400/60 bg-sky-400/[0.07] shadow-[0_0_16px_rgba(56,189,248,0.2)] dark:border-sky-300/50 dark:shadow-[0_0_16px_rgba(56,189,248,0.14)]"
-                  : "border-sky-400/40 bg-sky-400/[0.04] dark:border-sky-300/30"
-              }`}
-            >
-              <span className="flex size-6 shrink-0 items-center justify-center rounded border border-sky-400/40 bg-sky-400/10 text-sky-700 dark:border-sky-300/35 dark:text-sky-300">
-                <LuNetwork className="size-3.5" aria-hidden="true" />
-              </span>
-              <span className="min-w-0 flex-1 leading-tight">
-                <span className="block truncate font-semibold text-sky-700 dark:text-sky-300">
-                  {t("ai-cloud-demo.controlPlane")}
-                </span>
-                <span
-                  className={`text-muted-foreground block truncate ${FONT.caption}`}
-                >
-                  {t("ai-cloud-demo.controlPlaneHint")}
-                </span>
-              </span>
-              <span
-                className={`size-1 shrink-0 rounded-full ${
-                  orchActive
-                    ? "bg-sky-500 motion-safe:animate-pulse dark:bg-sky-400"
-                    : activeStage > 1 || activeStage < 0
-                      ? "bg-sky-500 dark:bg-sky-400"
-                      : "bg-border"
-                }`}
-              />
-            </div>
-
-            <div
-              className={`absolute inset-x-0 top-[74px] bottom-0 grid grid-cols-3 grid-rows-2 gap-x-1.5 gap-y-3 rounded-md p-1.5 pt-2.5 transition-[background-color] duration-500 ${
-                orchActive ? "bg-teal-500/[0.018]" : ""
-              }`}
-            >
-              {FLEET_VMS.map((vm, index) => {
-                const column = index % 3
-                const ready =
-                  activeStage < 0 ||
-                  activeStage > 1 ||
-                  (orchActive && column <= stageTick)
-                const dispatched = orchActive && column === stageTick
-
-                return (
-                  <FleetVm
-                    key={vm.idKey}
-                    id={t(vm.idKey)}
-                    role={t(vm.roleKey)}
-                    hint={t("ai-cloud-demo.isolatedMicroVm")}
-                    icon={vm.icon}
-                    ready={ready}
-                    dispatched={dispatched}
-                    delay={(index > 2 ? 80 : 0) + column * 70}
-                  />
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="border-border/60 mt-auto border-t pt-2">
-            <div
-              className={`flex items-center justify-between gap-2 ${FONT.body}`}
-            >
-              <span
-                className={
-                  orchActive
-                    ? "text-teal-700 dark:text-teal-300"
-                    : "text-foreground"
-                }
-              >
-                {orchStatus}
-              </span>
-              <span className="text-muted-foreground tabular-nums">
-                {orchProgress}
-              </span>
-            </div>
-            <div className="bg-muted mt-1.5 h-1 overflow-hidden rounded-full">
-              <div
-                className={`h-full rounded-full transition-[width,background-color] duration-700 ${orchActive ? "bg-teal-600 dark:bg-teal-400" : "bg-muted-foreground/45"}`}
-                style={{ width: orchProgress }}
-              />
-            </div>
-            <div
-              className={`text-muted-foreground mt-2 flex items-center justify-between ${FONT.body}`}
-            >
-              <span>{t("ai-cloud-demo.isolatedRuntime")}</span>
-              <span>{t("ai-cloud-demo.parallelExecution")}</span>
-            </div>
-          </div>
-        </div>
-
-        <FlowConnector active={orchActive} tone="teal" />
-
-        <div
-          className={`${CARD_CLASS} ${telActive ? TEAL_CARD_ACTIVE : "border-border"}`}
-        >
-          <PanelHeader
-            title={t("ai-cloud-demo.telTitle")}
-            meta={t("ai-cloud-demo.telMetaProgress")}
-            blink
-            active={telActive}
-            checked={checkedStageCount > 2}
-            tone="teal"
-          />
-
-          <div className="relative isolate mt-3 h-[190px] shrink-0">
-            <svg
-              className="absolute inset-0 z-0 h-full w-full"
-              viewBox="0 0 260 190"
-              fill="none"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M71 14H99 M71 46H99 M71 79H99 M71 111H99 M71 143H99 M71 176H99"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeDasharray="3 4"
-                vectorEffect="non-scaling-stroke"
-                className={`transition-colors duration-500 ${telActive ? "route-dash text-teal-600/75 dark:text-teal-400/70" : "text-muted-foreground/30"}`}
-              />
-              <path
-                d="M156 95H166 M166 32V158 M156 32H177 M166 95H177 M156 158H177"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeDasharray="3 4"
-                vectorEffect="non-scaling-stroke"
-                className={`transition-colors duration-500 ${telActive ? "route-dash text-teal-600/75 dark:text-teal-400/70" : "text-muted-foreground/30"}`}
-              />
-            </svg>
-
-            <div className="absolute inset-y-0 left-1.5 z-10 grid w-[25%] grid-rows-6 gap-1">
-              {FLEET_VMS.map((vm) => (
-                <TelemetryNode
-                  key={vm.idKey}
-                  label={t(vm.idKey)}
-                  icon={vm.icon}
-                  active={telActive}
-                  compact
-                />
-              ))}
-            </div>
-
-            <div
-              className="absolute inset-y-0 left-[30%] z-10 w-[36%] overflow-hidden"
-            >
-              <div className="absolute inset-y-0 left-0 grid w-[42%] grid-rows-6 gap-1">
-                {FLEET_VMS.map((vm, index) => (
-                  <PipelineCell
-                    key={vm.idKey}
-                    kind={0}
-                    phase={rowPhases[Math.floor(index / 2)]}
-                    enabled={telActive || activeStage < 0}
-                    bare
-                  />
-                ))}
-              </div>
-              <div className="absolute inset-y-0 right-0 left-[42%] grid grid-rows-3">
-                {rowPhases.map((phase, row) => (
-                  <div key={row} className="flex items-center">
-                    <div className="w-full">
-                      <PipelineCell
-                        kind={1}
-                        phase={phase}
-                        enabled={telActive || activeStage < 0}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="absolute inset-y-0 right-0 z-10 grid w-[32%] grid-rows-3">
-              {PIPE_SINKS.map((sink, index) => (
-                <div key={sink.labelKey} className="flex items-center">
-                  <TelemetryNode
-                    label={t(sink.labelKey)}
-                    icon={sink.icon}
-                    active={telActive}
-                    complete={rowPhases[index] === 2}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div
-            className={`border-border/60 mt-auto flex h-10 items-center justify-between border-t pt-2 ${FONT.body}`}
-          >
-            <span
-              className={
-                telActive
-                  ? "text-teal-700 dark:text-teal-300"
-                  : "text-foreground"
-              }
-            >
-              {t("ai-cloud-demo.systemState")}
-            </span>
-            <span className="text-muted-foreground">
-              {t("ai-cloud-demo.collectMonitor")}
-            </span>
-          </div>
-        </div>
+      <div className="flex flex-col items-center justify-center lg:flex-row lg:items-stretch">
+        <Access scope={scope} onScope={setScope} tick={tick} />
+        <Connector tone="amber" active={tick === ROUTING_START - 1} />
+        <Gateway scope={scope} tick={tick} />
+        <Connector tone="teal" active={tick === TELEMETRY_START - 1} />
+        <Telemetry scope={scope} tick={tick} />
       </div>
     </figure>
   )

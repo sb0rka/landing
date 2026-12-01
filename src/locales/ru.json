@@ -14,11 +14,6 @@
   },
   "header": {
     "docs": "Документация",
-    "cta": {
-      "ai-cloud": "Запустить агента",
-      "ai-soc": "Начать расследование",
-      "ai-api": "Развернуть проект"
-    },
     "console": "Консоль",
     "toggleTheme": "Переключить тему"
   },
@@ -40,11 +35,11 @@
       "badge": "Все действия агентов журналируются ⋅ Финальное решение остается за аналитиком"
     },
     "ai-api": {
-      "title": "Ведущие AI-модели через единый API",
+      "title": "Ведущие AI-модели\nчерез единый API",
       "subtitle": "Одна интеграция ⋅ Сотни возможностей",
       "description": "Sb0rka — платформа для подключения AI-моделей к вашим продуктам. Используйте GPT, DeepSeek и другие нейросети через единый API. Переключайтесь между моделями, управляйте доступом команды и контролируйте расходы.",
       "availability": "Мы позаботимся о маршрутизации запросов, учете потребления и взаимодействии с провайдерами.",
-      "cta": "Получить API-ключ",
+      "cta": "Выпустить API-ключ",
       "badge": "Оплата в рублях ⋅ Единый баланс ⋅ Документы для бизнеса"
     }
   },
@@ -167,37 +162,56 @@
     "collectMonitor": "АУДИТ И КОНТРОЛЬ"
   },
   "ai-api-demo": {
-    "agentTitle": "[×] [-] [o] LLM_AGENT",
-    "agentActive": "● Активен",
-    "promptLabel": "ЗАПРОС:",
-    "promptText": "Покажи клиентов с ростом платежей и риском оттока за последние 30 дней",
-    "planLabel": "ПЛАН:",
-    "planItems": [
-      "1. проверка доступа",
-      "2. анализ схемы",
-      "3. генерация SQL",
-      "4. валидация политик",
-      "5. запуск read-only запроса"
-    ],
-    "sandboxTitle": "[×] ENGINE_SANDBOX",
-    "sandboxStatus": "СТАТУС: РАБОТА АГЕНТА...",
-    "sandboxCpu": "CPU: 1 vCPU",
-    "sandboxToken": "ТОКЕН: ttl 12м",
-    "sandboxScope": "ОБЛАСТЬ: sales.read",
-    "sandboxSpecs": "RAM: 0.5 ГБ / SLA: 99.9%",
-    "dbTitle": "[×] POSTGRES_DB",
-    "dbPort": "ПОРТ: 5432",
-    "dbResult": "РЕЗУЛЬТАТ ЗАПРОСА (200 OK):",
-    "dbCols": {
-      "region": "регион",
-      "revenue": "выручка",
-      "delta": "изменение"
-    },
-    "dbRows": [
-      { "region": "Москва", "revenue": "₽4.8M", "delta": "+18%" },
-      { "region": "СПб", "revenue": "₽2.1M", "delta": "+7%" },
-      { "region": "Казань", "revenue": "₽1.4M", "delta": "-3%" }
-    ],
-    "dbFooter": "Задержка: 18мс | Строк: 3"
+    "overview": "Демонстрация AI API. Команда работает с моделями через общий шлюз Sb0rka. Выбор ключа выделяет его права, маршруты и расход.",
+    "access": "Конфигурация",
+    "members": "3 участника",
+    "keysMeta": "Ключи: {{count}}/{{total}}",
+    "streamsMeta": "Потоки: {{count}}",
+    "tokensMeta": "Токены: {{value}}",
+    "organization": "Студия Север",
+    "anna": "Антон",
+    "lev": "Ксения",
+    "ira": "Вова",
+    "model": "Модель",
+    "allowed": "Разрешена",
+    "locked": "Закрыта",
+    "routing": "Маршрутизация",
+    "streams_one": "{{count}} поток",
+    "streams_few": "{{count}} потока",
+    "streams_many": "{{count}} потоков",
+    "streams_other": "{{count}} потока",
+    "team": "Участники",
+    "models": "Модели",
+    "gateway": "Шлюз",
+    "assembly": "Sb0rka",
+    "telemetry": "Мониторинг",
+    "day": "Пример за сутки",
+    "keyFilter": "Фильтр по API-ключу",
+    "allKeys": "Все ключи",
+    "selectKey": "Выбрать ключ {{key}}",
+    "routeDescription": "{{member}} через ключ {{key}} обращается к {{model}}.",
+    "chartKey": "Почасовой расход токенов ключа {{key}}.",
+    "dailyTokens": "{{value}} ток./сутки",
+    "tokenRate": "Токены в час",
+    "chartLabel": "Почасовой расход токенов. Зелёная линия — ключ prod, золотая — ключ lab.",
+    "spend": "Расход за сутки",
+    "awaitAccess": "Ожидает прав",
+    "assignKeys": "Назначение ключей",
+    "applyRules": "Права · {{key}}",
+    "collecting": "Сбор данных",
+    "analyzing": "Анализ расходов",
+    "readingHours": "Сбор за 24 часа",
+    "fourK": "4к",
+    "twoK": "2к",
+    "envFooterLeft": "КОМАНДНЫЙ ДОСТУП",
+    "envFooterRight": "ВЫБОР МОДЕЛЕЙ",
+    "statusPending": "СТАТУС: ОЖИДАЕТ ЗАПРОСОВ",
+    "statusSetup": "СТАТУС: УСТАНОВКА ПОТОКОВ",
+    "statusScaling": "СТАТУС: ПЕРЕКЛЮЧЕНИЕ ПОТОКОВ",
+    "statusReady": "СТАТУС: ПОДДЕРЖАНИЕ ПОТОКОВ",
+    "isolatedRuntime": "ПОЛИТИКИ ДОСТУПА",
+    "parallelExecution": "ЕДИНЫЙ API",
+    "systemState": "КАЛЬКУЛЯЦИЯ ПОТРЕБЛЕНИЯ",
+    "collectMonitor": "КОНТРОЛЬ РАСХОДОВ"
   }
 }
