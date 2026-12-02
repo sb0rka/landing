@@ -42,15 +42,15 @@ export function LegalPage() {
         <div className="flex flex-col gap-3">
           <h3 className="font-bold">{t("legalPage.documents")}</h3>
           <ul className="space-y-2 text-sm">
-            {ENV.LEGAL.cookiePolicyLink && (
+            {ENV.LEGAL.publicOfferLink && (
               <li>
                 <a
-                  href={ENV.LEGAL.cookiePolicyLink}
+                  href={ENV.LEGAL.publicOfferLink}
                   className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t("legalPage.cookies")}
+                  {t("legalPage.offer")}
                   <LuExternalLink className="text-xs opacity-75" />
                 </a>
               </li>
@@ -68,15 +68,15 @@ export function LegalPage() {
                 </a>
               </li>
             )}
-            {ENV.LEGAL.publicOfferLink && (
+            {ENV.LEGAL.cookiePolicyLink && (
               <li>
                 <a
-                  href={ENV.LEGAL.publicOfferLink}
+                  href={ENV.LEGAL.cookiePolicyLink}
                   className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t("legalPage.offer")}
+                  {t("legalPage.cookies")}
                   <LuExternalLink className="text-xs opacity-75" />
                 </a>
               </li>
