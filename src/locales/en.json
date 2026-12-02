@@ -77,11 +77,11 @@
   "ai-soc-demo": {
     "ariaLabel": "Four security data sources flow through three isolated Sb0rka execution jobs into a structured investigation graph",
     "sourcesTitle": "EVENT SOURCES",
-    "sourcesMeta": "CONNECTIONS: 4",
+    "sourcesMeta": "CONNECTIONS: {{count}}",
     "dataNormalization": "DATA NORMALIZATION",
     "streamMerge": "STREAM MERGE",
     "runtimeTitle": "RUNTIME ENVIRONMENT",
-    "runtimeMeta": "RUNNING JOBS: 3",
+    "runtimeMeta": "COMPLETED JOBS: {{count}}",
     "statusWaiting": "STATUS: PENDING LAUNCH",
     "statusRunning": "STATUS: RUNNING",
     "statusCompleted": "STATUS: CONTEXT ENRICHED",

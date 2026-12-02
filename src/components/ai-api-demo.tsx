@@ -141,7 +141,7 @@ function Panel({
       )}
     >
       <header className="border-border/75 flex h-8 shrink-0 items-center justify-between gap-1 border-b pb-2">
-        <h2 className="flex items-center gap-1.5 text-[11px] leading-tight font-semibold">
+        <h2 className="flex items-center gap-1.5 text-[11px] leading-tight">
           <span
             aria-hidden="true"
             className={cn("text-muted-foreground text-[10px]", active && color)}
@@ -378,10 +378,20 @@ function Access({
         })}
       </div>
       <div className="border-border/60 flex h-10 items-center justify-between border-t pt-2 text-[10px]">
-        <span className="text-muted-foreground truncate">
+        <span
+          className={cn(
+            "truncate transition-colors duration-500",
+            tick < ROUTING_START ? "text-foreground" : "text-muted-foreground",
+          )}
+        >
           {t("envFooterLeft")}
         </span>
-        <span className="text-muted-foreground truncate text-right">
+        <span
+          className={cn(
+            "truncate text-right transition-colors duration-500",
+            tick < ROUTING_START ? "text-foreground" : "text-muted-foreground",
+          )}
+        >
           {t("envFooterRight")}
         </span>
       </div>
@@ -609,7 +619,12 @@ function Gateway({ scope, tick }: { scope: Scope; tick: number }) {
             style={{ width: routeProgress }}
           />
         </div>
-        <div className="text-muted-foreground mt-2 flex items-center justify-between text-[10px]">
+        <div
+          className={cn(
+            "mt-2 flex items-center justify-between text-[10px] transition-colors duration-500",
+            routing ? "text-foreground" : "text-muted-foreground",
+          )}
+        >
           <span>{t("isolatedRuntime")}</span>
           <span>{t("parallelExecution")}</span>
         </div>
@@ -864,8 +879,26 @@ function Telemetry({ scope, tick }: { tick: number; scope: Scope }) {
         </div>
       </div>
       <div className="border-border/60 mt-auto flex h-10 items-center justify-between border-t pt-2 text-[10px]">
-        <span className="text-muted-foreground">{t("systemState")}</span>
-        <span className="text-muted-foreground">{t("collectMonitor")}</span>
+        <span
+          className={cn(
+            "transition-colors duration-500",
+            tick >= TELEMETRY_START && tick < CYCLE_LENGTH
+              ? "text-foreground"
+              : "text-muted-foreground",
+          )}
+        >
+          {t("systemState")}
+        </span>
+        <span
+          className={cn(
+            "transition-colors duration-500",
+            tick >= TELEMETRY_START && tick < CYCLE_LENGTH
+              ? "text-foreground"
+              : "text-muted-foreground",
+          )}
+        >
+          {t("collectMonitor")}
+        </span>
       </div>
     </Panel>
   )
@@ -916,9 +949,12 @@ export function AiApiDemo({ onLoop }: { onLoop?: () => void }) {
     >
       <div className="flex flex-col items-center justify-center lg:flex-row lg:items-stretch">
         <Access scope={scope} onScope={setScope} tick={tick} />
-        <Connector tone="amber" active={tick === ROUTING_START - 1} />
+        <Connector tone="teal" active={tick < ROUTING_START} />
         <Gateway scope={scope} tick={tick} />
-        <Connector tone="teal" active={tick === TELEMETRY_START - 1} />
+        <Connector
+          tone="teal"
+          active={tick >= ROUTING_START && tick < TELEMETRY_START}
+        />
         <Telemetry scope={scope} tick={tick} />
       </div>
     </figure>

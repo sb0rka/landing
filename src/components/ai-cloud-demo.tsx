@@ -174,7 +174,7 @@ function PanelHeader({
     <div
       className={`border-border/70 text-muted-foreground flex h-8 shrink-0 items-center justify-between gap-1 border-b pb-2 ${FONT.header}`}
     >
-      <span className="flex min-w-0 items-center gap-1 font-semibold tracking-[-0.02em]">
+      <span className="flex min-w-0 items-center gap-1 tracking-[-0.02em]">
         <span
           className={`shrink-0 transition-colors duration-300 ${markerColor}`}
         >
@@ -368,9 +368,9 @@ function FleetVm({
 }: FleetVmProps) {
   return (
     <motion.div
-      className={`bg-card relative z-10 flex min-h-0 min-w-0 flex-col justify-center rounded-md border px-1.5 py-1 transition-[border-color,box-shadow,background-color] duration-300 ${
+      className={`bg-card relative z-10 flex min-h-0 min-w-0 flex-col justify-center rounded-md border px-1.5 py-1 transition-[border-color,background-color] duration-300 ${
         dispatched
-          ? "border-orange/50 bg-orange/[0.06] shadow-[0_0_16px_color-mix(in_srgb,var(--orange)_18%,transparent)] dark:border-orange/45 dark:shadow-[0_0_16px_color-mix(in_srgb,var(--orange)_12%,transparent)]"
+          ? "border-orange/50 bg-orange/[0.06] dark:border-orange/45"
           : ready
             ? "border-teal-500/40 bg-teal-500/[0.03] dark:border-teal-400/35"
             : "border-border/80"
@@ -450,11 +450,11 @@ function TelemetryNode({
 }) {
   return (
     <motion.div
-      className={`bg-card flex min-w-0 items-center rounded-md border transition-[border-color,background-color,box-shadow] duration-300 ${
+      className={`bg-card flex min-w-0 items-center rounded-md border transition-[border-color,background-color] duration-300 ${
         compact ? "h-full gap-1 px-1.5" : "h-10 w-full gap-1 px-1.5"
       } ${
         complete
-          ? "border-teal-500/45 bg-teal-500/[0.05] shadow-[0_0_12px_rgba(20,184,166,0.12)] dark:border-teal-400/40"
+          ? "border-teal-500/45 bg-teal-500/[0.05] dark:border-teal-400/40"
           : active
             ? "border-teal-500/35 bg-teal-500/[0.025] dark:border-teal-400/30"
             : "border-border/80"
@@ -582,7 +582,7 @@ export function AiCloudDemo({ onLoop }: Props) {
         ? 1
         : 2
   const stageTick = timeline % 3
-  const pipeTick = Math.max(0, timeline - 6)
+  const pipeTick = Math.max(0, timeline - 5)
   const envActive = activeStage === 0
   const orchActive = activeStage === 1
   const routeClass = orchActive
@@ -686,14 +686,9 @@ export function AiCloudDemo({ onLoop }: Props) {
             })}
 
             <motion.div
-              className={`pointer-events-none absolute top-[60px] left-[27%] z-0 h-14 w-[46%] rounded-full bg-sky-400/20 blur-2xl transition-opacity duration-500 dark:bg-sky-300/10 ${envActive ? "opacity-100" : "opacity-40"}`}
-              aria-hidden="true"
-            />
-
-            <motion.div
-              className={`bg-card absolute top-[64px] left-[27%] z-20 flex h-[56px] w-[46%] min-w-0 flex-col justify-center rounded-lg border px-2 transition-[border-color,box-shadow,background-color] duration-500 ${
+              className={`bg-card absolute top-[64px] left-[27%] z-20 flex h-[56px] w-[46%] min-w-0 flex-col justify-center rounded-lg border px-2 transition-[border-color,background-color] duration-500 ${
                 envActive
-                  ? "border-sky-400/60 bg-sky-400/[0.07] shadow-[0_0_16px_rgba(56,189,248,0.2)] dark:border-sky-300/50 dark:shadow-[0_0_16px_rgba(56,189,248,0.14)]"
+                  ? "border-sky-400/60 bg-sky-400/[0.07] dark:border-sky-300/50"
                   : "border-sky-400/40 bg-sky-400/[0.04] dark:border-sky-300/30"
               }`}
               initial={false}
@@ -761,14 +756,16 @@ export function AiCloudDemo({ onLoop }: Props) {
           <div
             className={`border-border/60 mt-auto flex h-10 items-center justify-between border-t pt-2 ${FONT.body}`}
           >
-            <span className="text-muted-foreground truncate">
+            <span
+              className={`truncate transition-colors duration-500 ${
+                envActive ? "text-foreground" : "text-muted-foreground"
+              }`}
+            >
               {t("ai-cloud-demo.envFooterLeft")}
             </span>
             <span
-              className={`truncate text-right ${
-                envActive
-                  ? "text-teal-700 dark:text-teal-300"
-                  : "text-foreground"
+              className={`truncate text-right transition-colors duration-500 ${
+                envActive ? "text-foreground" : "text-muted-foreground"
               }`}
             >
               {t("ai-cloud-demo.envFooterRight")}
@@ -825,14 +822,9 @@ export function AiCloudDemo({ onLoop }: Props) {
             </svg>
 
             <div
-              className={`pointer-events-none absolute top-0 left-1/2 z-0 h-[42px] w-[54%] -translate-x-1/2 rounded-full bg-sky-400/20 blur-2xl transition-opacity duration-500 dark:bg-sky-300/10 ${orchActive ? "opacity-100" : "opacity-40"}`}
-              aria-hidden="true"
-            />
-
-            <div
-              className={`bg-card absolute top-0 left-1/2 z-20 flex h-[42px] w-[54%] -translate-x-1/2 items-center gap-1.5 rounded-md border px-2 transition-[border-color,box-shadow,background-color] duration-500 ${
+              className={`bg-card absolute top-0 left-1/2 z-20 flex h-[42px] w-[54%] -translate-x-1/2 items-center gap-1.5 rounded-md border px-2 transition-[border-color,background-color] duration-500 ${
                 orchActive
-                  ? "border-sky-400/60 bg-sky-400/[0.07] shadow-[0_0_16px_rgba(56,189,248,0.2)] dark:border-sky-300/50 dark:shadow-[0_0_16px_rgba(56,189,248,0.14)]"
+                  ? "border-sky-400/60 bg-sky-400/[0.07] dark:border-sky-300/50"
                   : "border-sky-400/40 bg-sky-400/[0.04] dark:border-sky-300/30"
               }`}
             >
@@ -913,7 +905,9 @@ export function AiCloudDemo({ onLoop }: Props) {
               />
             </div>
             <div
-              className={`text-muted-foreground mt-2 flex items-center justify-between ${FONT.body}`}
+              className={`mt-2 flex items-center justify-between transition-colors duration-500 ${FONT.body} ${
+                orchActive ? "text-foreground" : "text-muted-foreground"
+              }`}
             >
               <span>{t("ai-cloud-demo.isolatedRuntime")}</span>
               <span>{t("ai-cloud-demo.parallelExecution")}</span>
@@ -1026,15 +1020,17 @@ export function AiCloudDemo({ onLoop }: Props) {
             className={`border-border/60 mt-auto flex h-10 items-center justify-between border-t pt-2 ${FONT.body}`}
           >
             <span
-              className={
-                telActive
-                  ? "text-teal-700 dark:text-teal-300"
-                  : "text-foreground"
-              }
+              className={`transition-colors duration-500 ${
+                telActive ? "text-foreground" : "text-muted-foreground"
+              }`}
             >
               {t("ai-cloud-demo.systemState")}
             </span>
-            <span className="text-muted-foreground">
+            <span
+              className={`transition-colors duration-500 ${
+                telActive ? "text-foreground" : "text-muted-foreground"
+              }`}
+            >
               {t("ai-cloud-demo.collectMonitor")}
             </span>
           </div>
