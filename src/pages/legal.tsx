@@ -42,23 +42,10 @@ export function LegalPage() {
         <div className="flex flex-col gap-3">
           <h3 className="font-bold">{t("legalPage.documents")}</h3>
           <ul className="space-y-2 text-sm">
-            {ENV.LEGAL.privacyUrl && (
+            {ENV.LEGAL.cookiePolicyLink && (
               <li>
                 <a
-                  href={ENV.LEGAL.privacyUrl}
-                  className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t("legalPage.privacy")}
-                  <LuExternalLink className="text-xs opacity-75" />
-                </a>
-              </li>
-            )}
-            {ENV.LEGAL.cookieUrl && (
-              <li>
-                <a
-                  href={ENV.LEGAL.cookieUrl}
+                  href={ENV.LEGAL.cookiePolicyLink}
                   className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -68,23 +55,23 @@ export function LegalPage() {
                 </a>
               </li>
             )}
-            {ENV.LEGAL.termsUrl && (
+            {ENV.LEGAL.personalDataPolicyLink && (
               <li>
                 <a
-                  href={ENV.LEGAL.termsUrl}
+                  href={ENV.LEGAL.personalDataPolicyLink}
                   className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t("legalPage.terms")}
+                  {t("legalPage.personalData")}
                   <LuExternalLink className="text-xs opacity-75" />
                 </a>
               </li>
             )}
-            {ENV.LEGAL.offerUrl && (
+            {ENV.LEGAL.publicOfferLink && (
               <li>
                 <a
-                  href={ENV.LEGAL.offerUrl}
+                  href={ENV.LEGAL.publicOfferLink}
                   className="hover:text-muted-foreground inline-flex items-center gap-1.5 underline transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"

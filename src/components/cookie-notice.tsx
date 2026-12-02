@@ -40,7 +40,7 @@ export function CookieNotice() {
           components={{
             cookie: (
               <a
-                href={ENV.LEGAL.cookieUrl}
+                href={ENV.LEGAL.cookiePolicyLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline underline-offset-2"
