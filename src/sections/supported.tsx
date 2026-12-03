@@ -6,7 +6,7 @@ export function Supported() {
   return (
     <section className="mt-2 mb-16 flex flex-col gap-8 text-center select-none">
       <h2 className="text-xl font-bold">{t("supported.title")}</h2>
-      <div className="text-muted-foreground/45 flex flex-wrap items-center justify-center gap-x-24 gap-y-10 md:gap-x-32">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-2 items-center justify-items-center gap-x-8 gap-y-10 md:grid-cols-4 md:gap-x-16">
         <div className="flex items-center justify-center">
           <img
             src="https://static.sb0rka.ru/landing/imos.png"
@@ -19,7 +19,7 @@ export function Supported() {
           <img
             src="https://static.sb0rka.ru/landing/fasie.png"
             alt={t("supported.fasie")}
-            className="h-12 w-auto object-contain opacity-80 contrast-125 grayscale dark:invert"
+            className="h-12 w-auto object-contain opacity-80 contrast-125 grayscale dark:invert translate-x-8 md:translate-x-0"
           />
         </div>
 
@@ -27,7 +27,7 @@ export function Supported() {
           <img
             src="https://static.sb0rka.ru/landing/putp.png"
             alt={t("supported.putp")}
-            className="h-20 w-auto object-contain opacity-80 contrast-50 grayscale dark:invert"
+            className="h-16 w-auto object-contain opacity-80 contrast-50 grayscale dark:invert"
           />
         </div>
 
@@ -35,7 +35,7 @@ export function Supported() {
           <img
             src="https://static.sb0rka.ru/landing/itmo.png"
             alt={t("supported.itmo")}
-            className="h-8 w-auto object-contain opacity-50 contrast-125 grayscale dark:invert"
+            className="h-8 w-auto object-contain opacity-50 contrast-125 grayscale dark:invert translate-x-8 md:translate-x-0"
           />
         </div>
       </div>
