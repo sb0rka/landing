@@ -6,7 +6,7 @@ export function Supported() {
   return (
     <section className="mt-2 mb-16 flex flex-col gap-8 text-center select-none">
       <h2 className="text-xl font-bold">{t("supported.title")}</h2>
-      <div className="mx-auto grid w-full max-w-5xl grid-cols-2 items-center justify-items-center gap-x-8 gap-y-10 md:grid-cols-4 md:gap-x-16">
+      <div className="mx-auto grid w-full max-w-[22rem] grid-cols-2 items-center justify-items-center gap-x-8 gap-y-10 md:max-w-5xl md:grid-cols-4 md:gap-x-16">
         <div className="flex items-center justify-center">
           <img
             src="https://static.sb0rka.ru/landing/imos.png"
