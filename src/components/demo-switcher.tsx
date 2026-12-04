@@ -1,13 +1,12 @@
 import { useLandingVariant } from "@/lib/landing-variant"
-import { SecurityInvestigationDemo } from "./security-investigation-demo"
-import { RevenueAnalyticsDemo } from "./revenue-analytics-demo"
+import { AiApiDemo } from "./ai-api-demo"
+import { AiCloudDemo } from "./ai-cloud-demo"
+import { AiSocDemo } from "./ai-soc-demo"
 
 export function DemoSwitcher() {
   const variant = useLandingVariant()
 
-  return variant === "security" ? (
-    <SecurityInvestigationDemo />
-  ) : (
-    <RevenueAnalyticsDemo />
-  )
+  if (variant === "ai-soc") return <AiSocDemo />
+  if (variant === "ai-cloud") return <AiCloudDemo />
+  return <AiApiDemo />
 }

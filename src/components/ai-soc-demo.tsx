@@ -44,13 +44,14 @@ interface AnimatedRouteProps {
   d: string
   active: boolean
   tone: "amber" | "teal"
+  hold?: boolean
 }
 
 interface SourceNodeProps {
   label: string
   icon: IconType
-  active: boolean
-  delay: number
+  hot: boolean
+  ready: boolean
 }
 
 interface JobModuleProps {
@@ -58,8 +59,8 @@ interface JobModuleProps {
   icon: IconType
   job: string
   className: string
-  active: boolean
-  delay: number
+  hot: boolean
+  ready: boolean
 }
 
 interface GraphNodeProps {
@@ -67,7 +68,6 @@ interface GraphNodeProps {
   value: string
   className: string
   active: boolean
-  delay: number
   central?: boolean
 }
 
@@ -82,19 +82,19 @@ const JOB_MODULES: Array<
   Pick<JobModuleProps, "icon" | "job" | "className"> & { labelKey: string }
 > = [
   {
-    labelKey: "security-investigation-demo.jobModules.sqlQuery",
+    labelKey: "ai-soc-demo.jobModules.sqlQuery",
     icon: LuDatabase,
     job: "JOB-01",
     className: "top-1 left-[31%] w-[38%]",
   },
   {
-    labelKey: "security-investigation-demo.jobModules.pythonCmd",
+    labelKey: "ai-soc-demo.jobModules.pythonCmd",
     icon: LuSquareTerminal,
     job: "JOB-02",
     className: "bottom-4 left-[7%] w-[41%]",
   },
   {
-    labelKey: "security-investigation-demo.jobModules.skillMcpCall",
+    labelKey: "ai-soc-demo.jobModules.skillMcpCall",
     icon: LuPlug,
     job: "JOB-03",
     className: "right-[7%] bottom-4 w-[41%]",
@@ -105,27 +105,27 @@ const GRAPH_NODES: Array<
   Pick<GraphNodeProps, "value" | "className"> & { labelKey: string }
 > = [
   {
-    labelKey: "security-investigation-demo.eventB",
+    labelKey: "ai-soc-demo.eventB",
     value: "login: unknown",
     className: "top-0 left-0 w-[34%]",
   },
   {
-    labelKey: "security-investigation-demo.eventA",
-    value: "process: powershell",
+    labelKey: "ai-soc-demo.eventA",
+    value: "command: curl",
     className: "top-0 right-0 w-[38%]",
   },
   {
-    labelKey: "security-investigation-demo.ip",
+    labelKey: "ai-soc-demo.ip",
     value: "185.x.x.x",
     className: "top-[40%] right-0 w-[29%]",
   },
   {
-    labelKey: "security-investigation-demo.hash",
-    value: "a94f...",
+    labelKey: "ai-soc-demo.hash",
+    value: "a94f3c8e1b...",
     className: "right-[2%] bottom-0 w-[36%]",
   },
   {
-    labelKey: "security-investigation-demo.incident1",
+    labelKey: "ai-soc-demo.incident1",
     value: "SIEM alert",
     className: "bottom-0 left-0 w-[34%]",
   },
@@ -134,11 +134,11 @@ const GRAPH_NODES: Array<
 function PanelHeader({ title, meta, active, checked, tone }: PanelHeaderProps) {
   const activeText =
     tone === "amber"
-      ? "text-amber-600 dark:text-amber-400"
+      ? "text-orange"
       : "text-teal-700 dark:text-teal-300"
   const activeDot =
     tone === "amber"
-      ? "bg-amber-500 dark:bg-amber-400"
+      ? "bg-orange"
       : "bg-teal-600 dark:bg-teal-400"
   const markerColor = active
     ? `${activeText} motion-safe:animate-pulse`
@@ -150,7 +150,7 @@ function PanelHeader({ title, meta, active, checked, tone }: PanelHeaderProps) {
     <div
       className={`border-border/70 text-muted-foreground flex h-8 shrink-0 items-center justify-between gap-1 border-b pb-2 ${FONT.header}`}
     >
-      <span className="flex min-w-0 items-center gap-1 font-semibold tracking-[-0.02em]">
+      <span className="flex min-w-0 items-center gap-1 tracking-[-0.02em]">
         <span
           className={`shrink-0 transition-colors duration-300 ${markerColor}`}
         >
@@ -174,11 +174,12 @@ function PanelHeader({ title, meta, active, checked, tone }: PanelHeaderProps) {
   )
 }
 
-function AnimatedRoute({ d, active, tone }: AnimatedRouteProps) {
+function AnimatedRoute({ d, active, tone, hold = false }: AnimatedRouteProps) {
   const activeColor =
     tone === "amber"
-      ? "text-amber-500/80 dark:text-amber-400/70"
+      ? "text-orange/80 dark:text-orange/70"
       : "text-teal-600/75 dark:text-teal-400/70"
+  const lit = active || hold
 
   return (
     <motion.path
@@ -191,7 +192,7 @@ function AnimatedRoute({ d, active, tone }: AnimatedRouteProps) {
       strokeDasharray="3 4"
       vectorEffect="non-scaling-stroke"
       className={`transition-colors duration-500 ${
-        active ? activeColor : "text-muted-foreground/30"
+        lit ? activeColor : "text-muted-foreground/30"
       }`}
       initial={false}
       animate={
@@ -202,21 +203,27 @@ function AnimatedRoute({ d, active, tone }: AnimatedRouteProps) {
   )
 }
 
-function SourceNode({ label, icon: Icon, active, delay }: SourceNodeProps) {
+function SourceNode({ label, icon: Icon, hot, ready }: SourceNodeProps) {
   return (
-    <div
-      className={`bg-card relative z-10 flex h-12 min-w-0 items-center gap-1.5 rounded-md border px-2 transition-[border-color,color] duration-300 ${
-        active
-          ? "border-amber-500/45 bg-amber-500/[0.04] text-amber-700 dark:border-amber-400/40 dark:text-amber-300"
-          : "border-border/80 text-foreground"
+    <motion.div
+      className={`bg-card relative z-10 flex h-12 min-w-0 items-center gap-1.5 rounded-md border px-2 transition-[border-color,color,background-color] duration-300 ${
+        hot
+          ? "border-orange/45 bg-orange/[0.04] text-orange dark:border-orange/40"
+          : ready
+            ? "border-teal-500/30 text-foreground dark:border-teal-400/25"
+            : "border-border/80 text-foreground"
       }`}
-      style={{ transitionDelay: `${delay}ms` }}
+      initial={false}
+      animate={ready ? { opacity: [0.65, 1], y: [2, 0] } : { opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
     >
       <span
         className={`flex size-5 shrink-0 items-center justify-center rounded border transition-colors duration-300 ${
-          active
-            ? "border-amber-500/35 bg-amber-500/10"
-            : "border-border/70 bg-muted/40"
+          hot
+            ? "border-orange/35 bg-orange/10"
+            : ready
+              ? "border-teal-500/25 bg-teal-500/[0.06] text-teal-700 dark:text-teal-300"
+              : "border-border/70 bg-muted/40"
         }`}
       >
         <Icon className="size-3" aria-hidden="true" />
@@ -225,14 +232,15 @@ function SourceNode({ label, icon: Icon, active, delay }: SourceNodeProps) {
         {label}
       </span>
       <span
-        className={`ml-auto size-1 shrink-0 rounded-full ${
-          active
-            ? "bg-amber-500 motion-safe:animate-pulse dark:bg-amber-400"
-            : "bg-border"
+        className={`ml-auto size-1 shrink-0 rounded-full transition-colors duration-300 ${
+          hot
+            ? "bg-orange motion-safe:animate-pulse"
+            : ready
+              ? "bg-teal-500 dark:bg-teal-400"
+              : "bg-border"
         }`}
-        style={{ animationDelay: `${delay}ms` }}
       />
-    </div>
+    </motion.div>
   )
 }
 
@@ -241,43 +249,50 @@ function JobModule({
   icon: Icon,
   job,
   className,
-  active,
-  delay,
+  hot,
+  ready,
 }: JobModuleProps) {
   return (
     <motion.div
-      className={`bg-card absolute z-10 flex h-[58px] min-w-0 flex-col rounded-md border px-2 py-1.5 transition-[border-color] duration-300 ${className} ${
-        active
-          ? "border-teal-500/45 bg-teal-500/[0.04] dark:border-teal-400/40"
-          : "border-border/80"
+      className={`bg-card absolute z-10 flex h-[58px] min-w-0 flex-col rounded-md border px-2 py-1.5 transition-[border-color,background-color] duration-300 ${className} ${
+        hot
+          ? "border-orange/50 bg-orange/[0.05] dark:border-orange/45"
+          : ready
+            ? "border-teal-500/45 bg-teal-500/[0.04] dark:border-teal-400/40"
+            : "border-border/80"
       }`}
       initial={false}
-      animate={active ? { y: [0, -1, 0] } : { y: 0 }}
-      transition={
-        active
-          ? { duration: 0.55, delay: delay / 1000, ease: "easeOut" }
-          : { duration: 0.2 }
-      }
+      animate={ready ? { opacity: [0.65, 1], y: [2, 0] } : { opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
     >
       <div
-        className={`text-muted-foreground flex items-center justify-between gap-1 leading-none ${FONT.caption}`}
+        className={`flex items-center justify-between gap-1 leading-none ${FONT.caption} ${
+          hot
+            ? "text-orange"
+            : ready
+              ? "text-teal-700 dark:text-teal-300"
+              : "text-muted-foreground"
+        }`}
       >
         <span className="truncate">{job}</span>
         <span
           className={`size-1 rounded-full ${
-            active
-              ? "bg-teal-600 motion-safe:animate-pulse dark:bg-teal-400"
-              : "bg-border"
+            hot
+              ? "bg-orange motion-safe:animate-pulse"
+              : ready
+                ? "bg-teal-600 dark:bg-teal-400"
+                : "bg-border"
           }`}
-          style={{ animationDelay: `${delay}ms` }}
         />
       </div>
       <div className="mt-1 flex min-w-0 flex-1 items-center gap-1.5">
         <span
           className={`flex size-5 shrink-0 items-center justify-center rounded border ${
-            active
-              ? "border-teal-500/35 bg-teal-500/10 text-teal-700 dark:text-teal-300"
-              : "border-border/70 bg-muted/40 text-foreground"
+            hot
+              ? "border-orange/35 bg-orange/10 text-orange"
+              : ready
+                ? "border-teal-500/35 bg-teal-500/10 text-teal-700 dark:text-teal-300"
+                : "border-border/70 bg-muted/40 text-foreground"
           }`}
         >
           <Icon className="size-3" aria-hidden="true" />
@@ -297,34 +312,37 @@ function GraphNode({
   value,
   className,
   active,
-  delay,
   central = false,
 }: GraphNodeProps) {
   return (
     <div className={`absolute z-10 ${className}`}>
       <motion.div
-        className={`bg-card flex w-full min-w-0 flex-col justify-center rounded-md border px-2 transition-[border-color,color] duration-300 ${
+        className={`bg-card flex w-full min-w-0 flex-col justify-center rounded-md border px-2 transition-[border-color,color,background-color] duration-300 ${
           central ? "h-12" : "h-9"
         } ${
-          active
-            ? "bg-card border-teal-500/50 dark:border-teal-400/45"
-            : central
-              ? "border-teal-500/30"
+          central
+            ? active
+              ? "border-sky-400/60 dark:border-sky-300/50"
+              : "border-sky-400/40 dark:border-sky-300/30"
+            : active
+              ? "border-teal-500/50 dark:border-teal-400/45"
               : "border-border/80"
         }`}
         initial={false}
         animate={
-          active
-            ? { opacity: [0.72, 1], scale: [0.97, 1] }
-            : { opacity: 1, scale: 1 }
+          !central && active
+            ? { opacity: [0.65, 1], y: [2, 0] }
+            : { opacity: 1, y: 0 }
         }
-        transition={{ duration: 0.4, delay: delay / 1000, ease: "easeOut" }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
       >
         <span
           className={`truncate leading-none font-medium ${FONT.caption} ${
-            active || central
-              ? "text-teal-700 dark:text-teal-300"
-              : "text-muted-foreground"
+            central
+              ? "text-sky-700 dark:text-sky-300"
+              : active
+                ? "text-teal-700 dark:text-teal-300"
+                : "text-muted-foreground"
           }`}
         >
           {label}
@@ -347,7 +365,7 @@ function FlowConnector({
 }: Pick<PanelHeaderProps, "active" | "tone">) {
   const activeColor =
     tone === "amber"
-      ? "border-amber-500/45 bg-amber-500/[0.06] text-amber-700 dark:border-amber-400/40 dark:text-amber-300"
+      ? "border-orange/45 bg-orange/[0.06] text-orange dark:border-orange/40"
       : "border-teal-500/45 bg-teal-500/[0.06] text-teal-700 dark:border-teal-400/40 dark:text-teal-300"
 
   return (
@@ -376,32 +394,45 @@ interface Props {
   onLoop?: () => void
 }
 
-export function SecurityInvestigationDemo({ onLoop }: Props) {
+export function AiSocDemo({ onLoop }: Props) {
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
-  const activeStep = useStepCycle(3, 4200, onLoop)
+  const timeline = useStepCycle(11, 1800, onLoop)
 
-  const activeStage = reduceMotion ? -1 : activeStep
+  const activeStage = reduceMotion
+    ? -1
+    : timeline < 3
+      ? 0
+      : timeline < 7
+        ? 1
+        : 2
+  const jobPhase = reduceMotion ? 3 : timeline < 3 ? -1 : timeline - 3
+  const doneJobs = jobPhase < 0 ? 0 : Math.min(3, jobPhase)
   const sourceActive = activeStage === 0
+  const sourceHot = sourceActive && timeline === 0
+  const sourceReady = activeStage < 0 || timeline >= 1
+  const sourceFlow = activeStage < 0 || timeline >= 2
+  const sourceMerge = sourceActive && sourceReady && !sourceFlow
+  const connectionCount = sourceReady ? 4 : 0
   const jobsActive = activeStage === 1
   const graphActive = activeStage === 2
+  const graphLit = reduceMotion || timeline >= 8
   const checkedStageCount = activeStage < 0 ? 3 : activeStage + 1
 
   const jobStatus =
-    activeStage === 0
-      ? t("security-investigation-demo.statusWaiting")
-      : activeStage === 2
-        ? t("security-investigation-demo.statusCompleted")
-        : t("security-investigation-demo.statusRunning")
+    doneJobs === 3
+      ? t("ai-soc-demo.statusCompleted")
+      : jobPhase < 0
+        ? t("ai-soc-demo.statusWaiting")
+        : t("ai-soc-demo.statusRunning")
 
-  const progress =
-    activeStage === 0 ? "14%" : activeStage === 2 ? "100%" : "38%"
+  const progress = `${Math.round((doneJobs / 3) * 100)}%`
 
   return (
     <figure
       className={`w-full py-2 font-mono select-none sm:py-6 ${FONT.root}`}
       role="img"
-      aria-label={t("security-investigation-demo.ariaLabel")}
+      aria-label={t("ai-soc-demo.ariaLabel")}
     >
       <div
         className="flex w-full flex-col items-center justify-center lg:flex-row lg:items-stretch"
@@ -410,16 +441,16 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
         <div
           className={`${CARD_CLASS} ${
             sourceActive
-              ? "border-amber-500/50 bg-amber-500/[0.015] ring-1 ring-amber-500/15 dark:border-amber-400/45"
+              ? "border-teal-500/50 bg-teal-500/[0.015] ring-1 ring-teal-500/15 dark:border-teal-400/45"
               : "border-border"
           }`}
         >
           <PanelHeader
-            title={t("security-investigation-demo.sourcesTitle")}
-            meta={t("security-investigation-demo.sourcesMeta")}
+            title={t("ai-soc-demo.sourcesTitle")}
+            meta={t("ai-soc-demo.sourcesMeta", { count: connectionCount })}
             active={sourceActive}
             checked={checkedStageCount > 0}
-            tone="amber"
+            tone="teal"
           />
 
           <div className="relative mt-3 h-44 shrink-0">
@@ -432,26 +463,27 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
             >
               <AnimatedRoute
                 d="M53 82V96H110 M165 82V96H110 M53 126V112H110 M165 126V112H110 M110 96V110 M110 103H260"
-                active={sourceActive}
-                tone="amber"
+                active={sourceMerge || (sourceActive && sourceFlow)}
+                hold={sourceFlow && !sourceActive}
+                tone={sourceMerge ? "amber" : "teal"}
               />
               <motion.circle
                 cx="110"
                 cy="103"
                 fill="currentColor"
                 className={
-                  sourceActive
-                    ? "text-amber-500 dark:text-amber-400"
+                  sourceFlow
+                    ? "text-teal-600 dark:text-teal-400"
                     : "text-muted-foreground/40"
                 }
                 initial={false}
                 animate={
-                  sourceActive
+                  sourceActive && sourceFlow
                     ? { r: [2.5, 4, 2.5], opacity: [0.55, 1, 0.55] }
-                    : { r: 2.5, opacity: 0.7 }
+                    : { r: 2.5, opacity: sourceFlow ? 1 : 0.7 }
                 }
                 transition={
-                  sourceActive
+                  sourceActive && sourceFlow
                     ? { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
                     : { duration: 0.2 }
                 }
@@ -459,21 +491,23 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
             </svg>
 
             <div className="absolute top-8 left-4 grid w-[84%] grid-cols-2 gap-x-2 gap-y-11">
-              {SOURCE_NODES.map((source, index) => (
+              {SOURCE_NODES.map((source) => (
                 <SourceNode
                   key={source.label}
                   {...source}
-                  active={sourceActive}
-                  delay={index * 110}
+                  hot={sourceHot}
+                  ready={sourceReady}
                 />
               ))}
             </div>
 
             <span
-              className={`bg-card absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded border px-1 py-0.5 leading-none ${FONT.caption} ${
-                sourceActive
-                  ? "border-amber-500/40 text-amber-700 dark:text-amber-300"
-                  : "border-border/70 text-muted-foreground"
+              className={`bg-card absolute top-1/2 right-0 z-10 -translate-y-1/2 rounded border px-1 py-0.5 leading-none transition-[border-color,color] duration-300 ${FONT.caption} ${
+                sourceMerge
+                  ? "border-orange/40 text-orange"
+                  : sourceFlow
+                    ? "border-teal-500/30 text-teal-700 dark:border-teal-400/25 dark:text-teal-300"
+                    : "border-border/70 text-muted-foreground"
               }`}
             >
               4:1
@@ -483,22 +517,24 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
           <div
             className={`border-border/60 mt-auto flex h-10 items-center justify-between border-t pt-2 ${FONT.body}`}
           >
-            <span className="text-muted-foreground">
-              {t("security-investigation-demo.dataNormalization")}
+            <span
+              className={`transition-colors duration-500 ${
+                sourceActive ? "text-foreground" : "text-muted-foreground"
+              }`}
+            >
+              {t("ai-soc-demo.dataNormalization")}
             </span>
             <span
-              className={
-                sourceActive
-                  ? "text-amber-700 dark:text-amber-300"
-                  : "text-foreground"
-              }
+              className={`transition-colors duration-500 ${
+                sourceActive ? "text-foreground" : "text-muted-foreground"
+              }`}
             >
-              {t("security-investigation-demo.streamMerge")}
+              {t("ai-soc-demo.streamMerge")}
             </span>
           </div>
         </div>
 
-        <FlowConnector active={sourceActive} tone="amber" />
+        <FlowConnector active={sourceActive} tone="teal" />
 
         <div
           className={`${CARD_CLASS} ${
@@ -508,93 +544,95 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
           }`}
         >
           <PanelHeader
-            title={t("security-investigation-demo.runtimeTitle")}
-            meta={t("security-investigation-demo.runtimeMeta")}
+            title={t("ai-soc-demo.runtimeTitle")}
+            meta={t("ai-soc-demo.runtimeMeta", { count: doneJobs })}
             active={jobsActive}
             checked={checkedStageCount > 1}
             tone="teal"
           />
 
-          <div className="relative mt-2 h-[164px] shrink-0">
-            <svg
-              className="absolute inset-0 z-0 h-full w-full"
-              viewBox="0 0 260 164"
-              fill="none"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <AnimatedRoute
-                d="M0 82H190 M60 82V34H81 M71 82V90 M190 82V90 M180 34H250V156 M71 148V156H250 M190 148V156 M250 82H260"
-                active={jobsActive}
-                tone="teal"
-              />
-              <motion.circle
-                cx="4"
-                cy="82"
-                fill="currentColor"
-                className={
-                  jobsActive
-                    ? "text-teal-600 dark:text-teal-400"
-                    : "text-muted-foreground/40"
-                }
-                initial={false}
-                animate={
-                  jobsActive
-                    ? { r: [2.5, 4, 2.5], opacity: [0.55, 1, 0.55] }
-                    : { r: 2.5, opacity: 0.7 }
-                }
-                transition={
-                  jobsActive
-                    ? { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
-                    : { duration: 0.2 }
-                }
-              />
-              <motion.circle
-                cx="256"
-                cy="82"
-                fill="currentColor"
-                className={
-                  jobsActive
-                    ? "text-teal-600 dark:text-teal-400"
-                    : "text-muted-foreground/40"
-                }
-                initial={false}
-                animate={
-                  jobsActive
-                    ? { r: [2.5, 4, 2.5], opacity: [0.55, 1, 0.55] }
-                    : { r: 2.5, opacity: 0.7 }
-                }
-                transition={
-                  jobsActive
-                    ? {
-                        duration: 1.4,
-                        delay: 0.3,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }
-                    : { duration: 0.2 }
-                }
-              />
-            </svg>
+          <div className="flex min-h-0 flex-1 items-center">
+            <div className="relative h-[164px] w-full shrink-0">
+              <svg
+                className="absolute inset-0 z-0 h-full w-full"
+                viewBox="0 0 260 164"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <AnimatedRoute
+                  d="M0 82H190 M60 82V34H81 M71 82V90 M190 82V90 M180 34H250V156 M71 148V156H250 M190 148V156 M250 82H260"
+                  active={jobsActive}
+                  tone="teal"
+                />
+                <motion.circle
+                  cx="4"
+                  cy="82"
+                  fill="currentColor"
+                  className={
+                    jobsActive
+                      ? "text-teal-600 dark:text-teal-400"
+                      : "text-muted-foreground/40"
+                  }
+                  initial={false}
+                  animate={
+                    jobsActive
+                      ? { r: [2.5, 4, 2.5], opacity: [0.55, 1, 0.55] }
+                      : { r: 2.5, opacity: 0.7 }
+                  }
+                  transition={
+                    jobsActive
+                      ? { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
+                      : { duration: 0.2 }
+                  }
+                />
+                <motion.circle
+                  cx="256"
+                  cy="82"
+                  fill="currentColor"
+                  className={
+                    jobsActive
+                      ? "text-teal-600 dark:text-teal-400"
+                      : "text-muted-foreground/40"
+                  }
+                  initial={false}
+                  animate={
+                    jobsActive
+                      ? { r: [2.5, 4, 2.5], opacity: [0.55, 1, 0.55] }
+                      : { r: 2.5, opacity: 0.7 }
+                  }
+                  transition={
+                    jobsActive
+                      ? {
+                          duration: 1.4,
+                          delay: 0.3,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }
+                      : { duration: 0.2 }
+                  }
+                />
+              </svg>
 
-            {JOB_MODULES.map((job, index) => (
-              <JobModule
-                key={job.job}
-                {...job}
-                label={t(job.labelKey)}
-                active={jobsActive}
-                delay={index * 130}
-              />
-            ))}
+              {JOB_MODULES.map((job, index) => (
+                <JobModule
+                  key={job.job}
+                  {...job}
+                  label={t(job.labelKey)}
+                  hot={jobPhase === index}
+                  ready={jobPhase > index}
+                />
+              ))}
+            </div>
           </div>
 
-          <div className="border-border/60 mt-auto border-t pt-2">
+          <div className="border-border/60 border-t pt-2">
             <div
               className={`flex items-center justify-between gap-2 ${FONT.body}`}
             >
               <span
                 className={
-                  jobsActive
+                  jobsActive || doneJobs === 3
                     ? "text-teal-700 dark:text-teal-300"
                     : "text-foreground"
                 }
@@ -608,7 +646,7 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
             <div className="bg-muted mt-1.5 h-1 overflow-hidden rounded-full">
               <div
                 className={`h-full rounded-full transition-[width,background-color] duration-700 ${
-                  jobsActive
+                  doneJobs > 0
                     ? "bg-teal-600 dark:bg-teal-400"
                     : "bg-muted-foreground/45"
                 }`}
@@ -616,11 +654,16 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
               />
             </div>
             <div
-              className={`text-muted-foreground mt-2 grid grid-cols-3 gap-1 text-center ${FONT.caption}`}
+              className={`mt-2 flex items-center justify-between gap-2 transition-colors duration-500 ${FONT.caption} ${
+                jobsActive ? "text-foreground" : "text-muted-foreground"
+              }`}
             >
-              <span>{t("security-investigation-demo.readOnly")}</span>
-              <span>{t("security-investigation-demo.toolLaunch")}</span>
-              <span>{t("security-investigation-demo.contextEnrichment")}</span>
+              <span className="whitespace-nowrap">
+                {t("ai-soc-demo.toolLaunch")}
+              </span>
+              <span className="whitespace-nowrap">
+                {t("ai-soc-demo.contextEnrichment")}
+              </span>
             </div>
           </div>
         </div>
@@ -635,8 +678,8 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
           }`}
         >
           <PanelHeader
-            title={t("security-investigation-demo.mapTitle")}
-            meta={t("security-investigation-demo.mapMeta")}
+            title={t("ai-soc-demo.mapTitle")}
+            meta={t("ai-soc-demo.mapMeta")}
             active={graphActive}
             checked={checkedStageCount > 2}
             tone="teal"
@@ -650,24 +693,24 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              <AnimatedRoute d="M0 95H81" active={graphActive} tone="teal" />
+              <AnimatedRoute d="M0 95H81" active={graphLit} tone="teal" />
               <motion.circle
                 cx="4"
                 cy="95"
                 fill="currentColor"
                 className={
-                  graphActive
+                  graphLit
                     ? "text-teal-600 dark:text-teal-400"
                     : "text-muted-foreground/40"
                 }
                 initial={false}
                 animate={
-                  graphActive
+                  graphLit
                     ? { r: [2.5, 4, 2.5], opacity: [0.55, 1, 0.55] }
                     : { r: 2.5, opacity: 0.7 }
                 }
                 transition={
-                  graphActive
+                  graphLit
                     ? { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
                     : { duration: 0.2 }
                 }
@@ -680,76 +723,54 @@ export function SecurityInvestigationDemo({ onLoop }: Props) {
                 strokeLinecap="round"
                 vectorEffect="non-scaling-stroke"
                 className={`transition-colors duration-500 ${
-                  graphActive
+                  graphLit
                     ? "text-teal-600/65 dark:text-teal-400/60"
                     : "text-muted-foreground/30"
                 }`}
                 initial={false}
                 animate={
-                  graphActive
-                    ? { pathLength: [0, 1], opacity: [0.35, 1] }
+                  graphLit
+                    ? { pathLength: 1, opacity: 1 }
                     : { pathLength: 1, opacity: 0.7 }
                 }
-                transition={
-                  graphActive
-                    ? { duration: 1.1, ease: "easeOut" }
-                    : { duration: 0.25 }
-                }
+                transition={{ duration: 0.3, ease: "easeOut" }}
               />
             </svg>
 
-            {GRAPH_NODES.map((node, index) => (
+            {GRAPH_NODES.map((node) => (
               <GraphNode
                 key={node.labelKey}
                 {...node}
                 label={t(node.labelKey)}
-                active={graphActive}
-                delay={180 + index * 90}
+                active={graphLit}
               />
             ))}
 
             <GraphNode
-              label={t("security-investigation-demo.event0")}
+              label={t("ai-soc-demo.event0")}
               value="HOST: WS-17"
-              className="top-1/2 left-1/2 w-[38%] -translate-x-1/2 -translate-y-1/2"
+              className="top-1/2 left-[46%] w-[38%] -translate-x-1/2 -translate-y-1/2"
               active={graphActive}
-              delay={80}
               central
             />
           </div>
 
           <div
-            className={`border-border/60 mt-auto grid h-10 grid-cols-3 border-t pt-2 text-center ${FONT.caption}`}
+            className={`border-border/60 mt-auto grid h-10 grid-cols-3 border-t pt-2 text-center transition-colors duration-500 ${FONT.caption} ${
+              graphActive ? "text-foreground" : "text-muted-foreground"
+            }`}
           >
             <div>
-              <span className="text-muted-foreground block">
-                {t("security-investigation-demo.events")}
-              </span>
-              <span className="text-foreground mt-0.5 block font-semibold">
-                27
-              </span>
+              <span className="block">{t("ai-soc-demo.events")}</span>
+              <span className="mt-0.5 block font-semibold">27</span>
             </div>
             <div className="border-border/60 border-x">
-              <span className="text-muted-foreground block">
-                {t("security-investigation-demo.entities")}
-              </span>
-              <span
-                className={`mt-0.5 block font-semibold ${
-                  graphActive
-                    ? "text-teal-700 dark:text-teal-300"
-                    : "text-foreground"
-                }`}
-              >
-                6
-              </span>
+              <span className="block">{t("ai-soc-demo.entities")}</span>
+              <span className="mt-0.5 block font-semibold">6</span>
             </div>
             <div>
-              <span className="text-muted-foreground block">
-                {t("security-investigation-demo.artifacts")}
-              </span>
-              <span className="text-foreground mt-0.5 block font-semibold">
-                4
-              </span>
+              <span className="block">{t("ai-soc-demo.artifacts")}</span>
+              <span className="mt-0.5 block font-semibold">4</span>
             </div>
           </div>
         </div>

@@ -2,6 +2,7 @@ import { Outlet } from "react-router"
 import { Header } from "./header"
 import { Footer } from "./footer"
 import { useCaptureUtmContent } from "@/lib/landing-variant"
+import { CookieNotice } from "../cookie-notice"
 
 export function Layout() {
   useCaptureUtmContent()
@@ -13,6 +14,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <CookieNotice />
     </div>
   )
 }

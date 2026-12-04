@@ -13,17 +13,11 @@
     "repository": "https://github.com/sb0rka/sb0rka"
   },
   "header": {
-    "docs": "Documentation",
-    "cta": {
-      "agent": "Launch Agent",
-      "security": "Start Investigation",
-      "data": "Deploy Project"
-    },
     "console": "Console",
     "toggleTheme": "Toggle theme"
   },
   "hero": {
-    "agent": {
+    "ai-cloud": {
       "title": "Launch AI agents\nin production",
       "subtitle": "Your models ⋅ Your execution scenarios",
       "description": "Sb0rka is a platform for securely running and orchestrating AI agents. Connect local or cloud LLM models, integrate data and tools. Agents run in isolated micro-VMs, under access control, and leave a log of their actions.",
@@ -31,7 +25,7 @@
       "cta": "Launch Agent",
       "badge": "Cloud or your own infrastructure ⋅ Local or external models"
     },
-    "security": {
+    "ai-soc": {
       "title": "Get a complete picture\nof the incident",
       "subtitle": "No switching between security systems ⋅ No loss of control over the investigation",
       "description": "Sb0rka links events from SIEM, EDR, NDR, and other sources into a single verifiable investigation context. AI agents run repeatable checks, uncover relationships, and build a timeline in isolated sessions with temporary access only to approved data sources.",
@@ -39,51 +33,55 @@
       "cta": "Start Investigation",
       "badge": "All agent actions are logged ⋅ The final decision stays with the analyst"
     },
-    "data": {
-      "title": "Launch PostgreSQL in a minute",
-      "subtitle": "No SSH console ⋅ No engineer ⋅ No complexity",
-      "description": "Sb0rka is a platform for deploying databases and agents in a secure environment. Connect your LLM models, set up team access to data, and deploy open-source apps and other services.",
-      "availability": "We'll take care of backups, telemetry, and availability.",
-      "cta": "Deploy Project",
-      "badge": "Free to start ⋅ Live in a couple of minutes"
+    "ai-api": {
+      "title": "Leading AI models\nthrough one API",
+      "subtitle": "One integration ⋅ Hundreds of capabilities",
+      "description": "Sb0rka is a platform for connecting AI models to your products. Use GPT, DeepSeek, and other LLMs through a single API. Switch between models, manage team access, and control spend.",
+      "availability": "We'll take care of request routing, usage tracking, and provider integration.",
+      "cta": "Get an API key",
+      "badge": "Pay in rubles ⋅ One balance ⋅ Documents for business"
     }
   },
   "supported": {
     "title": "Supported by",
-    "fasie": "FASIE",
-    "imos": "IMOS",
+    "fasie": "Foundation for Assistance to Small Innovative Enterprises",
+    "putp": "University Technological Entrepreneurship Platform",
+    "imos": "Moscow Innovation Cluster",
     "itmo": "ITMO University"
   },
   "footer": {
-    "description": "Managed infrastructure and AI agents\nfor your digital service",
+    "description": "Managed infrastructure and\nAI agents for your digital service",
     "grantNotice": "",
     "docs": "Documentation",
     "legal": "Legal Information"
   },
   "security": {
-    "title": "Your data is protected on servers in Russia",
-    "subtitle": "Automatic backups ⋅ Isolated projects"
+    "title": "Russian infrastructure and security by default",
+    "subtitle": "Project isolation ⋅ Access control ⋅ Automatic backups"
   },
   "legalPage": {
     "title": "Legal Information",
     "documents": "Documents",
-    "privacy": "Privacy Policy",
-    "cookies": "Cookie Policy",
-    "terms": "Terms of Service",
-    "offer": "Public Offer",
-    "entity": "LLC SB0RKA",
+    "cookies": "Cookie Usage Policy",
+    "personalData": "Personal Data Processing Policy",
+    "offer": "Terms of Service Use",
+    "entity": "Sb0rka LLC",
     "inn": "Tax ID",
     "address": "Address",
     "email": "Email"
   },
-  "security-investigation-demo": {
+  "cookie-notice": {
+    "description": "We use essential <cookie>cookies</cookie> to improve your experience.",
+    "cta": "Got it"
+  },
+  "ai-soc-demo": {
     "ariaLabel": "Four security data sources flow through three isolated Sb0rka execution jobs into a structured investigation graph",
     "sourcesTitle": "EVENT SOURCES",
-    "sourcesMeta": "CONNECTIONS: 4",
+    "sourcesMeta": "CONNECTIONS: {{count}}",
     "dataNormalization": "DATA NORMALIZATION",
     "streamMerge": "STREAM MERGE",
     "runtimeTitle": "RUNTIME ENVIRONMENT",
-    "runtimeMeta": "RUNNING JOBS: 3",
+    "runtimeMeta": "COMPLETED JOBS: {{count}}",
     "statusWaiting": "STATUS: PENDING LAUNCH",
     "statusRunning": "STATUS: RUNNING",
     "statusCompleted": "STATUS: CONTEXT ENRICHED",
@@ -107,38 +105,114 @@
       "skillMcpCall": "SKILL / MCP CALL"
     }
   },
-  "revenue-analytics-demo": {
-    "agentTitle": "[×] [-] [o] LLM_AGENT",
-    "agentActive": "● Active",
-    "promptLabel": "PROMPT:",
-    "promptText": "Show clients with payment growth and churn risk over the last 30 days",
-    "planLabel": "PLAN:",
-    "planItems": [
-      "1. verify access",
-      "2. inspect schema",
-      "3. generate SQL",
-      "4. validate policy",
-      "5. run read-only query"
-    ],
-    "sandboxTitle": "[×] ENGINE_SANDBOX",
-    "sandboxStatus": "STATUS: AGENT RUN...",
-    "sandboxCpu": "CPU: 1 vCPU",
-    "sandboxToken": "TOKEN: ttl 12m",
-    "sandboxScope": "SCOPE: sales.read",
-    "sandboxSpecs": "RAM: 0.5 GB / SLA: 99.9%",
-    "dbTitle": "[×] POSTGRES_DB",
-    "dbPort": "PORT: 5432",
-    "dbResult": "QUERY RESULT (200 OK):",
-    "dbCols": {
-      "region": "region",
-      "revenue": "revenue",
-      "delta": "delta"
+  "ai-cloud-demo": {
+    "ariaLabel": "Isolated agent environment assembly, micro-VM orchestration, and Sb0rka telemetry flow",
+    "envTitle": "ENVIRONMENT CONFIG",
+    "envMeta": "RUNTIME READY",
+    "envMetaProgress": "ASSEMBLY: {{count}}/5",
+    "envFooterLeft": "VIRTUALIZATION AND MODELS",
+    "envFooterRight": "INFRASTRUCTURE FOR THE TASK",
+    "agentId": "AGENT-01",
+    "isolatedSession": "ISOLATED",
+    "sessionId": "SESSION 7F2A",
+    "nodes": {
+      "model": { "label": "LLM", "hint": "CLOUD" },
+      "secrets": { "label": "SECRETS", "hint": "READ" }
     },
-    "dbRows": [
-      { "region": "Moscow", "revenue": "₽4.8M", "delta": "+18%" },
-      { "region": "SPb", "revenue": "₽2.1M", "delta": "+7%" },
-      { "region": "Kazan", "revenue": "₽1.4M", "delta": "-3%" }
-    ],
-    "dbFooter": "Latency: 18ms | Rows: 3"
+    "stats": {
+      "resources": {
+        "label": "MICRO VM",
+        "value": "1 CPU/RAM",
+        "hint": "ALLOCATED"
+      },
+      "storage": {
+        "label": "STORAGE",
+        "value": "6 GB",
+        "hint": "MOUNTED"
+      },
+      "integrations": {
+        "label": "INTEGRATIONS",
+        "value": "3 MCP",
+        "hint": "ALLOWED"
+      }
+    },
+    "orchTitle": "AGENT ORCHESTRATION",
+    "orchMeta": "ACTIVE VMS: {{count}}",
+    "controlPlane": "CONTROL PLANE",
+    "controlPlaneHint": "POLICY · SCHEDULER",
+    "isolatedMicroVm": "MICRO-VM",
+    "statusPending": "STATUS: PENDING LAUNCH",
+    "statusScaling": "STATUS: SCALING",
+    "statusReady": "STATUS: DEPLOYMENT COMPLETE",
+    "isolatedRuntime": "ISOLATED RUNTIME",
+    "parallelExecution": "PARALLEL EXECUTION",
+    "vms": {
+      "vm01": { "id": "VM-01", "role": "DEVELOP" },
+      "vm02": { "id": "VM-02", "role": "PARSE" },
+      "vm03": { "id": "VM-03", "role": "PROCESS" },
+      "vm04": { "id": "VM-04", "role": "DEVELOP" },
+      "vm05": { "id": "VM-05", "role": "REVIEW" },
+      "vm06": { "id": "VM-06", "role": "REPORT" }
+    },
+    "telTitle": "TELEMETRY",
+    "telMetaProgress": "COLLECTING STREAMS",
+    "collect": "COLLECT",
+    "store": "STORE",
+    "log": "LOG",
+    "trace": "STATE",
+    "audit": "SNAPSHOTS",
+    "systemState": "SYSTEM STATE",
+    "collectMonitor": "AUDIT AND CONTROL"
+  },
+  "ai-api-demo": {
+    "overview": "AI API demo. Team members share the Sb0rka gateway. Selecting a key highlights its model permissions, routes, and spend.",
+    "access": "Configuration",
+    "members": "3 members",
+    "keysMeta": "Keys: {{count}}/{{total}}",
+    "streamsMeta": "Streams: {{count}}",
+    "tokensMeta": "Tokens: {{value}}",
+    "organization": "North Studio",
+    "anna": "Anton",
+    "lev": "Ksenia",
+    "ira": "Vladimir",
+    "model": "Model",
+    "allowed": "Allowed",
+    "locked": "Restricted",
+    "routing": "Request routing",
+    "streams_one": "{{count}} stream",
+    "streams_other": "{{count}} streams",
+    "team": "Members",
+    "models": "Models",
+    "gateway": "Gateway",
+    "assembly": "Sb0rka",
+    "telemetry": "Monitoring",
+    "day": "Sample day",
+    "keyFilter": "Filter by API key",
+    "allKeys": "All keys",
+    "selectKey": "Select the {{key}} key",
+    "routeDescription": "{{member}} uses the {{key}} key to reach {{model}}.",
+    "chartKey": "Hourly token usage for the {{key}} key.",
+    "dailyTokens": "{{value}} tokens/day",
+    "tokenRate": "Tokens per hour",
+    "chartLabel": "Hourly token usage. The teal line is the prod key and the gold line is the lab key.",
+    "spend": "Daily spend",
+    "awaitAccess": "Awaiting access",
+    "assignKeys": "Assigning keys",
+    "applyRules": "Permissions · {{key}}",
+    "collecting": "Collecting data",
+    "analyzing": "Analyzing spend",
+    "readingHours": "Collecting 24 hours",
+    "fourK": "4k",
+    "twoK": "2k",
+    "envFooterLeft": "TEAM ACCESS",
+    "envFooterRight": "MODEL SELECTION",
+    "statusPending": "STATUS: AWAITING REQUESTS",
+    "statusSetup": "STATUS: SETTING UP STREAMS",
+    "statusScaling": "STATUS: SWITCHING STREAMS",
+    "statusReady": "STATUS: MAINTAINING STREAMS",
+    "isolatedRuntime": "ACCESS POLICIES",
+    "parallelExecution": "UNIFIED API",
+    "systemState": "CONSUMPTION CALCULATION",
+    "collectMonitor": "SPEND CONTROL"
   }
 }
