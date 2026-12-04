@@ -13,7 +13,6 @@
     "repository": "https://github.com/sb0rka/sb0rka"
   },
   "header": {
-    "docs": "Documentation",
     "console": "Console",
     "toggleTheme": "Toggle theme"
   },
@@ -45,8 +44,9 @@
   },
   "supported": {
     "title": "Supported by",
-    "fasie": "FASIE",
-    "imos": "IMOS",
+    "fasie": "Foundation for Assistance to Small Innovative Enterprises",
+    "putp": "University Technological Entrepreneurship Platform",
+    "imos": "Moscow Innovation Cluster",
     "itmo": "ITMO University"
   },
   "footer": {

@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { LuExternalLink, LuMenu } from "react-icons/lu"
+import { LuMenu } from "react-icons/lu"
 import { LogoLink } from "@components/logo"
 import { Button, buttonVariants } from "@components/ui/button"
 import { LanguageSwitcher } from "@components/language-switcher"
@@ -23,16 +23,6 @@ function MobileMenu({ isOpen, toggleMenu, ctaLabel }: MobileMenuProps) {
     <>
       <div className="fixed inset-0 z-40 md:hidden" onClick={toggleMenu} />
       <nav className="bg-background border-border absolute top-12 right-0 z-50 flex min-w-[240px] flex-col gap-4 rounded-lg border p-6 shadow-lg md:hidden">
-        <a
-          href="https://docs.sb0rka.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={toggleMenu}
-          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 py-1 text-sm font-medium transition-colors"
-        >
-          {t("header.docs")}
-          <LuExternalLink className="text-xs" />
-        </a>
         <a
           href="https://console.sb0rka.ru"
           target="_blank"
@@ -78,15 +68,6 @@ export function Header() {
         <LogoLink />
         <div className="flex items-center gap-2 md:gap-5">
           <nav className="hidden items-center gap-5 text-sm md:flex">
-            <a
-              href={t("links.docs")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-medium transition-colors"
-            >
-              {t("header.docs")}
-              <LuExternalLink className="text-xs" />
-            </a>
             <a
               href="https://console.sb0rka.ru/register"
               target="_blank"
