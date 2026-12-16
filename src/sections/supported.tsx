@@ -19,7 +19,7 @@ export function Supported() {
           <img
             src="https://static.sb0rka.ru/landing/fasie.png"
             alt={t("supported.fasie")}
-            className="h-12 w-auto object-contain opacity-80 contrast-125 grayscale dark:invert translate-x-8 md:translate-x-0"
+            className="h-12 w-auto object-contain opacity-80 contrast-125 grayscale dark:invert translate-x-2 md:translate-x-0"
           />
         </div>
 
@@ -35,7 +35,7 @@ export function Supported() {
           <img
             src="https://static.sb0rka.ru/landing/itmo.png"
             alt={t("supported.itmo")}
-            className="h-8 w-auto object-contain opacity-50 contrast-125 grayscale dark:invert translate-x-8 md:translate-x-0"
+            className="h-8 w-auto object-contain opacity-50 contrast-125 grayscale dark:invert translate-x-2 md:translate-x-0"
           />
         </div>
       </div>
