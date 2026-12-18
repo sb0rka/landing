@@ -1,14 +1,12 @@
 import { Link } from "react-router"
 import { useTranslation } from "react-i18next"
-import { IoLogoGithub } from "react-icons/io"
 import { BsTelegram } from "react-icons/bs"
 import { LuExternalLink } from "react-icons/lu"
 import { LogoLink } from "../logo"
 import { SourceCraftIcon } from "../source-craft-icon"
 
 export function Footer() {
-  const { t, i18n } = useTranslation()
-  const isRu = i18n.language?.startsWith("ru")
+  const { t } = useTranslation()
 
   return (
     <footer className="border-border flex shrink-0 items-center justify-between border-t pt-20 pb-6">
@@ -21,7 +19,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-start gap-8 sm:gap-16">
+          <div className="flex flex-wrap items-end gap-8 sm:gap-16">
             <ul className="space-y-3.5 text-sm">
               <li>
                 <a
@@ -52,7 +50,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
               >
-                {isRu ? <SourceCraftIcon /> : <IoLogoGithub />}
+                <SourceCraftIcon />
               </a>
               <a
                 href="https://t.me/sb0rkacloud"
@@ -67,13 +65,11 @@ export function Footer() {
           </div>
         </div>
 
-        {isRu && (
-          <div className="border-border/40 mt-10 border-t pt-6">
-            <p className="text-muted-foreground/80 max-w-3xl text-xs leading-relaxed">
-              {t("footer.grantNotice")}
-            </p>
-          </div>
-        )}
+        <div className="border-border/40 mt-10 border-t pt-6">
+          <p className="text-muted-foreground/80 max-w-3xl text-xs leading-relaxed">
+            {t("footer.grantNotice")}
+          </p>
+        </div>
 
         <div className="text-muted-foreground border-border/60 mt-6 flex flex-col justify-between gap-4 border-t pt-6 text-xs font-medium sm:flex-row">
           <span>© 2026 {t("legalPage.entity")}</span>

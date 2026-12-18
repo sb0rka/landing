@@ -9,6 +9,9 @@ export function Security() {
         {t("security.title")}
       </h2>
       <p className="text-muted-foreground text-sm">{t("security.subtitle")}</p>
+      <p className="text-muted-foreground/80 mt-5 text-xs">
+        {t("security.exception")}
+      </p>
     </section>
   )
 }

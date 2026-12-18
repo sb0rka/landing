@@ -4,13 +4,13 @@
   },
   "a11y": {
     "goToHome": "Go to Sb0rka homepage",
-    "repo": "Our GitHub repository",
+    "repo": "Our SourceCraft repository",
     "telegramChannel": "Our Telegram channel",
     "toggleLanguage": "Change interface language"
   },
   "links": {
     "docs": "https://docs.sb0rka.com/en",
-    "repository": "https://github.com/sb0rka/sb0rka"
+    "repository": "https://sourcecraft.dev/sb0rka/overview"
   },
   "header": {
     "console": "Console",
@@ -51,13 +51,14 @@
   },
   "footer": {
     "description": "Managed infrastructure and\nAI agents for your digital service",
-    "grantNotice": "",
+    "grantNotice": "Supported by the Foundation for Assistance to Small Innovative Enterprises through the Student Startup program, part of the University Technological Entrepreneurship Platform under the federal Technologies project.",
     "docs": "Documentation",
     "legal": "Legal Information"
   },
   "security": {
     "title": "Russian infrastructure and security by default",
-    "subtitle": "Project isolation ⋅ Access control ⋅ Automatic backups"
+    "subtitle": "Project isolation ⋅ Access control ⋅ Automatic backups",
+    "exception": "* Except for requests processed by AI models hosted outside the Russian Federation."
   },
   "legalPage": {
     "title": "Legal Information",
